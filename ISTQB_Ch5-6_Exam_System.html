@@ -1,0 +1,467 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ISTQB Ch 5-6 Exam System</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: sticky slim header + pill tabs; one reading column (max 940px); cards by role only (callouts, MCQ, tools). */
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --surface2:#eaeef2; --ink:#161b22; --muted:#56606d; --line:#d9dfe6;
+  --accent:#0a6c74; --accent-soft:#d6eef0; --accent-ink:#ffffff;
+  --hl:#ffe58a; --good:#13733a; --good-soft:#dcf2e3; --bad:#b3261e; --bad-soft:#fbe1df;
+  --warn:#8f5400; --warn-soft:#fcebc9; --info:#2748b5; --info-soft:#e1e8fb;
+  --shadow:0 1px 2px rgba(15,25,40,.06),0 8px 24px rgba(15,25,40,.05);
+  --f-body:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-head:'Space Grotesk','Cairo',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1117; --surface:#151b23; --surface2:#1e2630; --ink:#e6eaef; --muted:#9aa6b5; --line:#2a333f;
+    --accent:#4fd8e0; --accent-soft:#11373b; --accent-ink:#04282b;
+    --hl:#6b5a12; --good:#5fe08c; --good-soft:#12301f; --bad:#ff8f86; --bad-soft:#3b1815;
+    --warn:#f6bd55; --warn-soft:#3a2a0c; --info:#9bb6ff; --info-soft:#1a2644;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1117; --surface:#151b23; --surface2:#1e2630; --ink:#e6eaef; --muted:#9aa6b5; --line:#2a333f;
+  --accent:#4fd8e0; --accent-soft:#11373b; --accent-ink:#04282b;
+  --hl:#6b5a12; --good:#5fe08c; --good-soft:#12301f; --bad:#ff8f86; --bad-soft:#3b1815;
+  --warn:#f6bd55; --warn-soft:#3a2a0c; --info:#9bb6ff; --info-soft:#1a2644;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 var(--f-body);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+.wrap{max-width:940px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,.fc:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.brand h1{margin:0;font:700 1.15rem/1.2 var(--f-head);letter-spacing:-.01em}
+.brand p{margin:0;font-size:.78rem;color:var(--muted);line-height:1.3}
+.actions{display:flex;gap:8px;flex-shrink:0}
+.ibtn{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:6px 14px;font-size:.82rem;font-weight:600}
+.ibtn:hover{border-color:var(--accent)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-block:8px 10px;scrollbar-width:thin}
+.tab{flex:0 0 auto;border:1px solid transparent;background:transparent;border-radius:999px;padding:6px 16px;font-weight:600;font-size:.9rem;color:var(--muted);white-space:nowrap;transition:background .2s,color .2s}
+.tab:hover{color:var(--ink);background:var(--surface2)}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+
+main{padding-block:22px 80px}
+.panel{animation:rise .35s ease both}
+@keyframes rise{from{opacity:.001;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
+
+h2.ph{font:700 1.6rem/1.25 var(--f-head);letter-spacing:-.015em;margin:4px 0 6px;text-wrap:balance}
+p.lede{color:var(--muted);margin:0 0 22px;max-width:65ch}
+h3{font:700 1.15rem/1.35 var(--f-head);margin:0}
+h4{font:700 .95rem/1.4 var(--f-head);margin:18px 0 6px;color:var(--accent)}
+p{margin:.55em 0}
+ul,ol{margin:.5em 0;padding-inline-start:1.4em}
+li{margin:.25em 0}
+mark{background:var(--hl);color:inherit;padding:0 .25em;border-radius:4px}
+b,strong{font-weight:700}
+code,.mono{font-family:var(--f-mono);font-size:.88em;background:var(--surface2);padding:.1em .45em;border-radius:6px;direction:ltr;unicode-bidi:isolate}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.ltr{direction:ltr;text-align:left}
+.rtl{direction:rtl;text-align:right}
+
+/* collapsible sections */
+details.sec{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:0 0 14px;box-shadow:var(--shadow)}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;user-select:none}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary .num{flex:0 0 auto;min-width:2.1rem;height:2.1rem;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:700 .9rem var(--f-head)}
+details.sec>summary h3{flex:1;min-width:0;unicode-bidi:plaintext}
+details.sec>summary::after{content:"";flex:0 0 auto;width:9px;height:9px;border-inline-end:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);transition:transform .25s}
+details.sec[open]>summary::after{transform:rotate(-135deg)}
+details.sec[open]>summary{border-bottom:1px solid var(--line)}
+.body{padding:6px 18px 18px}
+.body>*:first-child{margin-top:12px}
+
+/* callouts */
+.box{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--surface2)}
+.box .lbl{display:block;font:700 .72rem/1.2 var(--f-head);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.box p:first-of-type{margin-top:0}.box p:last-child{margin-bottom:0}
+.def{background:var(--info-soft);border-color:transparent}.def .lbl{color:var(--info)}
+.def{direction:ltr;text-align:left;font-size:.98rem}
+.ana{background:var(--accent-soft);border-color:transparent}.ana .lbl{color:var(--accent)}
+.mem{background:var(--warn-soft);border-color:transparent}.mem .lbl{color:var(--warn)}
+.trap{background:var(--bad-soft);border-color:transparent}.trap .lbl{color:var(--bad)}
+.key{background:var(--good-soft);border-color:transparent}.key .lbl{color:var(--good)}
+.x{display:inline-block;font:700 .66rem/1 var(--f-head);letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--surface2);color:var(--muted);border:1px solid var(--line);vertical-align:middle;margin-inline:4px}
+
+/* tables */
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.93rem;line-height:1.55}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:start}
+th{background:var(--surface2);font:700 .8rem var(--f-head);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700}
+
+/* grids / chips */
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.tile h4{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.88rem;font-weight:600;direction:ltr}
+.chip.a{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;direction:ltr;margin:12px 0}
+.flow .chip{padding:6px 14px}
+.flow i{font-style:normal;color:var(--muted)}
+
+/* svg */
+.fig{margin:14px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px;overflow-x:auto;direction:ltr}
+.fig svg{display:block;width:100%;min-width:560px;height:auto}
+.fig figcaption{font-size:.82rem;color:var(--muted);text-align:center;margin-top:4px;unicode-bidi:plaintext}
+.sb{fill:var(--surface2);stroke:var(--accent);stroke-width:1.6}
+.sb2{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.6}
+.st{fill:var(--ink);font:700 14px var(--f-head)}
+.sm{fill:var(--muted);font:600 13px var(--f-body)}
+.sl{stroke:var(--ink);stroke-width:1.8;fill:none}
+.sd{stroke:var(--warn);stroke-width:1.8;stroke-dasharray:6 4;fill:none}
+.ah{fill:var(--ink)}.ah2{fill:var(--warn)}
+
+/* taxonomy */
+.tax{direction:ltr;text-align:center;margin:14px 0}
+.tax .root{display:inline-block;background:var(--ink);color:var(--bg);font:700 1rem var(--f-head);padding:8px 26px;border-radius:10px}
+.tax .cols{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:14px}
+.tax .col{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.tax .n1{display:block;font:700 1rem var(--f-head);color:var(--accent-ink);background:var(--accent);border-radius:8px;padding:6px;margin-bottom:10px}
+.tax .n1.as{background:var(--warn);color:var(--bg)}
+.tax .subs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tax .sub{background:var(--surface2);border-radius:10px;padding:8px;min-width:0}
+.tax .sub b{display:block;font:700 .85rem var(--f-head);margin-bottom:4px}
+.tax ul{list-style:none;margin:0;padding:0;text-align:left}
+.tax li{margin:2px 0;font-family:var(--f-mono);font-size:.85rem;padding:2px 8px;border-radius:6px;background:var(--surface)}
+.tax li.red{background:#d92d20;color:#fff;font-weight:700}
+.tax .rule{margin-top:10px;border:1px dashed var(--muted);border-radius:8px;padding:6px 8px;font-family:var(--f-mono);font-size:.82rem;text-align:left}
+@media (max-width:640px){.tax .cols,.tax .subs{grid-template-columns:1fr}}
+
+/* alphabet strip + tools */
+.strip{overflow-x:auto;direction:ltr;margin:10px 0}
+.strip .r{display:grid;grid-template-columns:repeat(26,minmax(24px,1fr));gap:2px;min-width:680px;margin-bottom:2px}
+.strip .c{font:700 .8rem var(--f-mono);text-align:center;padding:5px 0;border-radius:4px;background:var(--surface2)}
+.strip .r.p .c{background:var(--accent);color:var(--accent-ink)}
+.strip .c.on{outline:2px solid var(--warn);background:var(--hl);color:var(--ink)}
+.tool{background:var(--surface);border:1px solid var(--accent);border-radius:14px;padding:14px 16px;margin:16px 0;direction:ltr;text-align:left}
+.tool h4{margin-top:0}
+.tool label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin:10px 0 4px}
+.tool input[type=text],.tool textarea{width:100%;font:500 1rem var(--f-mono);padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.tool input[type=range]{width:100%;accent-color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:6px 0}
+.seg button{border:0;background:transparent;padding:6px 16px;font-weight:600;font-size:.88rem}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.out{font:700 1.15rem var(--f-mono);background:var(--accent-soft);color:var(--ink);padding:10px 14px;border-radius:10px;min-height:2.6rem;overflow-wrap:anywhere;margin-top:6px}
+.rails{overflow-x:auto;margin-top:10px}
+.rails .g{display:grid;gap:3px;min-width:max-content}
+.rails .c{width:26px;height:30px;display:grid;place-items:center;font:700 .88rem var(--f-mono);border-radius:6px}
+.rails .t{background:var(--accent);color:var(--accent-ink)}.rails .b{background:var(--warn);color:var(--bg)}.rails .e{background:transparent}
+
+/* mcq */
+.score{z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.score .row{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;font-weight:700;font-size:.92rem}
+.pbar{height:7px;background:var(--surface2);border-radius:99px;margin-top:8px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center;direction:ltr}
+.fb{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px;font-weight:600;font-size:.86rem}
+.fb[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;direction:ltr;text-align:left;animation:rise .3s ease both}
+.q.still{animation:none}
+.q .qh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.q .qn{font:700 .85rem var(--f-head);color:var(--muted)}
+.lv{font:700 .68rem/1 var(--f-head);text-transform:uppercase;letter-spacing:.07em;padding:4px 8px;border-radius:999px}
+.lv.easy{background:var(--good-soft);color:var(--good)}.lv.medium{background:var(--info-soft);color:var(--info)}
+.lv.hard{background:var(--warn-soft);color:var(--warn)}.lv.tricky{background:var(--bad-soft);color:var(--bad)}
+.q .qt{font-weight:600;margin:0 0 10px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 12px;margin:6px 0;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .l{flex:0 0 auto;font:700 .85rem var(--f-mono);color:var(--muted);padding-top:2px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--good);background:var(--good-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.q .ex{margin-top:10px;direction:rtl;text-align:right;display:none}
+.q.done .ex.show{display:block;animation:rise .25s ease both}
+.q .ln{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sm-btn{border:1px solid var(--line);background:var(--surface2);border-radius:8px;padding:3px 12px;font-size:.82rem;font-weight:600}
+
+@media (min-width:700px){.score{position:sticky;top:calc(env(safe-area-inset-top,0px) + 124px)}}
+@media (max-width:520px){.brand p{display:none}.brand h1{font-size:1rem}.ibtn{padding:5px 11px;font-size:.78rem}.bar{padding-block:8px}.tabs{padding-block:4px 8px}h2.ph{font-size:1.35rem}.body{padding-inline:14px}}
+
+/* RSA lab + S-Box */
+.lab{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin:6px 0 10px}
+.lab input[type=number]{width:100%;font:500 1rem var(--f-mono);padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.steps{margin:10px 0 0;padding:0;list-style:none;direction:ltr;text-align:left}
+.steps li{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--line);margin:0;font-size:.95rem}
+.steps li:last-child{border-bottom:0}
+.steps .k{flex:0 0 92px;font:700 .74rem var(--f-head);letter-spacing:.02em;text-transform:none;color:var(--muted)}
+.steps .v{font-family:var(--f-mono);font-size:.9rem;min-width:0;overflow-wrap:anywhere}
+.steps .v b{background:var(--hl);padding:0 .25em;border-radius:4px}
+.steps .bad{color:var(--bad);font-weight:700}
+.sbx{overflow-x:auto;direction:ltr;margin:10px 0}
+.sbx table{min-width:600px;font:600 .82rem var(--f-mono);text-align:center;border-collapse:separate;border-spacing:2px}
+.sbx th{padding:5px 0;background:var(--surface2);color:var(--muted);font:700 .78rem var(--f-mono);text-transform:none;letter-spacing:0;border-radius:4px;border:0}
+.sbx td{padding:5px 0;background:var(--surface2);border:0;border-radius:4px;font-weight:600;cursor:pointer}
+.sbx td:first-child{font-weight:600}
+.sbx td.rw{background:var(--accent-soft)}
+.sbx td.sel{background:var(--accent);color:var(--accent-ink);outline:2px solid var(--warn)}
+.sbx th.on{background:var(--accent);color:var(--accent-ink)}
+/* written + flashcards + misc */
+details.wq{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;direction:ltr;text-align:left}
+details.wq>summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:600;display:flex;gap:10px;align-items:flex-start}
+details.wq>summary::-webkit-details-marker{display:none}
+details.wq>summary .mk{flex:0 0 auto;font:700 .72rem var(--f-head);background:var(--accent-soft);color:var(--accent);padding:3px 9px;border-radius:999px;white-space:nowrap}
+details.wq>summary .t{flex:1;min-width:0}
+details.wq[open]>summary{border-bottom:1px solid var(--line)}
+.ans{padding:4px 16px 14px}
+.ans h5{font:700 .8rem var(--f-head);letter-spacing:.06em;text-transform:uppercase;color:var(--good);margin:14px 0 4px}
+.ans pre{white-space:pre;overflow-x:auto;background:var(--surface2);padding:10px 12px;border-radius:10px;font:500 .85rem/1.5 var(--f-mono);margin:8px 0}
+.fcw{perspective:1000px;margin:14px 0}
+.fc{position:relative;min-height:250px;cursor:pointer;transform-style:preserve-3d;transition:transform .5s;border-radius:16px}
+.fc.flip{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;overflow:auto;backface-visibility:hidden;border-radius:16px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;box-shadow:var(--shadow)}
+.fc .back{transform:rotateY(180deg);background:var(--accent-soft)}
+.fc .face small{position:absolute;top:10px;inset-inline-start:14px;font:700 .7rem var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fc .face div{font-weight:600;font-size:1.05rem;overflow-wrap:anywhere}
+.fcn{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;direction:ltr}
+.sheet{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));direction:ltr;text-align:left}
+.sheet .tile{box-shadow:var(--shadow)}
+.sheet .tile h4{margin:0 0 6px}
+.sheet ul{padding-inline-start:1.1em;margin:.3em 0}
+.sheet li{margin:.15em 0;font-size:.93rem;line-height:1.55}
+.ck{display:flex;gap:10px;align-items:flex-start;margin:6px 0;direction:ltr;text-align:left}
+.ck input{margin-top:6px;width:18px;height:18px;accent-color:var(--accent);flex:0 0 auto}
+.ck input:checked+span{color:var(--muted);text-decoration:line-through}
+.hide-x .x{display:none}
+</style>
+<div class="top">
+  <div class="wrap">
+    <div class="bar">
+      <div class="brand"><h1>ISTQB Chapters 5 &amp; 6</h1><p>Exam Preparation System &middot; Managing Test Activities &amp; Test Tools · all 40 slides</p></div>
+      <div class="actions">
+        <button class="ibtn" id="expandAll" type="button">Expand all</button>
+        <button class="ibtn" id="themeBtn" type="button" aria-label="Toggle dark or light mode">Dark</button>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" data-tab="explain" id="t-explain">1 · Explanation</button>
+      <button class="tab" role="tab" data-tab="summary" id="t-summary">2 · Summary</button>
+      <button class="tab" role="tab" data-tab="memory" id="t-memory">3 · Memory</button>
+      <button class="tab" role="tab" data-tab="mcq" id="t-mcq">4 · MCQs</button>
+      <button class="tab" role="tab" data-tab="written" id="t-written">5 · Written</button>
+      <button class="tab" role="tab" data-tab="revision" id="t-revision">6 · Revision</button>
+    </div>
+  </div>
+</div>
+<main class="wrap">
+<section class="panel" id="p-explain" hidden>
+<h2 class="ph">Phase 1 · Deep Understanding</h2>
+<p class="lede" dir="rtl">كل slide في ملف ISTQB Chapters 5–6 (40 slides) متغطي. أي حاجة من برّه الـ slides عليها علامة <span class="x">extra</span>. </p>
+<div dir="rtl"><details class="sec" open><summary><span class="num">1</span><h3>Chapters 5 & 6 Overview <span class="en" style="font-weight:600;color:var(--muted)">(Slides 1–2)</span></h3></summary><div class="body"><div class="flow"><span class="chip a">5 Managing the Test Activities</span><i>→</i><span class="chip">Planning</span><i>→</i><span class="chip">Risk</span><i>→</i><span class="chip">Monitoring, control, completion</span><i>→</i><span class="chip">Configuration</span><i>→</i><span class="chip">Defects</span><i>→</i><span class="chip">6 Test Tools</span></div><div class="tw"><table dir="ltr"><thead><tr><th>Chapter</th><th>Main topics</th></tr></thead><tbody><tr><td>5 · Managing the Test Activities</td><td>Planning; risk; monitoring, control and completion; configuration; defects</td></tr><tr><td>6 · Test Tools</td><td>Tool support for testing; benefits and risks of test automation</td></tr></tbody></table></div><div class="box key"><span class="lbl">الفكرة</span><p dir="rtl"><mark>Plan the work, focus on risk, report the evidence, and use tools thoughtfully.</mark> المصدر: ISTQB CTFL Syllabus v4.0.1 (Sept 2024).</p></div></div></details>
+<details class="sec"><summary><span class="num">2</span><h3>Test Plan: Purpose & Content <span class="en" style="font-weight:600;color:var(--muted)">(Slides 3–4)</span></h3></summary><div class="body"><div class="box def"><span class="lbl">Definition</span><p>A <b>test plan</b> describes the <mark>test objectives, resources and processes</mark> for a test project.</p></div><ul dir="rtl"><li>بيوثّق <b>الوسائل والجدول الزمني</b> لتحقيق أهداف الـ testing.</li><li>بيساعد إن الأنشطة اللي اتنفذت <b>تحقق المعايير المحددة</b>.</li><li>وسيلة <b>تواصل</b> مع الفريق والـ stakeholders.</li></ul><h4>Test plan content</h4><div class="tw"><table dir="ltr"><thead><tr><th>Item</th><th>Examples</th></tr></thead><tbody><tr><td>Context of testing</td><td>test scope, test objectives, test basis</td></tr><tr><td>Assumptions and constraints</td><td>of the test project</td></tr><tr><td>Stakeholders</td><td>roles, responsibilities, relevance to testing, hiring and training needs</td></tr><tr><td>Communication</td><td>forms and frequency, documentation templates</td></tr><tr><td>Risk register</td><td>product risks, project risks</td></tr><tr><td>Budget and schedule</td><td>—</td></tr><tr><td>Test approach</td><td><span class="x">extra</span> الخطة بتسجّل كمان الـ independence وأي deviations عن الـ policy/strategy</td></tr></tbody></table></div><div class="box mem"><span class="lbl">Trigger</span><p>"<b>C</b>ontext, <b>A</b>ssumptions, <b>S</b>takeholders, <b>C</b>ommunication, <b>R</b>isks, <b>B</b>udget" → <b>CASCRB</b></p></div></div></details>
+<details class="sec"><summary><span class="num">3</span><h3>Release & Iteration Planning <span class="en" style="font-weight:600;color:var(--muted)">(Slides 5–6)</span></h3></summary><div class="body"><div dir="rtl"><p>في الـ iterative SDLCs بيحصل نوعين planning:</p></div><div class="tw"><table dir="ltr"><thead><tr><th></th><th>Release planning</th><th>Iteration planning</th></tr></thead><tbody><tr><td>Looks ahead to</td><td>Release of the product</td><td>End of a single iteration</td></tr><tr><td>Concerned with</td><td>Product backlog (define / re-define; refine large user stories into smaller ones)</td><td>Iteration backlog</td></tr><tr><td>Example (slide 6)</td><td>Complete registration system: Sprint 1 Login, Sprint 2 Registration, Sprint 3 Results</td><td>Each sprint has its own iteration planning</td></tr></tbody></table></div><div dir="rtl"><p>الـ testers بيساهموا بـ <b>testability, risks, effort estimates, test approach</b>.</p></div></div></details>
+<details class="sec"><summary><span class="num">4</span><h3>Entry & Exit Criteria <span class="en" style="font-weight:600;color:var(--muted)">(Slides 7–8)</span></h3></summary><div class="body"><div class="flow"><span class="chip a">Entry criteria: ready to start?</span><i>→</i><span class="chip">Testing: perform activity</span><i>→</i><span class="chip">Exit criteria: ready to finish?</span></div><div class="box def"><span class="lbl">Definitions</span><p><b>Entry criteria</b> define the <mark>preconditions for undertaking</mark> a given activity.</p><p><b>Exit criteria</b> define <mark>what must be achieved to declare an activity completed</mark>.</p></div><p>Defined <b>for each test level</b>, and differ based on the test objectives.</p><div class="tw"><table dir="ltr"><thead><tr><th></th><th>Typical examples</th></tr></thead><tbody><tr><td>Entry</td><td><b>Resources</b> (people, tools, environments, test data, budget, time) · <b>Testware</b> (test basis, testable requirements, user stories, test cases) · <b>Initial quality</b> of the test object (e.g., all smoke tests passed)</td></tr><tr><td>Exit · thoroughness measures</td><td>coverage achieved, unresolved defects, defect density, failed test cases</td></tr><tr><td>Exit · binary yes/no</td><td>planned tests executed, static testing performed, all defects found reported, all regression tests automated</td></tr></tbody></table></div><div class="box trap"><span class="lbl">Trap</span><p dir="rtl">لو خلصت الوقت أو الميزانية ممكن تبقى exit criterion، لكن <b>الإنهاء بدري محتاج stakeholders يراجعوا ويقبلوا risk الـ go-live</b>.</p></div><div class="box mem"><span class="lbl">Agile</span><p><span class="x">extra</span> Entry ≈ <b>Definition of Ready</b> · Exit ≈ <b>Definition of Done</b></p></div></div></details>
+<details class="sec"><summary><span class="num">5</span><h3>Estimating Test Effort <span class="en" style="font-weight:600;color:var(--muted)">(Slides 9–13)</span></h3></summary><div class="body"><div class="box def"><span class="lbl">Definition</span><p>Test effort estimation = <mark>predicting the amount of test-related work</mark> needed to meet the test objectives.</p></div><div dir="rtl"><ul><li>لازم توضّح للـ stakeholders إن التقدير <b>مبني على assumptions</b> و<b>دايمًا فيه estimation error</b>.</li><li>تقدير المهام <b>الصغيرة أدق</b> من الكبيرة.</li><li>Effort = شغل (person-hours/days) <b>مش</b> مدة تقويمية.</li></ul></div><div class="tw"><table dir="ltr"><thead><tr><th>Technique</th><th>Type</th><th>Idea</th></tr></thead><tbody><tr><td>Ratios</td><td>Metrics-based</td><td>أرقام من مشاريع سابقة في المنظمة ← ratios "standard" لمشاريع مشابهة</td></tr><tr><td>Extrapolation</td><td>Metrics-based</td><td>قياسات من المشروع الحالي بدري، وبعد observations كفاية تقرّب الشغل المتبقي (model رياضي)</td></tr><tr><td>Wideband Delphi</td><td>Expert-based, iterative</td><td>كل خبير يقدّر لوحده ← feedback ← تقدير جديد لوحده ← تكرار لحد consensus. <b>Planning Poker</b> = variant للـ Agile</td></tr><tr><td>Three-point</td><td>Expert-based</td><td>a (optimistic), m (most likely), b (pessimistic)</td></tr></tbody></table></div><div class="box key"><span class="lbl">Formulas</span><p class="mono" style="display:block;background:none;padding:0">E = (a + 4m + b) / 6   (weighted mean)
+SD = (b − a) / 6</p></div><h4>Worked examples (slide 13)</h4><div class="tw"><table dir="ltr"><thead><tr><th>Method</th><th>Assumptions</th><th>Result</th></tr></thead><tbody><tr><td>Ratio</td><td>Dev : Test = 3 : 2, dev effort = 60 person-days</td><td>60 × 2 / 3 = <b>40 person-days</b></td></tr><tr><td>Three-point</td><td>a=4, m=7, b=16 (person-hours)</td><td>E = (4+28+16)/6 = <b>8</b>, SD = 12/6 = <b>2</b></td></tr></tbody></table></div><div class="box trap"><span class="lbl">Traps</span><p dir="rtl">E ± SD <b>مش مدى تسليم مضمون</b> (مش 6–10 ساعات guaranteed). والصفّين بيقدّروا scopes مختلفة فمتجمعش وحداتهم. الـ ratio = <b>release-level</b>، والـ three-point = <b>task صغيرة</b>.</p></div></div></details>
+<details class="sec"><summary><span class="num">6</span><h3>Test Case Prioritization <span class="en" style="font-weight:600;color:var(--muted)">(Slides 14–16)</span></h3></summary><div class="body"><div class="tw"><table dir="ltr"><thead><tr><th>Strategy</th><th>Rule</th></tr></thead><tbody><tr><td>Risk-based</td><td>Test cases covering the most important risks first</td></tr><tr><td>Coverage-based</td><td>Test cases achieving the highest coverage first</td></tr><tr><td>Requirements-based</td><td>Test cases of the most important requirements first</td></tr><tr><td>Additional coverage</td><td><span class="x">extra</span> نختار الـ test اللي بيضيف أكبر coverage <b>جديد</b> في كل خطوة</td></tr></tbody></table></div><div dir="rtl"><p><b>Dependencies:</b> لو test عالي الأولوية معتمد على test أقل أولوية، <mark>الأقل لازم يتنفذ الأول</mark>. و<b>resource availability</b> بتأثر على الجدول.</p></div><h4>Example: execution order (slide 15)</h4><div class="tw"><table dir="ltr"><thead><tr><th>Test</th><th>Risk priority</th><th>Dependency</th></tr></thead><tbody><tr><td>T1 · Sign in</td><td>Medium</td><td>None</td></tr><tr><td>T2 · Reject totals above 18 credits</td><td>High</td><td>T1</td></tr><tr><td>T3 · Change profile picture</td><td>Low</td><td>T1</td></tr></tbody></table></div><p>Order: <b>T1 → T2 → T3</b> (T1 first لأن T2 معتمد عليه).</p><h4>Coverage vs additional coverage (slide 16)</h4><div class="tw"><table dir="ltr"><thead><tr><th>Test</th><th>R1</th><th>R2</th><th>R3</th><th>R4</th></tr></thead><tbody><tr><td>T1</td><td>✓</td><td>✓</td><td>✓</td><td></td></tr><tr><td>T2</td><td>✓</td><td>✓</td><td></td><td></td></tr><tr><td>T3</td><td></td><td></td><td></td><td>✓</td></tr></tbody></table></div><ul><li><b>Coverage-based:</b> T1, T2, T3 (by total coverage).</li><li><b>Additional coverage:</b> T1, then <b>T3</b> (covers new R4); T2 adds nothing new.</li></ul></div></details>
+<details class="sec"><summary><span class="num">7</span><h3>The Test Pyramid <span class="en" style="font-weight:600;color:var(--muted)">(Slide 17)</span></h3></summary><div class="body"><div dir="rtl"><p>Model بيوضّح إن الـ tests ليها <b>granularity</b> مختلفة. عدد الـ layers وأسماءها ممكن تختلف.</p></div><div class="tw"><table dir="ltr"><thead><tr><th>Layer</th><th>Characteristics</th><th>How many</th></tr></thead><tbody><tr><td>Top: UI / end-to-end</td><td>Complex, high-level, slower, check more functionality</td><td>Fewer</td></tr><tr><td>Middle: Service / Integration</td><td>—</td><td>—</td></tr><tr><td>Bottom: Unit</td><td>Small, isolated, fast, check a small piece of functionality</td><td>A lot (for reasonable coverage)</td></tr></tbody></table></div><p>Axes in the picture: going down = <b>more isolation, faster</b>; going up = <b>more integration, slower, higher cost</b>.</p></div></details>
+<details class="sec"><summary><span class="num">8</span><h3>Testing Quadrants <span class="en" style="font-weight:600;color:var(--muted)">(Slides 18–20)</span></h3></summary><div class="body"><div dir="rtl"><p>محورين: <b>business facing / technology facing</b> و<b>support the team</b> (يوجّه التطوير) / <b>critique the product</b> (يقيس السلوك مقابل التوقعات).</p></div><div class="tw"><table dir="ltr"><thead><tr><th>Quadrant</th><th>Viewpoint / purpose</th><th>Examples</th><th>Automation (notes)</th></tr></thead><tbody><tr><td>Q1</td><td>Technology facing · Support the team</td><td>Component tests; component integration tests</td><td>Automated, in CI</td></tr><tr><td>Q2</td><td>Business facing · Support the team</td><td>Functional tests; examples; user story tests; API testing</td><td>Manual or automated</td></tr><tr><td>Q3</td><td>Business facing · Critique the product</td><td>Exploratory testing; usability testing; UAT</td><td>Often manual</td></tr><tr><td>Q4</td><td>Technology facing · Critique the product</td><td>Smoke tests; non-functional tests except usability (e.g., performance, security)</td><td>Often automated</td></tr></tbody></table></div><div class="box trap"><span class="lbl">Trap</span><p dir="rtl">الـ quadrants <b>بتنظّم</b> الـ testing، مش <b>ترتيب تنفيذ</b>. و Q3 فيها usability (مش Q4).</p></div><div class="box mem"><span class="lbl">Trigger</span><p dir="rtl">Q1 تحت-شمال (tech + team) ← Q2 فوق-شمال ← Q3 فوق-يمين ← Q4 تحت-يمين. <b>Support = شمال، Critique = يمين</b>.</p></div></div></details>
+<details class="sec"><summary><span class="num">9</span><h3>Risk & Risk-Based Testing <span class="en" style="font-weight:600;color:var(--muted)">(Slides 21–26)</span></h3></summary><div class="body"><div class="box def"><span class="lbl">Definition</span><p><b>Risk</b> is a potential event, hazard, threat, or situation whose occurrence causes an adverse effect.</p></div><div class="flow"><span class="chip a">Risk analysis = identification + assessment</span><i>→</i><span class="chip">Risk control = mitigation + monitoring</span></div><p><b>Risk-based testing</b> = test activities are <mark>selected, prioritized and managed based on risk analysis and risk control</mark>.</p><div class="tw"><table dir="ltr"><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Risk likelihood</td><td>Probability of occurrence (greater than 0 and less than 1)</td></tr><tr><td>Risk impact (harm)</td><td>Consequences of the occurrence</td></tr><tr><td>Risk level (quantitative)</td><td>likelihood × impact. Qualitative: use a matrix</td></tr></tbody></table></div><div class="box trap"><span class="lbl">Trap</span><p dir="rtl">متضربش أرقام categories عشوائية وتسمّي الناتج probability. والأعلى risk level = الأهم في التعامل.</p></div><h4>Project risks vs product risks</h4><div class="tw"><table dir="ltr"><thead><tr><th></th><th>Project risks</th><th>Product risks</th></tr></thead><tbody><tr><td>Related to</td><td>Management and control of the project</td><td>Product quality characteristics</td></tr><tr><td>Examples</td><td>Schedule, budget, scope; staff shortages, inaccurate estimates, supplier failure</td><td>Functionality, security, performance, usability; wrong functionality, incorrect calculations, inadequate response time, security vulnerabilities</td></tr></tbody></table></div><h4>Product risk analysis</h4><ul><li><b>Risk identification</b> = comprehensive list of risks (brainstorming, workshops, interviews, cause-effect diagrams).</li><li><b>Risk assessment</b>: quantitative, qualitative or mixed; also categorizes and prioritizes. Aims to minimize <b>residual risk</b>, ideally begins early in the SDLC.</li></ul><h4>How risk analysis shapes testing</h4><ol><li>Determine the test scope</li><li>Determine test levels and propose test types</li><li>Determine test techniques and coverage</li><li>Estimate test effort per task</li><li>Prioritize testing to find critical defects as early as possible</li><li>Decide whether activities other than testing could reduce risk</li></ol><h4>Product risk control</h4><ul><li><b>Mitigation</b> = implement the actions proposed in assessment to reduce the risk level.</li><li><b>Monitoring</b> = make sure mitigation is effective, get info to improve assessment, identify emerging risks.</li><li>Response options: <b>mitigation, acceptance, transfer, contingency plan</b>.</li><li>Testing-based mitigation: skills and independence, reviews, static analysis, techniques and coverage, test types, dynamic testing, regression testing.</li></ul></div></details>
+<details class="sec"><summary><span class="num">10</span><h3>Monitoring, Control & Completion <span class="en" style="font-weight:600;color:var(--muted)">(Slides 27–31)</span></h3></summary><div class="body"><div class="tw"><table dir="ltr"><thead><tr><th>Activity</th><th>What it does</th></tr></thead><tbody><tr><td>Test monitoring</td><td>Gathering information about testing</td></tr><tr><td>Test control</td><td>Uses monitoring info to give control directives, guidance and corrective actions for the most effective and efficient testing</td></tr><tr><td>Test completion</td><td>Collects data from completed activities to consolidate experience, testware and other relevant info</td></tr></tbody></table></div><div dir="rtl"><p>Monitoring = <b>الأدلة</b>، Control = <b>الرد عليها</b>. Completion بيحصل عند milestones: نهاية test level / iteration / project / release، وكمان عند <b>إلغاء</b> المشروع.</p></div><h4>Metrics</h4><div class="tw"><table dir="ltr"><thead><tr><th>Type</th><th>Examples</th></tr></thead><tbody><tr><td>Project progress</td><td>task completion, resource usage, test effort</td></tr><tr><td>Test progress</td><td>test case implementation progress, environment preparation, test cases run/not run, passed/failed, execution time</td></tr><tr><td>Product quality</td><td>availability, response time, mean time to failure</td></tr><tr><td>Defect</td><td>number and priorities found/fixed, defect density, defect detection percentage</td></tr><tr><td>Risk</td><td>residual risk level</td></tr><tr><td>Coverage</td><td>requirements coverage, code coverage</td></tr><tr><td>Cost</td><td>cost of testing, organizational cost of quality</td></tr></tbody></table></div><p>Interpret metrics against objectives and context; a count alone is not a quality verdict.</p><h4>Reports</h4><div class="tw"><table dir="ltr"><thead><tr><th>Test progress report</th><th>Test completion report</th></tr></thead><tbody><tr><td>Supports ongoing <b>test control</b>; enough info to change schedule, resources or plan</td><td>Summarizes a test activity (level, cycle, iteration); info for subsequent testing</td></tr><tr><td>Testing period</td><td>Test summary</td></tr><tr><td>Progress; notable deviations</td><td>Testing and product quality evaluation</td></tr><tr><td>Impediments and workarounds</td><td>Deviations from the test plan</td></tr><tr><td>Test metrics</td><td>Impediments, workarounds; test metrics</td></tr><tr><td>New and changed risks</td><td>Unmitigated risks, defects not fixed</td></tr><tr><td>Testing planned for next period</td><td>Lessons learned</td></tr></tbody></table></div><h4>Communicating status</h4><p>Verbal · dashboards (CI/CD dashboards, task boards, burn-down charts) · electronic channels (email, chat) · online documentation · formal test reports. <b>Tailor to the stakeholder.</b></p></div></details>
+<details class="sec"><summary><span class="num">11</span><h3>Configuration Management (CM) <span class="en" style="font-weight:600;color:var(--muted)">(Slides 32–33)</span></h3></summary><div class="body"><div class="box def"><span class="lbl">Definition</span><p>CM is a discipline for <mark>identifying, controlling, and tracking</mark> work products (test plans, strategies, conditions, cases, scripts, results, logs, reports) as <b>configuration items</b>.</p></div><ul><li>All CIs, incl. <b>test items</b>, are <b>uniquely identified, version controlled, tracked for changes, related to other CIs</b> → <b>traceability</b>.</li><li>For a complex CI (e.g., test environment) CM records its components, relationships and versions.</li><li>When approved for testing it becomes a <b>baseline</b>, changed <b>only through formal change control</b>.</li><li>CM keeps a record of changed CIs when a new baseline is created.</li><li>You can <b>revert to a previous baseline</b> to reproduce previous test results.</li></ul></div></details>
+<details class="sec"><summary><span class="num">12</span><h3>Defect Management <span class="en" style="font-weight:600;color:var(--muted)">(Slides 34–35)</span></h3></summary><div class="body"><div dir="rtl"><p>على الأقل: <b>workflow</b> من الاكتشاف للإغلاق + <b>rules للتصنيف</b>.</p></div><div class="flow"><span class="chip a">Log</span><i>→</i><span class="chip">Analyze & classify</span><i>→</i><span class="chip">Decide response (fix / keep)</span><i>→</i><span class="chip">Close</span></div><ul><li>Anomaly ممكن يكون <b>defect, false positive, أو change request</b>.</li><li>Objectives of defect reports: give handlers enough info to resolve; track work-product quality; give ideas for process improvement.</li><li>مش كل anomaly defect مؤكد، ومش كل report لازم يتصلّح.</li></ul><h4>Defect report contents</h4><div class="tw"><table dir="ltr"><thead><tr><th>Field</th><th>Notes</th></tr></thead><tbody><tr><td>Unique identifier</td><td></td></tr><tr><td>Title</td><td>short summary</td></tr><tr><td>Date, issuing organization, author (with role)</td><td></td></tr><tr><td>Test object and test environment</td><td></td></tr><tr><td>Expected and actual results</td><td></td></tr><tr><td>Severity</td><td>degree of impact on stakeholders or requirements</td></tr><tr><td>Priority to fix</td><td></td></tr><tr><td>References</td><td>e.g., to the test case</td></tr><tr><td>Also</td><td>context, reproduction steps, evidence (logs, screenshots), status</td></tr></tbody></table></div><div class="box trap"><span class="lbl">Trap</span><p dir="rtl"><b>Severity</b> = حجم الأثر. <b>Priority</b> = أولوية الإصلاح. مش نفس الحاجة.</p></div></div></details>
+<details class="sec"><summary><span class="num">13</span><h3>Chapter 6: Tool Support for Testing <span class="en" style="font-weight:600;color:var(--muted)">(Slides 37–38)</span></h3></summary><div class="body"><div class="tw"><table dir="ltr"><thead><tr><th>Tool type</th><th>Role</th></tr></thead><tbody><tr><td>Test management</td><td>Efficiency: manage SDLC, requirements, tests, defects, configuration</td></tr><tr><td>Static testing</td><td>Reviews and static analysis</td></tr><tr><td>Test design and implementation</td><td>Generate test cases, test data, test procedures</td></tr><tr><td>Test execution and coverage</td><td>Automated execution and coverage measurement</td></tr><tr><td>Non-functional testing</td><td>Non-functional testing hard or impossible manually</td></tr><tr><td>DevOps</td><td>Delivery pipeline, workflow tracking, automated build, CI/CD</td></tr><tr><td>Collaboration</td><td>Facilitate communication</td></tr><tr><td>Scalability / deployment standardization</td><td>Virtual machines, containerization</td></tr><tr><td>Any other</td><td>e.g., a spreadsheet is a test tool in testing context</td></tr></tbody></table></div></div></details>
+<details class="sec"><summary><span class="num">14</span><h3>Benefits & Risks of Test Automation <span class="en" style="font-weight:600;color:var(--muted)">(Slides 39–40)</span></h3></summary><div class="body"><div class="grid"><div class="tile"><h4>Benefits</h4><ul><li>Time saved on repetitive manual work</li><li>Prevents simple human errors (consistency, repeatability)</li><li>More objective assessment (e.g., coverage) and measures too complex for humans</li><li>Easier access to info for test management and reporting</li><li>Reduced execution time → earlier defect detection, faster feedback, faster time to market</li><li>More time for testers to design new, deeper, more effective tests</li></ul></div><div class="tile"><h4>Risks</h4><ul><li>Unrealistic expectations (functionality, ease of use)</li><li>Inaccurate estimates of time, cost, effort (introduce tool, maintain scripts, change manual process)</li><li>Using a tool when manual testing is more appropriate</li><li>Relying on a tool too much (ignoring human critical thinking)</li><li>Tool not compatible with the development platform</li><li>Also: vendor dependency, abandoned open-source tools, regulatory / safety requirements</li></ul></div></div><p dir="rtl"><mark>مجرد شراء tool مش بيضمن النجاح.</mark></p></div></details>
+<details class="sec"><summary><span class="num">15</span><h3>Interactive Calculators <span class="en" style="font-weight:600;color:var(--muted)">(interactive)</span></h3></summary><div class="body"><div class="tool"><h4>Three-point estimation</h4>
+<div class="presets" id="dPre"><button type="button" class="fb" data-i="0">Slide (4, 7, 16)</button><button type="button" class="fb" data-i="1">Practice (2, 5, 14)</button></div>
+<div class="lab"><div><label for="tA">a (optimistic)</label><input type="text" id="tA" value="4" inputmode="decimal"></div><div><label for="tM">m (most likely)</label><input type="text" id="tM" value="7" inputmode="decimal"></div><div><label for="tB">b (pessimistic)</label><input type="text" id="tB" value="16" inputmode="decimal"></div></div>
+<ul class="steps" id="tOut"></ul></div>
+<div class="tool"><h4>Ratio estimation</h4><div class="lab"><div><label for="rD">Dev effort</label><input type="text" id="rD" value="60" inputmode="decimal"></div><div><label for="rR1">Dev part</label><input type="text" id="rR1" value="3" inputmode="decimal"></div><div><label for="rR2">Test part</label><input type="text" id="rR2" value="2" inputmode="decimal"></div></div><ul class="steps" id="rOut"></ul></div>
+<div class="tool"><h4>Quantitative risk level</h4><div class="lab"><div><label for="kL">Likelihood (0–1)</label><input type="text" id="kL" value="0.2" inputmode="decimal"></div><div><label for="kI">Impact</label><input type="text" id="kI" value="50000" inputmode="decimal"></div></div><ul class="steps" id="kOut"></ul></div></div></details>
+</div></section>
+<section class="panel" id="p-summary" hidden>
+<h2 class="ph">Phase 2 · Smart Summary</h2>
+<p class="lede" dir="rtl">الملخص عالي الأهمية، مرتب من الفكرة الرئيسية للتفاصيل.</p>
+<div dir="rtl"><details class="sec" open><summary><span class="num">1</span><h3>Chapter 5 · Planning <span class="en" style="font-weight:600;color:var(--muted)">(5.1)</span></h3></summary><div class="body"><ul><li><b>Test plan</b>: objectives, resources, processes · documents means + schedule · communication tool</li><li>Content: context, assumptions/constraints, stakeholders, communication, risk register, budget/schedule</li><li><b>Release</b> planning (product backlog) vs <b>iteration</b> planning (iteration backlog)</li><li><b>Entry</b> = preconditions · <b>Exit</b> = what to achieve to complete; per test level</li><li><b>Estimation</b>: ratios, extrapolation (metrics) · Wideband Delphi, three-point (expert)</li><li>E = (a+4m+b)/6 · SD = (b−a)/6</li><li><b>Prioritization</b>: risk, coverage, requirements, dependencies, resources</li><li><b>Pyramid</b>: unit (many, fast) → service → UI (few, slow)</li><li><b>Quadrants</b>: Q1 tech/team · Q2 business/team · Q3 business/critique · Q4 tech/critique</li></ul></div></details>
+<details class="sec"><summary><span class="num">2</span><h3>Chapter 5 · Risk <span class="en" style="font-weight:600;color:var(--muted)">(5.2)</span></h3></summary><div class="body"><ul><li>Risk = event whose occurrence causes adverse effect</li><li>Analysis (identify + assess) · Control (mitigate + monitor)</li><li>Level = <b>likelihood × impact</b></li><li><b>Project</b> risks (management) vs <b>product</b> risks (quality)</li><li>Responses: mitigation, acceptance, transfer, contingency</li></ul></div></details>
+<details class="sec"><summary><span class="num">3</span><h3>Chapter 5 · Monitoring, CM, Defects <span class="en" style="font-weight:600;color:var(--muted)">(5.3–5.5)</span></h3></summary><div class="body"><ul><li>Monitoring gathers info · Control acts · Completion consolidates</li><li>7 metric types: project, test progress, product quality, defect, risk, coverage, cost</li><li>Progress report (ongoing control) vs completion report (summary + lessons learned)</li><li>CM: identify, version, track, <b>baseline</b>, formal change control, revert</li><li>Defect workflow: log → analyze/classify → respond → close · anomaly = defect / false positive / change request</li><li>Report: ID, title, date/author, object/environment, expected vs actual, severity, priority, references</li></ul></div></details>
+<details class="sec"><summary><span class="num">4</span><h3>Chapter 6 · Tools <span class="en" style="font-weight:600;color:var(--muted)">(6)</span></h3></summary><div class="body"><ul><li>Tool types: management, static, design/implementation, execution/coverage, non-functional, DevOps, collaboration, scalability, any (spreadsheet)</li><li><b>Benefits</b>: time, consistency, objectivity, info access, faster feedback, more time for design</li><li><b>Risks</b>: unrealistic expectations, bad estimates, wrong use, over-reliance, incompatibility, vendor / open-source / regulatory</li></ul></div></details>
+</div></section>
+<section class="panel" id="p-memory" hidden>
+<h2 class="ph">Phase 3 · Memory Optimization</h2>
+<p class="lede" dir="rtl">Chunking وmnemonics وجداول مقارنة وفخاخ وجدول مراجعة وflashcards.</p>
+<div dir="rtl"><details class="sec" open><summary><span class="num">1</span><h3>Chunking · 6 chunks</h3></summary><div class="body"><div class="grid"><div class="tile"><h4>1 · Plan</h4><p>Test plan, release/iteration, entry/exit</p></div><div class="tile"><h4>2 · Estimate & order</h4><p>4 techniques, prioritization, pyramid, quadrants</p></div><div class="tile"><h4>3 · Risk</h4><p>likelihood × impact, project vs product, control</p></div><div class="tile"><h4>4 · Monitor & report</h4><p>metrics, progress vs completion</p></div><div class="tile"><h4>5 · CM & defects</h4><p>baseline, workflow, report fields</p></div><div class="tile"><h4>6 · Tools</h4><p>types, benefits, risks</p></div></div></div></details>
+<details class="sec"><summary><span class="num">2</span><h3>Mnemonics</h3></summary><div class="body"><div class="box mem"><span class="lbl">Estimation 4</span><p><b>R-E-D-T</b>: <b>R</b>atios, <b>E</b>xtrapolation, <b>D</b>elphi, <b>T</b>hree-point. (أول 2 metrics-based، آخر 2 expert-based)</p></div><div class="box mem"><span class="lbl">Risk</span><p><b>A</b>nalysis = <b>I</b>dentify + <b>A</b>ssess · <b>C</b>ontrol = <b>M</b>itigate + <b>M</b>onitor → "<b>I A, M M</b>"</p></div><div class="box mem"><span class="lbl">Response options</span><p><b>MATC</b>: Mitigation, Acceptance, Transfer, Contingency</p></div><div class="box mem"><span class="lbl">Quadrants</span><p dir="rtl"><b>Q1 و Q4 = technology</b>، <b>Q2 و Q3 = business</b>. <b>Q1 و Q2 = support the team</b>، <b>Q3 و Q4 = critique the product</b>.</p></div></div></details>
+<details class="sec"><summary><span class="num">3</span><h3>Comparison Tables</h3></summary><div class="body"><div class="tw"><table dir="ltr"><thead><tr><th></th><th>Project risk</th><th>Product risk</th></tr></thead><tbody><tr><td>About</td><td>Management & control</td><td>Quality characteristics</td></tr><tr><td>Example</td><td>Staff shortage</td><td>Security vulnerability</td></tr></tbody></table></div><div class="tw"><table dir="ltr"><thead><tr><th></th><th>Entry</th><th>Exit</th></tr></thead><tbody><tr><td>Meaning</td><td>Preconditions to start</td><td>What to achieve to finish</td></tr><tr><td>Agile</td><td>Definition of Ready</td><td>Definition of Done</td></tr></tbody></table></div><div class="tw"><table dir="ltr"><thead><tr><th></th><th>Ratios</th><th>Extrapolation</th></tr></thead><tbody><tr><td>Data from</td><td>Past projects</td><td>Current project, early observations</td></tr></tbody></table></div><div class="tw"><table dir="ltr"><thead><tr><th></th><th>Monitoring</th><th>Control</th><th>Completion</th></tr></thead><tbody><tr><td>Does</td><td>Gather info</td><td>Directives / corrective actions</td><td>Consolidate experience, testware</td></tr></tbody></table></div><div class="tw"><table dir="ltr"><thead><tr><th></th><th>Progress report</th><th>Completion report</th></tr></thead><tbody><tr><td>Purpose</td><td>Ongoing control</td><td>Summary of a finished activity</td></tr></tbody></table></div><div class="tw"><table dir="ltr"><thead><tr><th></th><th>Severity</th><th>Priority</th></tr></thead><tbody><tr><td>Meaning</td><td>Degree of impact</td><td>Priority to fix</td></tr></tbody></table></div></div></details>
+<details class="sec"><summary><span class="num">4</span><h3>Common Mistakes & Traps</h3></summary><div class="body"><div class="box trap"><span class="lbl">فخاخ</span><ul dir="rtl"><li>E ± SD مش مدى مضمون، والـ effort مش مدة تقويمية.</li><li>Risk level = likelihood × impact (likelihood بين 0 و1 مش شامل).</li><li>Project risk ≠ product risk.</li><li>Quadrants مش ترتيب تنفيذ. Usability في Q3.</li><li>Coverage-based ≠ additional coverage (T1,T2,T3 مقابل T1,T3).</li><li>Dependency: الأقل أولوية بيتنفذ الأول لو الأعلى معتمد عليه.</li><li>Baseline بتتغير بس بـ formal change control.</li><li>Anomaly مش لازم يكون defect، والـ report مش لازم يتصلّح.</li><li>الإنهاء بدري = stakeholders يقبلوا الـ risk.</li><li>الـ tool مش بيضمن النجاح.</li></ul></div></div></details>
+<details class="sec"><summary><span class="num">5</span><h3>Spaced Repetition · جدول المراجعة</h3></summary><div class="body"><div class="tw"><table dir="ltr"><thead><tr><th>When</th><th>What to review</th></tr></thead><tbody><tr><td>Today</td><td>Explanation sections 1–8 + 10 flashcards</td></tr><tr><td>+1 day</td><td>Sections 9–14 + MCQs easy/medium</td></tr><tr><td>+3 days</td><td>Traps + Written S1–S7 + calculators</td></tr><tr><td>+7 days</td><td>Long questions L1–L4 + Tricky MCQs</td></tr><tr><td>Night before</td><td>Revision sheet + checklist</td></tr></tbody></table></div></div></details>
+<details class="sec"><summary><span class="num">6</span><h3>Flashcards</h3></summary><div class="body"><p>اضغط على الكارت عشان يتقلب. استخدم "Mark Hard" للكروت اللي غلطت فيها.</p><div class="fcn" style="justify-content:space-between;margin-bottom:4px"><span id="fcCount" class="sm-btn" style="border:0;background:none"></span><span><button class="sm-btn" id="fcFilter" type="button" aria-pressed="false">Show only Hard</button></span></div><div class="fcw"><div class="fc" id="fc" tabindex="0" role="button" aria-label="Flashcard, press to flip"><div class="face front" dir="auto"><small>Question</small><div id="fcQ"></div></div><div class="face back" dir="auto"><small>Answer</small><div id="fcA"></div></div></div></div><div class="fcn"><button class="fb" id="fcPrev" type="button">Prev</button><button class="fb" id="fcHard" type="button" aria-pressed="false">Mark Hard</button><button class="fb" id="fcShuf" type="button">Shuffle</button><button class="fb" id="fcNext" type="button">Next</button></div></div></details>
+</div></section>
+<section class="panel" id="p-mcq" hidden>
+<h2 class="ph">Phase 4 · MCQs <span class="x" style="font-size:.7rem">48 questions</span></h2>
+<p class="lede" dir="rtl">اضغط على اختيار عشان تشوف الإجابة والتفسير. الاختيارات بتتخلط كل مرة. <span class="x">beyond slides</span> معناها السؤال من خارج الـ slides.</p>
+<div class="score" id="score"><div class="row"><span id="sAns">Answered 0 / 48</span><span id="sOk">Correct 0</span><span id="sAcc">Accuracy –</span></div><div class="pbar"><i id="sBar"></i></div></div>
+<div class="ctrls" role="group" aria-label="Filters">
+<button class="fb" data-lv="all" aria-pressed="true">All</button><button class="fb" data-lv="easy" aria-pressed="false">Easy</button><button class="fb" data-lv="medium" aria-pressed="false">Medium</button><button class="fb" data-lv="hard" aria-pressed="false">Hard</button><button class="fb" data-lv="tricky" aria-pressed="false">Tricky</button>
+<span style="flex:1"></span><button class="fb" id="mShuf" type="button">Shuffle</button><button class="fb" id="mReveal" type="button" aria-pressed="false">Show all answers</button><button class="fb" id="mReset" type="button">Reset</button></div>
+<div id="mList"></div>
+<div class="box key" id="mDone" hidden dir="rtl"><span class="lbl">Result</span><p id="mDoneTxt"></p></div>
+</section>
+<section class="panel" id="p-written" hidden>
+<h2 class="ph">Phase 4 · Written Questions</h2>
+<p class="lede" dir="rtl">اكتب إجابتك الأول على ورقة، وبعدين افتح الـ model answer وقارن.</p>
+<h3 style="margin:18px 0 10px">Short-answer questions</h3><details class="wq"><summary><span class="mk">2 marks</span><span class="t">S1. What is a test plan and why is it used?</span></summary><div class="ans"><h5>Model answer</h5><p>A <b>test plan</b> describes the <b>test objectives, resources and processes</b> for a test project. It documents the means and schedule for achieving the objectives, helps ensure the performed activities meet the established criteria, and serves as a means of communication with team members and stakeholders.</p></div></details>
+<details class="wq"><summary><span class="mk">3 marks</span><span class="t">S2. Distinguish release planning from iteration planning.</span></summary><div class="ans"><h5>Model answer</h5><p><b>Release planning</b> looks ahead to the release of a product, defines and re-defines the <b>product backlog</b> and may refine large user stories into smaller ones. <b>Iteration planning</b> looks ahead to the end of a single iteration and concerns the <b>iteration backlog</b>. Testers contribute testability, risks, effort estimates and the test approach.</p></div></details>
+<details class="wq"><summary><span class="mk">3 marks</span><span class="t">S3. Define entry and exit criteria and give two examples of each.</span></summary><div class="ans"><h5>Model answer</h5><p><b>Entry criteria</b>: preconditions for undertaking an activity, e.g. availability of test environments and test data; all smoke tests passed. <b>Exit criteria</b>: what must be achieved to declare the activity complete, e.g. achieved coverage level; all planned tests executed. They are defined for each test level and differ by test objective. Ending early requires stakeholders to accept the risk.</p></div></details>
+<details class="wq"><summary><span class="mk">4 marks</span><span class="t">S4. Name the four estimation techniques and classify them.</span></summary><div class="ans"><h5>Model answer</h5><ol><li><b>Ratios</b>: metrics-based, standard ratios from previous projects.</li><li><b>Extrapolation</b>: metrics-based, measurements from the current project.</li><li><b>Wideband Delphi</b>: expert-based, iterative isolated estimates until consensus (Planning Poker variant).</li><li><b>Three-point</b>: expert-based, E = (a+4m+b)/6, SD = (b−a)/6.</li></ol></div></details>
+<details class="wq"><summary><span class="mk">3 marks</span><span class="t">S5. Differentiate project risks from product risks with examples.</span></summary><div class="ans"><h5>Model answer</h5><p><b>Project risks</b> relate to management and control of the project (schedule, budget, scope; e.g. staff shortages, inaccurate estimates, supplier failure). <b>Product risks</b> relate to product quality characteristics (functionality, security, performance, usability; e.g. incorrect calculations, inadequate response time, security vulnerabilities).</p></div></details>
+<details class="wq"><summary><span class="mk">3 marks</span><span class="t">S6. What is a baseline and why does it matter?</span></summary><div class="ans"><h5>Model answer</h5><p>A configuration item (e.g. a test environment) approved for testing becomes a <b>baseline</b> and can only be changed through <b>formal change control</b>. CM records changed items when a new baseline is created, and it is possible to <b>revert to a previous baseline to reproduce previous test results</b>.</p></div></details>
+<details class="wq"><summary><span class="mk">3 marks</span><span class="t">S7. List the typical fields of a defect report.</span></summary><div class="ans"><h5>Model answer</h5><p>Unique identifier; title with short summary; date, issuing organization and author with role; test object and environment; expected and actual results; severity; priority to fix; references (e.g. test case). Also context, reproduction steps, evidence and status.</p></div></details>
+<h3 style="margin:22px 0 10px">Long-form questions</h3><details class="wq"><summary><span class="mk">8 marks</span><span class="t">L1. Explain the three-point and ratio estimation techniques with the slide examples. State two cautions.</span></summary><div class="ans"><h5>Model answer</h5><p><b>Three-point</b> (expert-based): experts give optimistic (a), most likely (m) and pessimistic (b); the final estimate is the weighted mean <b>E = (a + 4m + b)/6</b>, with <b>SD = (b − a)/6</b>. Example a=4, m=7, b=16 person-hours: E = 48/6 = <b>8</b>, SD = 12/6 = <b>2</b>.</p><p><b>Ratio</b> (metrics-based): standard ratios from previous projects. Example: development : testing = 3 : 2 and development = 60 person-days gives testing = 60 × 2/3 = <b>40 person-days</b>.</p><p><b>Cautions:</b> E ± SD is not a guaranteed completion window and effort is not calendar time; the two examples estimate different scopes so their units must not be combined. Estimates rest on assumptions and always carry error.</p></div></details>
+<details class="wq"><summary><span class="mk">8 marks</span><span class="t">L2. Describe the test case prioritization strategies and order T1 (medium, no dependency), T2 (high, depends on T1), T3 (low, depends on T1).</span></summary><div class="ans"><h5>Model answer</h5><p>Strategies: <b>risk-based</b> (most important risks first), <b>coverage-based</b> (highest coverage first), <b>requirements-based</b> (most important requirements first). <b>Dependencies</b> override: if a high-priority test depends on a lower-priority one, the lower-priority test runs first. Resource availability also affects the schedule.</p><p>Order: <b>T1 → T2 → T3</b>. T1 must run first because T2, the highest-risk test, depends on it; then T2 (high), then T3 (low).</p></div></details>
+<details class="wq"><summary><span class="mk">10 marks</span><span class="t">L3. Explain risk-based testing: analysis, control, and how risk analysis shapes testing. Compute the risk level for likelihood 0.2 and impact 50,000.</span></summary><div class="ans"><h5>Model answer</h5><p><b>Risk</b>: a potential event whose occurrence causes an adverse effect. <b>Risk analysis</b> = identification (comprehensive list, via brainstorming, workshops, interviews, cause-effect diagrams) + assessment (likelihood and impact, quantitative / qualitative, categorize, prioritize). <b>Risk control</b> = mitigation (implement the proposed actions) + monitoring (confirm effectiveness, improve assessment, find emerging risks). Responses: mitigation, acceptance, transfer, contingency plan.</p><p><b>Shaping testing</b>: determine test scope; test levels and types; techniques and coverage; effort per task; prioritize to find critical defects early; consider non-testing risk reduction.</p><p><b>Risk level</b> = likelihood × impact = 0.2 × 50,000 = <b>10,000</b>.</p></div></details>
+<details class="wq"><summary><span class="mk">8 marks</span><span class="t">L4. Discuss the benefits and risks of test automation, and name the tool categories supporting testing.</span></summary><div class="ans"><h5>Model answer</h5><p><b>Benefits</b>: saves time on repetitive work; consistency and repeatability prevent simple human errors; more objective assessment and measures too complex for humans; easier access to information for management and reporting; shorter execution gives earlier defect detection and faster feedback; more time to design deeper tests.</p><p><b>Risks</b>: unrealistic expectations; inaccurate estimates of introduction and maintenance effort; using a tool when manual testing is more appropriate; over-reliance and ignoring critical thinking; incompatibility with the development platform; vendor dependency, abandoned open-source tools, regulatory or safety non-compliance.</p><p><b>Tools</b>: test management; static testing; test design and implementation; test execution and coverage; non-functional; DevOps; collaboration; scalability and deployment (VMs, containers); any other aid (e.g. a spreadsheet).</p></div></details>
+</section>
+<section class="panel" id="p-revision" hidden>
+<h2 class="ph">Phase 5 · Rapid Revision</h2>
+<p class="lede" dir="rtl">صفحة واحدة تغطي كل حاجة، وبعدها Night-before cheat sheet.</p>
+<h3 style="margin:8px 0 10px">One-page revision sheet</h3><div class="sheet"><div class="tile"><h4>Plan</h4><ul><li>Objectives, resources, processes</li><li>Context, assumptions, stakeholders, communication, risks, budget</li><li>Release (product backlog) / iteration (iteration backlog)</li></ul></div><div class="tile"><h4>Criteria</h4><ul><li>Entry = preconditions</li><li>Exit = completion</li><li>Per test level</li><li>Early end → stakeholders accept risk</li></ul></div><div class="tile"><h4>Estimation</h4><ul><li>Ratios, extrapolation</li><li>Delphi, three-point</li><li class="mono">E=(a+4m+b)/6</li><li class="mono">SD=(b−a)/6</li><li>60×2/3=40 · (4,7,16)→8, 2</li></ul></div><div class="tile"><h4>Prioritization</h4><ul><li>Risk / coverage / requirements</li><li>Dependencies first</li><li>T1→T2→T3 · additional: T1,T3</li></ul></div><div class="tile"><h4>Pyramid & Quadrants</h4><ul><li>Unit many/fast → UI few/slow</li><li>Q1 comp · Q2 functional/API · Q3 exploratory/usability/UAT · Q4 smoke/non-functional</li></ul></div><div class="tile"><h4>Risk</h4><ul><li>Analysis: identify + assess</li><li>Control: mitigate + monitor</li><li class="mono">level = likelihood × impact</li><li>Project vs product</li><li>Mitigation, acceptance, transfer, contingency</li></ul></div><div class="tile"><h4>Monitor & report</h4><ul><li>Monitor → control → completion</li><li>7 metric types</li><li>Progress (control) vs completion (lessons learned)</li></ul></div><div class="tile"><h4>CM & defects</h4><ul><li>Baseline + formal change control</li><li>Revert to reproduce</li><li>Log → analyze → respond → close</li><li>Defect / false positive / change request</li><li>Severity ≠ priority</li></ul></div><div class="tile"><h4>Tools</h4><ul><li>Management, static, design, execution/coverage, non-functional, DevOps, collaboration, scalability</li><li>Benefits: time, consistency, objectivity, feedback</li><li>Risks: expectations, estimates, over-reliance, compatibility</li></ul></div></div><h3 style="margin:22px 0 10px">Night-before cheat sheet</h3><div class="tw"><table dir="ltr"><thead><tr><th>Topic</th><th>Remember</th></tr></thead><tbody><tr><td>Formulas</td><td>E=(a+4m+b)/6 · SD=(b−a)/6 · risk level = L × I · ratio = dev × test/dev part</td></tr><tr><td>Numbers</td><td>40 person-days · E=8, SD=2 · order T1,T2,T3 · additional T1,T3</td></tr><tr><td>Lists</td><td>Plan 6 items · 4 estimation · 4 quadrants · 7 metrics · 4 risk responses · 9 tool types</td></tr><tr><td>Traps</td><td>E±SD not guaranteed · quadrants not sequence · severity ≠ priority · tool ≠ success</td></tr><tr><td>Always</td><td>Show the formula and numbers; define terms in the slide wording</td></tr></tbody></table></div><h4 style="color:var(--accent)">Last-minute checklist (محفوظة على جهازك)</h4><div id="ckList"></div><h4 style="color:var(--accent)">Exam strategy</h4><div class="grid"><div class="tile"><h4>MCQ</h4><ul><li>احسب بإيدك الأول.</li><li>انتبه للكلمات NOT / ONLY.</li></ul></div><div class="tile"><h4>Written</h4><ul><li>عرّف بكلمات الـ syllabus.</li><li>ادّي مثال من الـ slides.</li></ul></div></div></section>
+</main>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var root=document.documentElement;
+
+/* ---------- theme ---------- */
+function eff(){var a=root.getAttribute('data-theme');if(a)return a;return (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}
+function themeLabel(){$('#themeBtn').textContent=eff()==='dark'?'Light':'Dark'}
+try{var st=localStorage.getItem('istqb-theme');if(st)root.setAttribute('data-theme',st)}catch(e){}
+themeLabel();
+$('#themeBtn').addEventListener('click',function(){var n=eff()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('istqb-theme',n)}catch(e){}themeLabel()});
+
+/* ---------- tabs ---------- */
+var TABS=['explain','summary','memory','mcq','written','revision'];
+function show(name){
+  if(TABS.indexOf(name)<0)name='explain';
+  TABS.forEach(function(t){var p=$('#p-'+t),b=$('#t-'+t);p.hidden=(t!==name);b.setAttribute('aria-selected',t===name?'true':'false');b.tabIndex=t===name?0:-1});
+  window.scrollTo(0,0);expLabel();
+  try{localStorage.setItem('istqb-tab',name)}catch(e){}
+}
+function current(){var h=(location.hash||'').replace('#','');if(TABS.indexOf(h)>=0)return h;var s=null;try{s=localStorage.getItem('istqb-tab')}catch(e){}return TABS.indexOf(s)>=0?s:'explain'}
+$$('.tab').forEach(function(b){b.addEventListener('click',function(){var n=b.getAttribute('data-tab');if(location.hash==='#'+n)show(n);else location.hash=n})});
+window.addEventListener('hashchange',function(){show(current())});
+
+/* expand / collapse */
+function activePanel(){return $$('.panel').filter(function(p){return !p.hidden})[0]}
+function dets(){return $$('details',activePanel())}
+function expLabel(){var d=dets();var allOpen=d.length&&d.every(function(x){return x.open});$('#expandAll').textContent=allOpen?'Collapse all':'Expand all'}
+$('#expandAll').addEventListener('click',function(){var d=dets();var allOpen=d.every(function(x){return x.open});d.forEach(function(x){x.open=!allOpen});expLabel()});
+document.addEventListener('toggle',function(e){if(e.target.tagName==='DETAILS')expLabel()},true);
+
+/* ---------- calculators ---------- */
+function num(id){var v=parseFloat($(id).value.replace(',','.'));return isNaN(v)?null:v}
+function fmt(x){return String(Math.round(x*1e4)/1e4)}
+function rows(id,r){$(id).innerHTML=r.map(function(x){return '<li><span class="k">'+x[0]+'</span><span class="v">'+x[1]+'</span></li>'}).join('')}
+function bad(id){rows(id,[['Input','<span class="bad">Enter numbers in all boxes.</span>']])}
+function tRun(){var a=num('#tA'),m=num('#tM'),b=num('#tB');if(a===null||m===null||b===null)return bad('#tOut');
+  var w=a>m||m>b?[['Check','<span class="bad">Normally a ≤ m ≤ b.</span>']]:[];
+  rows('#tOut',w.concat([['E','('+a+' + 4×'+m+' + '+b+') / 6 = <b>'+fmt((a+4*m+b)/6)+'</b>'],['SD','('+b+' − '+a+') / 6 = <b>'+fmt((b-a)/6)+'</b>'],['Note','E ± SD is not a guaranteed completion interval.']]))}
+function rRun(){var d=num('#rD'),p=num('#rR1'),t=num('#rR2');if(d===null||p===null||t===null||p===0)return bad('#rOut');
+  rows('#rOut',[['Test effort',d+' × '+t+' / '+p+' = <b>'+fmt(d*t/p)+'</b> (same unit as dev effort)']])}
+function kRun(){var l=num('#kL'),i=num('#kI');if(l===null||i===null)return bad('#kOut');
+  rows('#kOut',[['Check',(l>0&&l<1)?'0 < likelihood < 1 ✓':'<span class="bad">likelihood must be greater than 0 and less than 1</span>'],['Risk level','likelihood × impact = '+l+' × '+i+' = <b>'+fmt(l*i)+'</b>']])}
+var PRE=[[4,7,16],[2,5,14]];
+['#tA','#tM','#tB'].forEach(function(x){$(x).addEventListener('input',tRun)});
+['#rD','#rR1','#rR2'].forEach(function(x){$(x).addEventListener('input',rRun)});
+['#kL','#kI'].forEach(function(x){$(x).addEventListener('input',kRun)});
+$('#dPre').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var p=PRE[+b.dataset.i];$('#tA').value=p[0];$('#tM').value=p[1];$('#tB').value=p[2];tRun()});
+tRun();rRun();kRun();
+
+/* ---------- MCQ ---------- */
+var MCQ=[{"l": "easy", "q": "What does a test plan describe?", "c": "Test objectives, resources and processes for a test project", "w": ["Only the test cases to run", "Only the defects found", "The source code structure"], "e": "Slide 3: <b>test objectives, resources and processes</b>."}, {"l": "easy", "q": "Which is NOT a stated purpose of a test plan?", "c": "Replacing the need for test execution", "w": ["Documenting the means and schedule", "Ensuring activities meet established criteria", "Communicating with team members and stakeholders"], "e": "الخطة بتوثّق وتتواصل، مش بتحل محل التنفيذ."}, {"l": "easy", "q": "Which item belongs in a test plan?", "c": "Risk register", "w": ["Source code", "Defect report", "Tool licence key"], "e": "Slide 4: risk register (product + project risks)."}, {"l": "easy", "q": "Release planning looks ahead to…", "c": "The release of a product", "w": ["The end of a single iteration", "The closure of a defect", "Tool selection"], "e": "Release = product backlog. Iteration = end of one iteration."}, {"l": "easy", "q": "Iteration planning is concerned with the…", "c": "Iteration backlog", "w": ["Product backlog only", "Test completion report", "Baseline"], "e": "Slide 5."}, {"l": "easy", "q": "Entry criteria define…", "c": "Preconditions for undertaking a given activity", "w": ["What must be achieved to complete an activity", "Defect severity", "Tool benefits"], "e": "Exit criteria = what must be achieved to complete."}, {"l": "medium", "q": "\"All smoke tests have passed\" is a typical…", "c": "Entry criterion (initial quality of the test object)", "w": ["Exit criterion (binary)", "Risk metric", "Project risk"], "e": "Slide 8: entry criteria include initial quality (e.g., smoke tests passed)."}, {"l": "medium", "q": "\"All regression tests are automated\" is a typical…", "c": "Binary yes/no exit criterion", "w": ["Thoroughness measure", "Entry criterion", "Product risk"], "e": "Binary yes/no exit criteria."}, {"l": "medium", "q": "Which is a thoroughness-measure exit criterion?", "c": "Defect density", "w": ["Static testing has been performed", "Planned tests have been executed", "All defects found are reported"], "e": "Thoroughness = coverage, unresolved defects, defect density, failed tests. الباقي binary."}, {"l": "medium", "q": "Ending testing before exit criteria are met requires…", "c": "Stakeholders to review and accept the risk of going live", "w": ["Nothing, testers decide alone", "Deleting the criteria", "A new tool"], "e": "Slide 8."}, {"l": "medium", "q": "Test effort estimation is best described as…", "c": "Predicting the amount of test-related work needed to meet the objectives", "w": ["Predicting the calendar delivery date", "Counting defects", "Choosing the test tool"], "e": "Effort = person-hours/days."}, {"l": "medium", "q": "Which statement about estimation is correct?", "c": "Estimation of small tasks is usually more accurate than of large ones", "w": ["Estimates are exact", "Large tasks are easier to estimate", "Estimates need no assumptions"], "e": "Slide 9."}, {"l": "medium", "q": "Which two techniques are metrics-based?", "c": "Ratios and extrapolation", "w": ["Wideband Delphi and three-point", "Ratios and Wideband Delphi", "Extrapolation and three-point"], "e": "Delphi وthree-point = expert-based."}, {"l": "medium", "q": "Extrapolation uses data from…", "c": "The current project, measured as early as possible", "w": ["Past projects of the organization", "A single expert only", "The vendor"], "e": "Ratios = past projects."}, {"l": "medium", "q": "Planning Poker is…", "c": "A variant of Wideband Delphi used in Agile", "w": ["A variant of three-point estimation", "A prioritization strategy", "A risk response"], "e": "Slide 11."}, {"l": "hard", "q": "Three-point: a=4, m=7, b=16. What is E?", "c": "8", "w": ["7", "9", "10"], "e": "(4 + 28 + 16)/6 = 48/6 = <b>8</b>."}, {"l": "hard", "q": "Three-point: a=4, m=7, b=16. What is SD?", "c": "2", "w": ["3", "4", "12"], "e": "(16 − 4)/6 = <b>2</b>."}, {"l": "tricky", "q": "With E = 8 and SD = 2 person-hours, the slide says…", "c": "It is not a guaranteed 6–10-hour delivery window", "w": ["Delivery is guaranteed within 6–10 hours", "The task lasts exactly 8 days", "SD is the pessimistic value"], "e": "E estimate، مش مدة مضمونة ومش calendar time."}, {"l": "hard", "q": "Dev : Test = 3 : 2 and dev effort = 60 person-days. Test effort?", "c": "40 person-days", "w": ["90 person-days", "30 person-days", "120 person-days"], "e": "60 × 2/3 = <b>40</b>."}, {"l": "hard", "q": "Three-point: a=2, m=5, b=14. E = ?", "c": "6", "w": ["5", "7", "8"], "e": "(2 + 20 + 14)/6 = 36/6 = <b>6</b>."}, {"l": "medium", "q": "Risk-based prioritization executes first the tests that…", "c": "Cover the most important risks", "w": ["Achieve the highest coverage", "Relate to most important requirements", "Are cheapest"], "e": "Coverage-based = highest coverage. Requirements-based = important requirements."}, {"l": "medium", "q": "T2 (high priority) depends on T1 (medium). Which order?", "c": "T1 then T2", "w": ["T2 then T1", "Order does not matter", "T2 only"], "e": "Dependency: the lower-priority test runs first."}, {"l": "hard", "q": "T1 covers R1,R2,R3; T2 covers R1,R2; T3 covers R4. Additional coverage-based order?", "c": "T1, T3 (then T2 adds nothing new)", "w": ["T1, T2, T3", "T2, T1, T3", "T3, T2, T1"], "e": "بعد T1، T3 بيضيف R4 الجديد."}, {"l": "medium", "q": "In the test pyramid the bottom layer has…", "c": "Many small, isolated, fast tests", "w": ["Few slow end-to-end tests", "Only manual tests", "Only UAT"], "e": "Slide 17."}, {"l": "medium", "q": "The top layer of the pyramid represents…", "c": "Complex high-level end-to-end tests", "w": ["Unit tests", "Component tests", "Static analysis"], "e": "UI / end-to-end."}, {"l": "medium", "q": "Which quadrant has exploratory testing, usability testing and UAT?", "c": "Q3", "w": ["Q1", "Q2", "Q4"], "e": "Q3 = business facing, critique the product."}, {"l": "medium", "q": "Component and component integration tests are in…", "c": "Q1", "w": ["Q2", "Q3", "Q4"], "e": "Q1 = technology facing, support the team."}, {"l": "tricky", "q": "Smoke tests and non-functional tests (except usability) belong to…", "c": "Q4", "w": ["Q3", "Q1", "Q2"], "e": "Q4 = technology facing, critique. Usability = Q3."}, {"l": "medium", "q": "Risk level in the quantitative approach is…", "c": "likelihood × impact", "w": ["likelihood + impact", "impact / likelihood", "likelihood only"], "e": "Slide 22."}, {"l": "hard", "q": "Likelihood 0.2 and impact 50,000. Risk level?", "c": "10,000", "w": ["2,500", "250,000", "50,000.2"], "e": "0.2 × 50,000 = <b>10,000</b>."}, {"l": "medium", "q": "Staff shortage and inaccurate estimates are examples of…", "c": "Project risks", "w": ["Product risks", "Residual risks only", "Benefits"], "e": "Project risks = management and control."}, {"l": "medium", "q": "Inadequate response time and security vulnerabilities are…", "c": "Product risks", "w": ["Project risks", "Tool risks", "Entry criteria"], "e": "Product risks = quality characteristics."}, {"l": "medium", "q": "Risk control consists of…", "c": "Risk mitigation and risk monitoring", "w": ["Risk identification and assessment", "Risk acceptance and transfer only", "Estimation and planning"], "e": "Analysis = identification + assessment."}, {"l": "medium", "q": "Which is NOT a risk response option in the slides?", "c": "Ignoring the stakeholders", "w": ["Mitigation", "Acceptance", "Transfer"], "e": "Options: mitigation, acceptance, transfer, contingency plan."}, {"l": "medium", "q": "Test control uses information from…", "c": "Test monitoring", "w": ["Test completion", "Defect closure only", "Tool vendors"], "e": "Monitoring supplies evidence; control responds."}, {"l": "medium", "q": "\"Defect detection percentage\" is a…", "c": "Defect metric", "w": ["Coverage metric", "Cost metric", "Project progress metric"], "e": "Slide 28."}, {"l": "medium", "q": "Mean time to failure is a…", "c": "Product quality metric", "w": ["Risk metric", "Test progress metric", "Cost metric"], "e": "Product quality: availability, response time, MTTF."}, {"l": "medium", "q": "Which report supports ongoing test control?", "c": "Test progress report", "w": ["Test completion report", "Defect report", "Baseline"], "e": "Slide 29."}, {"l": "medium", "q": "\"Lessons learned\" appears in…", "c": "The test completion report", "w": ["The test progress report only", "The defect report", "The test plan only"], "e": "Slide 30."}, {"l": "hard", "q": "A baseline can be changed only through…", "c": "A formal change control process", "w": ["Any tester", "Reverting the database", "A new test tool"], "e": "Slide 33."}, {"l": "medium", "q": "Why can you revert to a previous baseline?", "c": "To reproduce previous test results", "w": ["To delete defects", "To lower risk level", "To skip regression"], "e": "CM keeps records of baselines."}, {"l": "medium", "q": "A reported anomaly may be…", "c": "A defect, a false positive or a change request", "w": ["Only a defect", "Only a false positive", "Only a change request"], "e": "Slide 34."}, {"l": "tricky", "q": "Severity of a defect is…", "c": "The degree of impact on stakeholders or requirements", "w": ["The priority to fix", "The date observed", "The test environment"], "e": "Priority = priority to fix."}, {"l": "medium", "q": "Which is a test-automation risk?", "c": "Relying on a tool too much and ignoring human critical thinking", "w": ["Faster feedback", "More time to design deeper tests", "Consistency and repeatability"], "e": "الباقي benefits."}, {"l": "medium", "q": "Which is a benefit of test automation?", "c": "Reduced execution times give earlier defect detection and faster feedback", "w": ["Unrealistic expectations", "Tool incompatible with the platform", "Inaccurate estimation of tool effort"], "e": "Slide 39 vs 40."}, {"l": "easy", "q": "Which tool type supports reviews and static analysis?", "c": "Static testing tools", "w": ["Test management tools", "DevOps tools", "Collaboration tools"], "e": "Slide 37."}, {"l": "easy", "q": "Which tools support CI/CD and automated builds?", "c": "DevOps tools", "w": ["Static testing tools", "Test design tools", "Coverage tools"], "e": "Slide 38."}, {"l": "tricky", "q": "According to the slides a spreadsheet is…", "c": "A test tool in the context of testing", "w": ["Never a test tool", "A DevOps tool only", "A static analysis tool"], "e": "Any tool that assists in testing."}];
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function mk(){return MCQ.map(function(m,i){return {i:i,m:m,opts:shuf([m.c].concat(m.w)),chosen:null,exOpen:true,rev:false,still:false}})}
+var items=mk(),filter='all',revealAll=false;
+function byIndex(i){for(var k=0;k<items.length;k++)if(items[k].i===i)return items[k]}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function card(it){
+  var m=it.m,done=it.chosen!==null,known=done||it.rev||revealAll;
+  var d=document.createElement('div');d.className='q'+(done?' done':'')+(it.still?' still':'');d.dataset.i=it.i;
+  var h='<div class="qh"><span class="qn">Q'+(it.i+1)+'</span><span class="lv '+m.l+'">'+m.l+'</span>'+(m.x?'<span class="x">beyond slides</span>':'')+'</div><p class="qt" dir="auto">'+esc(m.q)+'</p>';
+  it.opts.forEach(function(o,k){
+    var cls='opt';if(known&&o===m.c)cls+=' ok';else if(done&&o===it.chosen)cls+=' no';
+    h+='<button type="button" class="'+cls+'" data-k="'+k+'"'+((done||it.rev)?' disabled':'')+'><span class="l">'+'ABCD'[k]+'</span><span dir="auto">'+esc(o)+'</span></button>';
+  });
+  var tone=done?(it.chosen===m.c?'key':'trap'):'ana',lab=done?(it.chosen===m.c?'Correct · صح':'Wrong · غلط'):'Answer';
+  h+='<div class="ex'+(known&&it.exOpen?' show':'')+'"><div class="box '+tone+'"><span class="lbl">'+lab+'</span><p>'+m.e+'</p></div></div><div class="ln">';
+  if(!known)h+='<button type="button" class="sm-btn" data-act="rev">Show answer</button>';
+  else h+='<button type="button" class="sm-btn" data-act="ex">'+(it.exOpen?'Hide':'Show')+' explanation</button>';
+  d.innerHTML=h+'</div>';return d;
+}
+function render(){
+  var list=$('#mList');list.innerHTML='';
+  items.filter(function(it){return filter==='all'||it.m.l===filter}).forEach(function(it){it.still=false;list.appendChild(card(it))});
+}
+function score(){
+  var a=items.filter(function(i){return i.chosen!==null}),ok=a.filter(function(i){return i.chosen===i.m.c});
+  $('#sAns').textContent='Answered '+a.length+' / '+MCQ.length;$('#sOk').textContent='Correct '+ok.length;
+  $('#sAcc').textContent='Accuracy '+(a.length?Math.round(ok.length/a.length*100)+'%':'–');
+  $('#sBar').style.width=(a.length/MCQ.length*100)+'%';
+  var dn=$('#mDone');
+  if(a.length===MCQ.length){var p=Math.round(ok.length/MCQ.length*100);dn.hidden=false;
+    $('#mDoneTxt').textContent='النتيجة '+ok.length+' / '+MCQ.length+' ('+p+'%). '+(p>=90?'ممتاز. ركّز بس على الأسئلة Tricky اللي غلطت فيها.':p>=70?'كويس. راجع الأسئلة الغلط من Memory ← Traps وجرّب تاني بعد يوم.':'محتاج مراجعة. ارجع للـ Explanation و Memory وبعدين جرّب Reset.')}
+  else dn.hidden=true;
+}
+$('#mList').addEventListener('click',function(e){
+  var c=e.target.closest('.q');if(!c)return;var it=byIndex(+c.dataset.i);if(!it)return;
+  var o=e.target.closest('.opt'),b=e.target.closest('[data-act]');
+  if(o&&it.chosen===null&&!it.rev){it.chosen=it.opts[+o.dataset.k];it.exOpen=true;it.still=true;c.replaceWith(card(it));score()}
+  else if(b){if(b.dataset.act==='rev'){it.rev=true;it.exOpen=true}else{it.exOpen=!it.exOpen}it.still=true;c.replaceWith(card(it))}
+});
+$$('.ctrls [data-lv]').forEach(function(b){b.addEventListener('click',function(){filter=b.dataset.lv;$$('.ctrls [data-lv]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});render()})});
+$('#mShuf').addEventListener('click',function(){items=shuf(items);items.forEach(function(it){if(it.chosen===null&&!it.rev)it.opts=shuf(it.opts)});render()});
+$('#mReveal').addEventListener('click',function(){revealAll=!revealAll;this.setAttribute('aria-pressed',revealAll?'true':'false');this.textContent=revealAll?'Hide all answers':'Show all answers';render()});
+$('#mReset').addEventListener('click',function(){items=mk();revealAll=false;var r=$('#mReveal');r.setAttribute('aria-pressed','false');r.textContent='Show all answers';score();render()});
+$('#sAns').textContent='Answered 0 / '+MCQ.length;
+render();score();
+
+/* ---------- flashcards ---------- */
+var FC=[["Test plan: definition", "Describes test objectives, resources and processes for a test project."], ["Purposes of a test plan", "Document means and schedule; ensure activities meet criteria; communicate with team and stakeholders."], ["Test plan content (6)", "Context, assumptions/constraints, stakeholders, communication, risk register, budget and schedule (+ test approach)."], ["Release vs iteration planning", "Release: product backlog, release of product. Iteration: iteration backlog, end of one iteration."], ["Entry criteria", "Preconditions for undertaking a given activity."], ["Exit criteria", "What must be achieved to declare an activity completed."], ["Typical entry criteria", "Resources, testware, initial quality of the test object (e.g., smoke tests passed)."], ["Typical exit criteria", "Thoroughness measures (coverage, unresolved defects, defect density, failed tests) and binary yes/no criteria."], ["Agile link", "Entry ≈ Definition of Ready; Exit ≈ Definition of Done."], ["4 estimation techniques", "Ratios, extrapolation (metrics-based); Wideband Delphi, three-point (expert-based)."], ["Three-point formulas", "E = (a+4m+b)/6; SD = (b−a)/6."], ["Slide estimation examples", "Ratio 3:2 with 60 → 40 person-days. Three-point (4,7,16) → E=8, SD=2."], ["Wideband Delphi", "Experts estimate in isolation, get feedback, re-estimate, repeat until consensus. Planning Poker is a variant."], ["Prioritization strategies", "Risk-based, coverage-based, requirements-based; respect dependencies and resource availability."], ["Coverage vs additional coverage", "Coverage: T1,T2,T3. Additional: T1,T3 (new requirement R4)."], ["Test pyramid", "Bottom: unit (many, small, fast, isolated). Top: UI/end-to-end (few, complex, slow)."], ["Quadrants", "Q1 tech+support: component. Q2 business+support: functional, API. Q3 business+critique: exploratory, usability, UAT. Q4 tech+critique: smoke, non-functional."], ["Risk definition", "Potential event, hazard, threat or situation whose occurrence causes an adverse effect."], ["Risk analysis / control", "Analysis = identification + assessment. Control = mitigation + monitoring."], ["Risk level", "Likelihood × impact (quantitative); matrix (qualitative)."], ["Project vs product risks", "Project: management/control (schedule, budget, scope). Product: quality characteristics."], ["Risk responses", "Mitigation, acceptance, transfer, contingency plan."], ["Monitoring / control / completion", "Gather info / act on it / consolidate experience and testware."], ["Metric types", "Project progress, test progress, product quality, defect, risk, coverage, cost."], ["Progress vs completion report", "Progress supports ongoing control; completion summarizes a finished activity (+ lessons learned)."], ["Configuration management", "Identify, control, track work products as CIs: unique ID, versions, changes, traceability."], ["Baseline", "Approved CI, changed only via formal change control; revert to reproduce results."], ["Defect workflow", "Log → analyze and classify → decide response → close."], ["Defect report fields", "ID, title, date/organization/author, test object and environment, expected/actual, severity, priority, references."], ["Tool types (Ch.6)", "Management, static, design/implementation, execution/coverage, non-functional, DevOps, collaboration, scalability, any other."], ["Automation risks", "Unrealistic expectations, bad estimates, wrong use, over-reliance, incompatibility, vendor/open-source/regulatory issues."]];
+var fi=0,hard={},onlyHard=false,fcOrder=FC.map(function(_,i){return i});
+function fcList(){return onlyHard?fcOrder.filter(function(i){return hard[i]}):fcOrder}
+function fcRender(){
+  var L=fcList();var el=$('#fc');el.classList.remove('flip');
+  if(!L.length){$('#fcQ').textContent='No Hard cards yet. Mark some as Hard first.';$('#fcA').textContent='';$('#fcCount').textContent='0 / 0';return}
+  if(fi>=L.length)fi=0;var k=L[fi];
+  $('#fcQ').textContent=FC[k][0];$('#fcA').textContent=FC[k][1];
+  $('#fcCount').textContent=(fi+1)+' / '+L.length+'  ·  Hard: '+Object.keys(hard).filter(function(x){return hard[x]}).length;
+  var hb=$('#fcHard');hb.setAttribute('aria-pressed',hard[k]?'true':'false');hb.textContent=hard[k]?'Marked Hard':'Mark Hard';
+}
+function flip(){$('#fc').classList.toggle('flip')}
+$('#fc').addEventListener('click',flip);
+$('#fc').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+$('#fcNext').addEventListener('click',function(){fi=(fi+1)%Math.max(1,fcList().length);fcRender()});
+$('#fcPrev').addEventListener('click',function(){var n=Math.max(1,fcList().length);fi=(fi-1+n)%n;fcRender()});
+$('#fcShuf').addEventListener('click',function(){fcOrder=shuf(fcOrder);fi=0;fcRender()});
+$('#fcHard').addEventListener('click',function(){var L=fcList();if(!L.length)return;var k=L[fi];hard[k]=!hard[k];fcRender();$('#fc').classList.remove('flip')});
+$('#fcFilter').addEventListener('click',function(){onlyHard=!onlyHard;this.setAttribute('aria-pressed',onlyHard?'true':'false');this.textContent=onlyHard?'Show all cards':'Show only Hard';fi=0;fcRender()});
+fcRender();
+
+/* ---------- checklist ---------- */
+var CK=["I can list the content of a test plan", "I can explain entry vs exit criteria with examples", "I can compute E and SD (three-point) and a ratio estimate", "I can order tests using the 3 prioritization strategies and dependencies", "I can place examples in the 4 quadrants and describe the pyramid", "I can compute risk level and separate project vs product risks", "I can explain monitoring, control, completion, and the two reports", "I can explain baselines and the defect workflow/report fields", "I can list benefits and risks of test automation"];
+var ckState={};try{ckState=JSON.parse(localStorage.getItem('istqb-ck')||'{}')}catch(e){}
+var cl=$('#ckList');cl.innerHTML=CK.map(function(t,i){return '<label class="ck"><input type="checkbox" data-i="'+i+'"'+(ckState[i]?' checked':'')+'><span>'+t+'</span></label>'}).join('');
+cl.addEventListener('change',function(e){var i=e.target.dataset.i;ckState[i]=e.target.checked;try{localStorage.setItem('istqb-ck',JSON.stringify(ckState))}catch(x){}});
+
+/* ---------- go ---------- */
+show(current());
+})();
+</script>
+
+</body></html>
