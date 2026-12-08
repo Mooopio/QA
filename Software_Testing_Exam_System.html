@@ -1,0 +1,467 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Software Testing Exam System</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: sticky slim header + pill tabs; one reading column (max 940px); cards by role only (callouts, MCQ, tools). */
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --surface2:#eaeef2; --ink:#161b22; --muted:#56606d; --line:#d9dfe6;
+  --accent:#0a6c74; --accent-soft:#d6eef0; --accent-ink:#ffffff;
+  --hl:#ffe58a; --good:#13733a; --good-soft:#dcf2e3; --bad:#b3261e; --bad-soft:#fbe1df;
+  --warn:#8f5400; --warn-soft:#fcebc9; --info:#2748b5; --info-soft:#e1e8fb;
+  --shadow:0 1px 2px rgba(15,25,40,.06),0 8px 24px rgba(15,25,40,.05);
+  --f-body:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-head:'Space Grotesk','Cairo',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1117; --surface:#151b23; --surface2:#1e2630; --ink:#e6eaef; --muted:#9aa6b5; --line:#2a333f;
+    --accent:#4fd8e0; --accent-soft:#11373b; --accent-ink:#04282b;
+    --hl:#6b5a12; --good:#5fe08c; --good-soft:#12301f; --bad:#ff8f86; --bad-soft:#3b1815;
+    --warn:#f6bd55; --warn-soft:#3a2a0c; --info:#9bb6ff; --info-soft:#1a2644;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1117; --surface:#151b23; --surface2:#1e2630; --ink:#e6eaef; --muted:#9aa6b5; --line:#2a333f;
+  --accent:#4fd8e0; --accent-soft:#11373b; --accent-ink:#04282b;
+  --hl:#6b5a12; --good:#5fe08c; --good-soft:#12301f; --bad:#ff8f86; --bad-soft:#3b1815;
+  --warn:#f6bd55; --warn-soft:#3a2a0c; --info:#9bb6ff; --info-soft:#1a2644;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 var(--f-body);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+.wrap{max-width:940px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,.fc:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.brand h1{margin:0;font:700 1.15rem/1.2 var(--f-head);letter-spacing:-.01em}
+.brand p{margin:0;font-size:.78rem;color:var(--muted);line-height:1.3}
+.actions{display:flex;gap:8px;flex-shrink:0}
+.ibtn{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:6px 14px;font-size:.82rem;font-weight:600}
+.ibtn:hover{border-color:var(--accent)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-block:8px 10px;scrollbar-width:thin}
+.tab{flex:0 0 auto;border:1px solid transparent;background:transparent;border-radius:999px;padding:6px 16px;font-weight:600;font-size:.9rem;color:var(--muted);white-space:nowrap;transition:background .2s,color .2s}
+.tab:hover{color:var(--ink);background:var(--surface2)}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+
+main{padding-block:22px 80px}
+.panel{animation:rise .35s ease both}
+@keyframes rise{from{opacity:.001;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
+
+h2.ph{font:700 1.6rem/1.25 var(--f-head);letter-spacing:-.015em;margin:4px 0 6px;text-wrap:balance}
+p.lede{color:var(--muted);margin:0 0 22px;max-width:65ch}
+h3{font:700 1.15rem/1.35 var(--f-head);margin:0}
+h4{font:700 .95rem/1.4 var(--f-head);margin:18px 0 6px;color:var(--accent)}
+p{margin:.55em 0}
+ul,ol{margin:.5em 0;padding-inline-start:1.4em}
+li{margin:.25em 0}
+mark{background:var(--hl);color:inherit;padding:0 .25em;border-radius:4px}
+b,strong{font-weight:700}
+code,.mono{font-family:var(--f-mono);font-size:.88em;background:var(--surface2);padding:.1em .45em;border-radius:6px;direction:ltr;unicode-bidi:isolate}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.ltr{direction:ltr;text-align:left}
+.rtl{direction:rtl;text-align:right}
+
+/* collapsible sections */
+details.sec{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:0 0 14px;box-shadow:var(--shadow)}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;user-select:none}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary .num{flex:0 0 auto;min-width:2.1rem;height:2.1rem;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:700 .9rem var(--f-head)}
+details.sec>summary h3{flex:1;min-width:0;unicode-bidi:plaintext}
+details.sec>summary::after{content:"";flex:0 0 auto;width:9px;height:9px;border-inline-end:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);transition:transform .25s}
+details.sec[open]>summary::after{transform:rotate(-135deg)}
+details.sec[open]>summary{border-bottom:1px solid var(--line)}
+.body{padding:6px 18px 18px}
+.body>*:first-child{margin-top:12px}
+
+/* callouts */
+.box{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--surface2)}
+.box .lbl{display:block;font:700 .72rem/1.2 var(--f-head);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.box p:first-of-type{margin-top:0}.box p:last-child{margin-bottom:0}
+.def{background:var(--info-soft);border-color:transparent}.def .lbl{color:var(--info)}
+.def{direction:ltr;text-align:left;font-size:.98rem}
+.ana{background:var(--accent-soft);border-color:transparent}.ana .lbl{color:var(--accent)}
+.mem{background:var(--warn-soft);border-color:transparent}.mem .lbl{color:var(--warn)}
+.trap{background:var(--bad-soft);border-color:transparent}.trap .lbl{color:var(--bad)}
+.key{background:var(--good-soft);border-color:transparent}.key .lbl{color:var(--good)}
+.x{display:inline-block;font:700 .66rem/1 var(--f-head);letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--surface2);color:var(--muted);border:1px solid var(--line);vertical-align:middle;margin-inline:4px}
+
+/* tables */
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.93rem;line-height:1.55}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:start}
+th{background:var(--surface2);font:700 .8rem var(--f-head);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700}
+
+/* grids / chips */
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.tile h4{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.88rem;font-weight:600;direction:ltr}
+.chip.a{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;direction:ltr;margin:12px 0}
+.flow .chip{padding:6px 14px}
+.flow i{font-style:normal;color:var(--muted)}
+
+/* svg */
+.fig{margin:14px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px;overflow-x:auto;direction:ltr}
+.fig svg{display:block;width:100%;min-width:560px;height:auto}
+.fig figcaption{font-size:.82rem;color:var(--muted);text-align:center;margin-top:4px;unicode-bidi:plaintext}
+.sb{fill:var(--surface2);stroke:var(--accent);stroke-width:1.6}
+.sb2{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.6}
+.st{fill:var(--ink);font:700 14px var(--f-head)}
+.sm{fill:var(--muted);font:600 13px var(--f-body)}
+.sl{stroke:var(--ink);stroke-width:1.8;fill:none}
+.sd{stroke:var(--warn);stroke-width:1.8;stroke-dasharray:6 4;fill:none}
+.ah{fill:var(--ink)}.ah2{fill:var(--warn)}
+
+/* taxonomy */
+.tax{direction:ltr;text-align:center;margin:14px 0}
+.tax .root{display:inline-block;background:var(--ink);color:var(--bg);font:700 1rem var(--f-head);padding:8px 26px;border-radius:10px}
+.tax .cols{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:14px}
+.tax .col{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.tax .n1{display:block;font:700 1rem var(--f-head);color:var(--accent-ink);background:var(--accent);border-radius:8px;padding:6px;margin-bottom:10px}
+.tax .n1.as{background:var(--warn);color:var(--bg)}
+.tax .subs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tax .sub{background:var(--surface2);border-radius:10px;padding:8px;min-width:0}
+.tax .sub b{display:block;font:700 .85rem var(--f-head);margin-bottom:4px}
+.tax ul{list-style:none;margin:0;padding:0;text-align:left}
+.tax li{margin:2px 0;font-family:var(--f-mono);font-size:.85rem;padding:2px 8px;border-radius:6px;background:var(--surface)}
+.tax li.red{background:#d92d20;color:#fff;font-weight:700}
+.tax .rule{margin-top:10px;border:1px dashed var(--muted);border-radius:8px;padding:6px 8px;font-family:var(--f-mono);font-size:.82rem;text-align:left}
+@media (max-width:640px){.tax .cols,.tax .subs{grid-template-columns:1fr}}
+
+/* alphabet strip + tools */
+.strip{overflow-x:auto;direction:ltr;margin:10px 0}
+.strip .r{display:grid;grid-template-columns:repeat(26,minmax(24px,1fr));gap:2px;min-width:680px;margin-bottom:2px}
+.strip .c{font:700 .8rem var(--f-mono);text-align:center;padding:5px 0;border-radius:4px;background:var(--surface2)}
+.strip .r.p .c{background:var(--accent);color:var(--accent-ink)}
+.strip .c.on{outline:2px solid var(--warn);background:var(--hl);color:var(--ink)}
+.tool{background:var(--surface);border:1px solid var(--accent);border-radius:14px;padding:14px 16px;margin:16px 0;direction:ltr;text-align:left}
+.tool h4{margin-top:0}
+.tool label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin:10px 0 4px}
+.tool input[type=text],.tool textarea{width:100%;font:500 1rem var(--f-mono);padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.tool input[type=range]{width:100%;accent-color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:6px 0}
+.seg button{border:0;background:transparent;padding:6px 16px;font-weight:600;font-size:.88rem}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.out{font:700 1.15rem var(--f-mono);background:var(--accent-soft);color:var(--ink);padding:10px 14px;border-radius:10px;min-height:2.6rem;overflow-wrap:anywhere;margin-top:6px}
+.rails{overflow-x:auto;margin-top:10px}
+.rails .g{display:grid;gap:3px;min-width:max-content}
+.rails .c{width:26px;height:30px;display:grid;place-items:center;font:700 .88rem var(--f-mono);border-radius:6px}
+.rails .t{background:var(--accent);color:var(--accent-ink)}.rails .b{background:var(--warn);color:var(--bg)}.rails .e{background:transparent}
+
+/* mcq */
+.score{z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.score .row{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;font-weight:700;font-size:.92rem}
+.pbar{height:7px;background:var(--surface2);border-radius:99px;margin-top:8px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center;direction:ltr}
+.fb{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px;font-weight:600;font-size:.86rem}
+.fb[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;direction:ltr;text-align:left;animation:rise .3s ease both}
+.q.still{animation:none}
+.q .qh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.q .qn{font:700 .85rem var(--f-head);color:var(--muted)}
+.lv{font:700 .68rem/1 var(--f-head);text-transform:uppercase;letter-spacing:.07em;padding:4px 8px;border-radius:999px}
+.lv.easy{background:var(--good-soft);color:var(--good)}.lv.medium{background:var(--info-soft);color:var(--info)}
+.lv.hard{background:var(--warn-soft);color:var(--warn)}.lv.tricky{background:var(--bad-soft);color:var(--bad)}
+.q .qt{font-weight:600;margin:0 0 10px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 12px;margin:6px 0;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .l{flex:0 0 auto;font:700 .85rem var(--f-mono);color:var(--muted);padding-top:2px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--good);background:var(--good-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.q .ex{margin-top:10px;direction:rtl;text-align:right;display:none}
+.q.done .ex.show{display:block;animation:rise .25s ease both}
+.q .ln{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sm-btn{border:1px solid var(--line);background:var(--surface2);border-radius:8px;padding:3px 12px;font-size:.82rem;font-weight:600}
+
+@media (min-width:700px){.score{position:sticky;top:calc(env(safe-area-inset-top,0px) + 124px)}}
+@media (max-width:520px){.brand p{display:none}.brand h1{font-size:1rem}.ibtn{padding:5px 11px;font-size:.78rem}.bar{padding-block:8px}.tabs{padding-block:4px 8px}h2.ph{font-size:1.35rem}.body{padding-inline:14px}}
+
+/* RSA lab + S-Box */
+.lab{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin:6px 0 10px}
+.lab input[type=number]{width:100%;font:500 1rem var(--f-mono);padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.steps{margin:10px 0 0;padding:0;list-style:none;direction:ltr;text-align:left}
+.steps li{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--line);margin:0;font-size:.95rem}
+.steps li:last-child{border-bottom:0}
+.steps .k{flex:0 0 92px;font:700 .74rem var(--f-head);letter-spacing:.02em;text-transform:none;color:var(--muted)}
+.steps .v{font-family:var(--f-mono);font-size:.9rem;min-width:0;overflow-wrap:anywhere}
+.steps .v b{background:var(--hl);padding:0 .25em;border-radius:4px}
+.steps .bad{color:var(--bad);font-weight:700}
+.sbx{overflow-x:auto;direction:ltr;margin:10px 0}
+.sbx table{min-width:600px;font:600 .82rem var(--f-mono);text-align:center;border-collapse:separate;border-spacing:2px}
+.sbx th{padding:5px 0;background:var(--surface2);color:var(--muted);font:700 .78rem var(--f-mono);text-transform:none;letter-spacing:0;border-radius:4px;border:0}
+.sbx td{padding:5px 0;background:var(--surface2);border:0;border-radius:4px;font-weight:600;cursor:pointer}
+.sbx td:first-child{font-weight:600}
+.sbx td.rw{background:var(--accent-soft)}
+.sbx td.sel{background:var(--accent);color:var(--accent-ink);outline:2px solid var(--warn)}
+.sbx th.on{background:var(--accent);color:var(--accent-ink)}
+/* written + flashcards + misc */
+details.wq{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;direction:ltr;text-align:left}
+details.wq>summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:600;display:flex;gap:10px;align-items:flex-start}
+details.wq>summary::-webkit-details-marker{display:none}
+details.wq>summary .mk{flex:0 0 auto;font:700 .72rem var(--f-head);background:var(--accent-soft);color:var(--accent);padding:3px 9px;border-radius:999px;white-space:nowrap}
+details.wq>summary .t{flex:1;min-width:0}
+details.wq[open]>summary{border-bottom:1px solid var(--line)}
+.ans{padding:4px 16px 14px}
+.ans h5{font:700 .8rem var(--f-head);letter-spacing:.06em;text-transform:uppercase;color:var(--good);margin:14px 0 4px}
+.ans pre{white-space:pre;overflow-x:auto;background:var(--surface2);padding:10px 12px;border-radius:10px;font:500 .85rem/1.5 var(--f-mono);margin:8px 0}
+.fcw{perspective:1000px;margin:14px 0}
+.fc{position:relative;min-height:250px;cursor:pointer;transform-style:preserve-3d;transition:transform .5s;border-radius:16px}
+.fc.flip{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;overflow:auto;backface-visibility:hidden;border-radius:16px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;box-shadow:var(--shadow)}
+.fc .back{transform:rotateY(180deg);background:var(--accent-soft)}
+.fc .face small{position:absolute;top:10px;inset-inline-start:14px;font:700 .7rem var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fc .face div{font-weight:600;font-size:1.05rem;overflow-wrap:anywhere}
+.fcn{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;direction:ltr}
+.sheet{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));direction:ltr;text-align:left}
+.sheet .tile{box-shadow:var(--shadow)}
+.sheet .tile h4{margin:0 0 6px}
+.sheet ul{padding-inline-start:1.1em;margin:.3em 0}
+.sheet li{margin:.15em 0;font-size:.93rem;line-height:1.55}
+.ck{display:flex;gap:10px;align-items:flex-start;margin:6px 0;direction:ltr;text-align:left}
+.ck input{margin-top:6px;width:18px;height:18px;accent-color:var(--accent);flex:0 0 auto}
+.ck input:checked+span{color:var(--muted);text-decoration:line-through}
+.hide-x .x{display:none}
+.mx{font:600 .85rem/1.5 var(--f-mono);margin:8px 0;white-space:pre;direction:ltr;text-align:left;background:var(--surface2);padding:10px 12px;border-radius:10px;overflow-x:auto}
+</style>
+<div class="top">
+  <div class="wrap">
+    <div class="bar">
+      <div class="brand"><h1>Software Quality Control · Section 5</h1><p>Exam Preparation System &middot; Test techniques · all 38 slides + notes</p></div>
+      <div class="actions">
+        <button class="ibtn" id="expandAll" type="button">Expand all</button>
+        <button class="ibtn" id="themeBtn" type="button" aria-label="Toggle dark or light mode">Dark</button>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" data-tab="explain" id="t-explain">1 · Explanation</button>
+      <button class="tab" role="tab" data-tab="summary" id="t-summary">2 · Summary</button>
+      <button class="tab" role="tab" data-tab="memory" id="t-memory">3 · Memory</button>
+      <button class="tab" role="tab" data-tab="mcq" id="t-mcq">4 · MCQs</button>
+      <button class="tab" role="tab" data-tab="written" id="t-written">5 · Written</button>
+      <button class="tab" role="tab" data-tab="revision" id="t-revision">6 · Revision</button>
+    </div>
+  </div>
+</div>
+<main class="wrap">
+<section class="panel" id="p-explain" hidden dir="rtl"><h2 class="ph">Phase 1 · Deep Understanding</h2>
+<p class="lede">كل الـ 38 slide متغطية مع الـ speaker notes. أي حاجة من برّه الـ slides عليها علامة <span class="x">extra</span>. المصدر: ISTQB CTFL v4.0.1 Chapter 4.</p>
+<div class="box key"><span class="lbl">خريطة الموضوع</span><p><div class="flow"><span class="chip a">3 families</span><i>→</i><span class="chip">Coverage</span><i>→</i><span class="chip">EP</span><i>→</i><span class="chip">BVA</span><i>→</i><span class="chip">Decision tables</span><i>→</i><span class="chip">State transition</span><i>→</i><span class="chip">White-box</span><i>→</i><span class="chip">Experience-based</span></div><p><mark>الاختبار بيبدأ من سؤال: إيه الخطر؟ وبعدين نختار الـ technique اللي بيكشفه، وبنقيس بـ coverage = exercised items / identified items × 100%.</mark></p></p></div><details class="sec" open><summary><span class="num">1</span><h3>Three families of test techniques <span class="en" style="font-weight:600;color:var(--muted)">(Slides 1–2)</span></h3></summary><div class="body"><div class="tw"><table><thead><tr><th>Family</th><th>Main basis</th><th>Illustrative question</th></tr></thead><tbody><tr><td>Black-box</td><td>Specified behavior</td><td>Which totals should be accepted?</td></tr><tr><td>White-box</td><td>Internal structure</td><td>Which branches have executed?</td></tr><tr><td>Experience-based</td><td>Tester knowledge and observations</td><td>What has failed in similar systems?</td></tr></tbody></table></div><p>استخدم techniques متكاملة عشان تفحص أنواع مخاطر مختلفة.</p><div class="box trap"><span class="lbl">Trap (notes)</span><p>العائلات دي <b>مش</b> test levels ولا job titles. الـ developer ممكن يستخدم black-box، والـ tester ممكن يستخدم white-box info. لو الكود اتكتب من جديد والـ behavior ثابت، الـ black-box tests غالبًا تفضل صالحة، لكن الـ structure-based tests ممكن تتغير.</p></div></div></details>
+<details class="sec" open><summary><span class="num">2</span><h3>Coverage needs a named target <span class="en" style="font-weight:600;color:var(--muted)">(Slide 3)</span></h3></summary><div class="body"><div class="box def"><span class="lbl">Slide wording</span><p>A <b>coverage item</b> is something the technique asks us to exercise.<br><b>Coverage = exercised items / identified items × 100%.</b><br>Name the model and item set before calculating. Example: 2 of 3 partitions = <b>66.7%</b>. Complete coverage of one model does <b>not</b> prove correctness.</p></div><ul><li>عدّ الـ <b>unique items</b> مش عدد الـ tests. اتنين tests في نفس الـ partition = partition واحد.</li><li>الـ test ممكن يغطي item وفي نفس الوقت يفشل: coverage و correctness حاجتين منفصلتين <span class="x">notes</span>.</li><li>الـ coverage مبيكشفش requirement ناقص خالص.</li></ul></div></details>
+<details class="sec" open><summary><span class="num">3</span><h3>Equivalence Partitioning (EP) <span class="en" style="font-weight:600;color:var(--muted)">(Slides 4–10)</span></h3></summary><div class="body"><div class="box def"><span class="lbl">Definition</span><p><b>EP</b> divides data into partitions expected to be processed in the same way. If one value from a partition detects a defect, any other value from it should too. <mark>One test per partition is sufficient.</mark></p></div><ul><li><b>Valid partition</b>: values should be accepted. <b>Invalid partition</b>: values should be rejected.</li><li><b>100% EP coverage</b> = at least one value from <b>every</b> partition, invalid ones included.</li><li>Partitions لازم تكون <b>non-empty</b> و <b>non-overlapping</b>.</li></ul><h4>Reservation quantities (accepted integers 1–18)</h4><div class="tw"><table><thead><tr><th>Partition</th><th>Values</th><th>Representative</th><th>Result</th></tr></thead><tbody><tr><td>P1: below min</td><td>q ≤ 0</td><td>0</td><td>reject</td></tr><tr><td>P2: permitted</td><td>1 ≤ q ≤ 18</td><td>5</td><td>accept</td></tr><tr><td>P3: above max</td><td>q ≥ 19</td><td>22</td><td>reject</td></tr></tbody></table></div><h4>Registration credits</h4><div class="tw"><table><thead><tr><th>Partition</th><th>Input</th><th>Outcome</th></tr></thead><tbody><tr><td>Below minimum</td><td>0</td><td>Reject</td></tr><tr><td>Permitted total</td><td>9</td><td>Accept</td></tr><tr><td>Above maximum</td><td>22</td><td>Reject</td></tr></tbody></table></div><h4>Calculating coverage (Slide 10)</h4><div class="tw"><table><thead><tr><th>Executed</th><th>Partitions</th><th>Coverage</th></tr></thead><tbody><tr><td>5, 9</td><td>P2</td><td>1/3 = 33.3%</td></tr><tr><td>0, 5</td><td>P1, P2</td><td>2/3 = 66.7%</td></tr><tr><td>0, 5, 22</td><td>P1, P2, P3</td><td>3/3 = 100%</td></tr></tbody></table></div><div class="box trap"><span class="lbl">Trap</span><p>القيم المكررة في نفس الـ partition <b>مبتزودش</b> الـ coverage. وفشل test مش معناه ان الـ item مش مغطّى. <span class="x">notes</span> الـ partitions ممكن تكون inputs, outputs, configurations, time، ordered أو unordered. Empty text وdecimals ليهم cases منفصلة.</p></div><div class="box mem"><span class="lbl">Arabic cue</span><p>بنقسم القيم لمجموعات متوقع تتعامل بنفس الطريقة.</p></div></div></details>
+<details class="sec" open><summary><span class="num">4</span><h3>Boundary Value Analysis (BVA) <span class="en" style="font-weight:600;color:var(--muted)">(Slides 11–15)</span></h3></summary><div class="body"><div class="box def"><span class="lbl">Definition</span><p><b>BVA</b> exercises the boundaries of equivalence partitions, so it works only for <b>ordered</b> partitions. The min and max of a partition are its boundary values. Typical defects: boundaries <b>misplaced</b> above/below, or <b>omitted</b>. Two versions: <b>2-value</b> and <b>3-value</b>.</p></div><p>الـ partitions هنا: ≤0 · 1–18 · ≥19. الحدود: 0|1 و 18|19.</p><div class="tw"><table><thead><tr><th>Version</th><th>Items</th><th>Set</th></tr></thead><tbody><tr><td>2-value</td><td>boundary + nearest neighbor in adjacent partition</td><td>{0, 1, 18, 19} = 4 items (0,1 → reject, accept · 18,19 → accept, reject)</td></tr><tr><td>3-value</td><td>boundary + both neighbors</td><td>{−1, 0, 1, 2, 17, 18, 19, 20} = 8 items</td></tr></tbody></table></div><h4>Why 3-value can reveal more (Slide 14)</h4><p>Rule: total ≤ 18. Bug: <span class="mono">total == 18</span>. 2-value tests 18 و 19 بيدوا نتيجة صح. إضافة <b>17</b> (لازم يتقبل) بتكشف الـ defect.</p><h4>Coverage of the suite 0, 1, 18, 19 (Slide 15)</h4><div class="tw"><table><thead><tr><th>Criterion</th><th>Required set</th><th>Coverage</th></tr></thead><tbody><tr><td>2-value</td><td>0, 1, 18, 19</td><td>4/4 = 100%</td></tr><tr><td>3-value</td><td>−1, 0, 1, 2, 17, 18, 19, 20</td><td>4/8 = 50%</td></tr></tbody></table></div><p>الناقص لـ 3-value كامل: <b>−1, 2, 17, 20</b>. النتايج: reject لـ −1, 0, 19, 20 و accept لـ 1, 2, 17, 18.</p><div class="box trap"><span class="lbl">Trap (notes)</span><p>بعض الاختصارات بتدي 6 قيم بس (حواليّن النهايتين المقبولتين)، لكن النموذج الكامل هنا = <b>8</b>. اذكر النموذج اللي بتستخدمه. لو decimals لازم تعرف الـ precision. الـ unordered زي email/SMS ملهاش boundaries.</p></div><div class="tool"><h4>BVA Calculator</h4><label for="bMin">Valid min</label><input type="text" id="bMin" value="1"><label for="bMax">Valid max</label><input type="text" id="bMax" value="18"><label for="bT">Your tests (comma separated)</label><input type="text" id="bT" value="0,1,18,19"><div class="out" id="bOut"></div></div></div></details>
+<details class="sec"><summary><span class="num">5</span><h3>Decision tables <span class="en" style="font-weight:600;color:var(--muted)">(Slides 16–19)</span></h3></summary><div class="body"><div class="box def"><span class="lbl">Definition</span><p>A <b>decision table</b> tests requirements that specify how <b>combinations of conditions</b> give different outcomes. It is a tabular representation of inputs vs rules/cases. Good for complex business rules.</p></div><h4>Login example (Slide 17)</h4><div class="tw"><table><thead><tr><th>Conditions</th><th>Rule 1</th><th>Rule 2</th><th>Rule 3</th><th>Rule 4</th></tr></thead><tbody><tr><td>Username (T/F)</td><td>F</td><td>T</td><td>F</td><td>T</td></tr><tr><td>Password (T/F)</td><td>F</td><td>F</td><td>T</td><td>T</td></tr><tr><td>Output (E/H)</td><td>E</td><td>E</td><td>E</td><td>H</td></tr></tbody></table></div><p>E = error message · H = home screen. Condition table of 2 Boolean = <b>4 combinations</b>.</p><h4>Example (Slide 18): answer C</h4><p>TC1 (Anand: 32, married, Indian) → Rule 4 → issue membership, <b>no discount</b>. TC3 (Attapattu: 65, Colombo) → Indian = False → Rule 1 → <b>no membership</b>. = option <b>c</b>.</p><h4>Coverage (Slide 19)</h4><div class="tw"><table><thead><tr><th>Model</th><th>Executed</th><th>Coverage</th></tr></thead><tbody><tr><td>Full 4-rule table</td><td>R1, R2</td><td>2/4 = 50%</td></tr><tr><td>Full 4-rule table</td><td>R1–R4</td><td>4/4 = 100%</td></tr></tbody></table></div><div class="box mem"><span class="lbl">Merging (notes)</span><p>R3 و R4 ممكن يتدمجوا (prereq F، seat = dash don't-care) لأن النتيجة rejection في الاتنين. <b>dash</b> = don't care · <b>N/A</b> = infeasible · <b>X</b> = action. الـ coverage denominator لازم تعرف هو الجدول الكامل ولا المدمج. الـ infeasible rules مش coverage obligation.</p></div></div></details>
+<details class="sec"><summary><span class="num">6</span><h3>State transition testing <span class="en" style="font-weight:600;color:var(--muted)">(Slides 20–24)</span></h3></summary><div class="body"><div class="box def"><span class="lbl">Definition</span><p>A <b>state diagram</b> shows states and valid transitions. A transition is started by an <b>event</b>, optionally with a <b>guard</b>. Syntax: <span class="mono">event [guard condition] / action</span>. Tests follow event sequences and check states and actions.</p></div><div class="flow"><span class="chip a">Draft</span><i>Submit →</i><span class="chip a">Submitted</span><i>Confirm →</i><span class="chip a">Confirmed</span><i>Reset → Draft</i></div><div class="tw"><table><thead><tr><th>Current</th><th>Submit</th><th>Confirm</th><th>Reset</th></tr></thead><tbody><tr><td>Draft</td><td>Submitted</td><td>Invalid</td><td>Invalid</td></tr><tr><td>Submitted</td><td>Invalid</td><td>Confirmed</td><td>Invalid</td></tr><tr><td>Confirmed</td><td>Invalid</td><td>Invalid</td><td>Draft</td></tr></tbody></table></div><p>9 pairs = <b>3 valid + 6 invalid</b>. الـ invalid = reject وفضل في نفس الـ state.</p><h4>Coverage criteria (Slide 23)</h4><div class="tw"><table><thead><tr><th>Criterion</th><th>Items</th></tr></thead><tbody><tr><td>All states</td><td>3 (incl. initial Draft)</td></tr><tr><td>Valid transitions (0-switch)</td><td>3</td></tr><tr><td>All transitions</td><td>9 (3 valid + 6 invalid)</td></tr></tbody></table></div><h4>Sequences from Draft (Slide 24)</h4><div class="tw"><table><thead><tr><th>Sequence</th><th>States</th><th>Valid trans.</th><th>All trans.</th></tr></thead><tbody><tr><td>Submit, Confirm</td><td>3/3 = 100%</td><td>2/3 = 66.7%</td><td>2/9 = 22.2%</td></tr><tr><td>Submit, Confirm, Reset</td><td>3/3 = 100%</td><td>3/3 = 100%</td><td>3/9 = 33.3%</td></tr></tbody></table></div><div class="box mem"><span class="lbl">Arabic cue</span><p>نفس الحدث ممكن يبقى مقبول أو مرفوض حسب الحالة الحالية.</p></div><div class="box trap"><span class="lbl">Trap</span><p>visit all states لا يعني كل transitions. Valid-transition 100% يغطي كل states. عدد الـ sequences ≠ عدد الـ transitions المغطاة.</p></div></div></details>
+<details class="sec"><summary><span class="num">7</span><h3>White-box: statement coverage <span class="en" style="font-weight:600;color:var(--muted)">(Slides 25–29)</span></h3></summary><div class="body"><div class="box def"><span class="lbl">Definition</span><p>White-box uses code/internal model. <b>Statement coverage</b> = statements exercised / total executable statements × 100%, <b>regardless of the outcomes</b> leading to them.</p></div><pre class="mx">1  total = base
+2  if extra > 0:
+3      total = total + extra
+4  if total > 18:
+5      display("Over limit")
+6  return total</pre><ul><li>base=17, extra=2: كل الـ 6 تتنفذ ⇒ <b>6/6 = 100%</b> (output: 19 + warning).</li><li>base=17, extra=0: lines 1,2,4,6 ⇒ <b>4/6 = 66.7%</b>.</li></ul><h4>Example (Slide 29): min tests for statement coverage → <b>1</b> (B)</h4><p>Order-qty = 100 بيدخل الـ ifs الاتنين وبيغطي كل الـ statements.</p><div class="box trap"><span class="lbl">Trap (notes)</span><p>الـ statement coverage <b>مش</b> بتغطي true conditions بس. ممكن test واحد true/true يغطي كل statements ويفوّت الـ false outcomes لو مفيش else bodies، وده بيوضح ليه branch أقوى.</p></div></div></details>
+<details class="sec"><summary><span class="num">8</span><h3>White-box: branch coverage <span class="en" style="font-weight:600;color:var(--muted)">(Slides 30–32)</span></h3></summary><div class="body"><div class="box def"><span class="lbl">Definition</span><p>A <b>branch</b> is a transfer of control between two nodes of the <b>control flow graph</b>: unconditional (straight-line) or conditional (decision outcome). 100% branch coverage = all branches exercised. Conditional branches: true/false of if, switch/case outcome, loop exit/continue.</p></div><ul><li><mark>Branch coverage subsumes statement coverage</mark> (100% branch ⇒ 100% statement, not vice versa).</li><li>A <b>path</b> = sequence of branches. Path coverage ≠ branch coverage.</li><li>Exercising a branch may not find defects needing a specific path.</li></ul><p><b>Slide 32:</b> newspaper/TV pseudo-code: answer <b>D: SC = 2 and DC = 2</b> (minimum tests as shown on the slide).</p><div class="tw"><table><thead><tr><th>Question</th><th>Meaning</th></tr></thead><tbody><tr><td>Statement Coverage</td><td>Did we execute every statement?</td></tr><tr><td>Branch Coverage</td><td>Did we execute every True/False branch?</td></tr><tr><td>Path Coverage</td><td>Did we execute every sequence of branches?</td></tr></tbody></table></div></div></details>
+<details class="sec"><summary><span class="num">9</span><h3>Experience-based: error guessing & fault attacks <span class="en" style="font-weight:600;color:var(--muted)">(Slides 33–35)</span></h3></summary><div class="body"><div class="box def"><span class="lbl">Definition</span><p><b>Error guessing</b> anticipates errors, defects and failures from tester knowledge: how the app worked in the past, errors developers tend to make, failures in similar applications. <b>Fault attacks</b> implement it: make a list of possible errors/defects/failures and design tests to expose them.</p></div><div class="tw"><table><thead><tr><th>Anticipated fault</th><th>Test idea</th><th>Expected</th></tr></thead><tbody><tr><td>Duplicate processing</td><td>Submit the same request twice</td><td>One agreed registration outcome</td></tr><tr><td>Wrong limit operator</td><td>Submit exactly 18 credits</td><td>Accept</td></tr><tr><td>Stale capacity data</td><td>Refresh after the last place is taken</td><td>Reflect current availability</td></tr></tbody></table></div><p>مفيش coverage % عام للـ error guessing؛ ممكن تتابع الـ fault list بتاعتك بس. وثّق الـ rationale والـ expected behavior.</p></div></details>
+<details class="sec"><summary><span class="num">10</span><h3>Choosing techniques <span class="en" style="font-weight:600;color:var(--muted)">(Slides 36–38)</span></h3></summary><div class="body"><div class="tw"><table><thead><tr><th>Risk</th><th>Starting technique</th></tr></thead><tbody><tr><td>Groups of similar values</td><td>Equivalence partitioning</td></tr><tr><td>Limits and neighbors</td><td>BVA</td></tr><tr><td>Combinations of rules</td><td>Decision tables</td></tr><tr><td>History-dependent behavior</td><td>State transitions</td></tr><tr><td>Implementation execution gaps</td><td>Statement and branch testing</td></tr></tbody></table></div><p>Experience-based tests و collaborative examples بيكمّلوا كل الصفوف. Techniques مش mutually exclusive: test عند حد 18 ممكن يجي من BVA ويحقق rule في decision table.</p><p>Reference: ISTQB CTFL v4.0.1 syllabus, Chapter 4, pp. 38–46.</p></div></details>
+</section>
+<section class="panel" id="p-summary" hidden dir="rtl"><h2 class="ph">Phase 2 · Smart Summary</h2>
+<details class="sec" open><summary><span class="num">A</span><h3>Families & coverage <span class="en" style="font-weight:600;color:var(--muted)">()</span></h3></summary><div class="body"><ul><li><b>Black-box</b> (spec) · <b>White-box</b> (structure) · <b>Experience-based</b> (knowledge)</li><li>Coverage = <b>exercised / identified × 100%</b>، عدّ unique items</li></ul></div></details>
+<details class="sec" open><summary><span class="num">B</span><h3>Black-box <span class="en" style="font-weight:600;color:var(--muted)">()</span></h3></summary><div class="body"><ul><li><b>EP</b>: 1 value per partition (incl. invalid) · 1–18 → 0 / 5 / 22</li><li><b>BVA</b>: ordered only · 2-value {0,1,18,19} · 3-value {−1,0,1,2,17,18,19,20}</li><li><b>Decision table</b>: 2 conditions = 4 rules · coverage = rules executed / rules</li><li><b>State transition</b>: 3 states · 3 valid · 9 pairs</li></ul></div></details>
+<details class="sec" open><summary><span class="num">C</span><h3>White-box & experience <span class="en" style="font-weight:600;color:var(--muted)">()</span></h3></summary><div class="body"><ul><li>Statement: statements run / total</li><li>Branch: every T/F edge · <b>subsumes statement</b></li><li>Path: every branch sequence</li><li>Error guessing / fault attacks: no general % </li></ul></div></details>
+</section>
+<section class="panel" id="p-memory" hidden dir="rtl"><h2 class="ph">Phase 3 · Memory Optimization</h2>
+<details class="sec" open><summary><span class="num">1</span><h3>Mnemonics <span class="en" style="font-weight:600;color:var(--muted)">()</span></h3></summary><div class="body"><div class="box mem"><span class="lbl">الاختيار</span><p><mark>E-B-D-S-W</mark>: <b>E</b>P groups · <b>B</b>VA edges · <b>D</b>ecision combos · <b>S</b>tate history · <b>W</b>hite-box code.</p></div><div class="box mem"><span class="lbl">BVA</span><p>2-value = 4 items (جنب كل حد)، 3-value = 8 items (±1 حوالين كل حد). الحدود 0 و 1 و 18 و 19.</p></div><div class="box mem"><span class="lbl">Spaced repetition</span><p>يوم 1: اقرأ. يوم 2: flashcards. يوم 4: MCQs. يوم 7: احسب coverage بإيدك.</p></div></div></details>
+<details class="sec" open><summary><span class="num">2</span><h3>Comparison tables <span class="en" style="font-weight:600;color:var(--muted)">()</span></h3></summary><div class="body"><div class="tw"><table><thead><tr><th>Technique</th><th>Basis</th><th>Coverage item</th></tr></thead><tbody><tr><td>EP</td><td>Partitions</td><td>each partition</td></tr><tr><td>BVA</td><td>Boundaries</td><td>boundary values</td></tr><tr><td>Decision table</td><td>Rules</td><td>feasible columns</td></tr><tr><td>State transition</td><td>States/transitions</td><td>states · valid · all</td></tr><tr><td>Statement</td><td>Code</td><td>executable statements</td></tr><tr><td>Branch</td><td>Control flow</td><td>T/F branches</td></tr></tbody></table></div><div class="tw"><table><thead><tr><th>Criterion</th><th>Denominator</th></tr></thead><tbody><tr><td>All states</td><td>3</td></tr><tr><td>Valid transitions</td><td>3</td></tr><tr><td>All transitions</td><td>9</td></tr></tbody></table></div></div></details>
+<details class="sec" open><summary><span class="num">3</span><h3>Traps <span class="en" style="font-weight:600;color:var(--muted)">()</span></h3></summary><div class="body"><div class="box trap"><span class="lbl">Traps</span><ul><li>اختبارين في نفس partition = partition واحد.</li><li>الـ coverage % لازم يتقال معاه الـ model.</li><li>BVA للـ ordered partitions بس.</li><li>3-value = 8 items (مش 6).</li><li>100% on a model ≠ correctness.</li><li>Branch ⇒ statement، لكن العكس لا.</li><li>All-transitions بتشمل الـ invalid attempts.</li></ul></div></div></details>
+<details class="sec" open><summary><span class="num">4</span><h3>Flashcards <span class="en" style="font-weight:600;color:var(--muted)">()</span></h3></summary><div class="body"><div class="fcn" style="justify-content:space-between;margin-bottom:4px"><span id="fcCount" class="sm-btn" style="border:0;background:none"></span><span><button class="sm-btn" id="fcFilter" type="button" aria-pressed="false">Show only Hard</button></span></div><div class="fcw"><div class="fc" id="fc" tabindex="0" role="button" aria-label="Flashcard"><div class="face front" dir="auto"><small>Question</small><div id="fcQ"></div></div><div class="face back" dir="auto"><small>Answer</small><div id="fcA"></div></div></div></div><div class="fcn"><button class="fb" id="fcPrev" type="button">Prev</button><button class="fb" id="fcHard" type="button" aria-pressed="false">Mark Hard</button><button class="fb" id="fcShuf" type="button">Shuffle</button><button class="fb" id="fcNext" type="button">Next</button></div></div></details>
+</section>
+<section class="panel" id="p-mcq" hidden><h2 class="ph">Phase 4 · MCQs <span class="x" style="font-size:.7rem">27 questions</span></h2><p class="lede" dir="rtl">اضغط على اختيار عشان تشوف الإجابة والتفسير.</p><div class="score" id="score"><div class="row"><span id="sAns"></span><span id="sOk">Correct 0</span><span id="sAcc">Accuracy –</span></div><div class="pbar"><i id="sBar"></i></div></div>
+<div class="ctrls"><button class="fb" data-lv="all" aria-pressed="true">All</button><button class="fb" data-lv="easy" aria-pressed="false">Easy</button><button class="fb" data-lv="medium" aria-pressed="false">Medium</button><button class="fb" data-lv="hard" aria-pressed="false">Hard</button><button class="fb" data-lv="tricky" aria-pressed="false">Tricky</button><span style="flex:1"></span><button class="fb" id="mShuf" type="button">Shuffle</button><button class="fb" id="mReveal" type="button" aria-pressed="false">Show all answers</button><button class="fb" id="mReset" type="button">Reset</button></div>
+<div id="mList"></div><div class="box key" id="mDone" hidden dir="rtl"><span class="lbl">Result</span><p id="mDoneTxt"></p></div></section>
+<section class="panel" id="p-written" hidden><h2 class="ph">Phase 4 · Written Questions</h2><p class="lede" dir="rtl">اكتب إجابتك الأول وبعدين قارن.</p><h3 style="margin:18px 0 10px">Short-answer</h3>
+<details class="wq"><summary><span class="mk">2 marks</span><span class="t">S1. Define equivalence partitioning.</span></summary><div class="ans"><h5>Model answer</h5><p>EP divides data into <b>partitions</b> whose elements are expected to be processed the same way. Testing one value from a partition is sufficient, since a defect found by one value should be found by any other. 100% coverage needs one value from <b>every</b> partition, including invalid ones.</p></div></details>
+<details class="wq"><summary><span class="mk">3 marks</span><span class="t">S2. Give EP partitions and test values for integers 1–18.</span></summary><div class="ans"><h5>Model answer</h5><p>P1 q ≤ 0 → 0 (reject); P2 1 ≤ q ≤ 18 → 5 (accept); P3 q ≥ 19 → 22 (reject). Coverage: 3 partitions.</p></div></details>
+<details class="wq"><summary><span class="mk">3 marks</span><span class="t">S3. Difference between 2-value and 3-value BVA.</span></summary><div class="ans"><h5>Model answer</h5><p>2-value: each boundary + its nearest neighbor in the adjacent partition: {0,1,18,19}. 3-value: each boundary value plus <b>both</b> neighbors: {−1,0,1,2,17,18,19,20}.</p></div></details>
+<details class="wq"><summary><span class="mk">3 marks</span><span class="t">S4. What is branch coverage and how does it relate to statement coverage?</span></summary><div class="ans"><h5>Model answer</h5><p>Branch coverage measures exercised <b>transfers of control</b> (conditional and unconditional). It <b>subsumes</b> statement coverage: 100% branch ⇒ 100% statement, but not the reverse.</p></div></details>
+<h3 style="margin:18px 0 10px">Long-form</h3>
+<details class="wq"><summary><span class="mk">6 marks</span><span class="t">L1. Suite 0, 1, 18, 19: compute 2-value and 3-value BVA coverage and list the missing tests.</span></summary><div class="ans"><h5>Model answer</h5><pre>2-value set {0,1,18,19}: 4/4 = 100%
+3-value set {-1,0,1,2,17,18,19,20}: 4/8 = 50%
+Missing: -1, 2, 17, 20</pre><p>Expected: reject −1, 0, 19, 20; accept 1, 2, 17, 18.</p></div></details>
+<details class="wq"><summary><span class="mk">6 marks</span><span class="t">L2. State model Draft→Submitted→Confirmed→Draft: compute coverage of Submit, Confirm.</span></summary><div class="ans"><h5>Model answer</h5><pre>All states: 3/3 = 100%
+Valid transitions: 2/3 = 66.7%
+All transitions: 2/9 = 22.2%</pre><p>Reset (Confirmed→Draft) is not exercised; no invalid pair is attempted.</p></div></details>
+<details class="wq"><summary><span class="mk">6 marks</span><span class="t">L3. Explain, with the 6-line code, statement coverage for the two tests.</span></summary><div class="ans"><h5>Model answer</h5><pre>Test 1 (base=17, extra=2): lines 1-6 → 6/6 = 100%
+Test 2 (base=17, extra=0): lines 1,2,4,6 → 4/6 = 66.7%</pre><p>Statement coverage counts statements executed regardless of outcomes.</p></div></details>
+</section>
+<section class="panel" id="p-revision" hidden><h2 class="ph">Phase 5 · Rapid Revision</h2><div class="sheet">
+<div class="tile"><h4>Coverage</h4><p>exercised / identified × 100%. Name the model.</p></div>
+<div class="tile"><h4>EP</h4><ul><li>1 per partition (incl. invalid)</li><li>0 / 5 / 22 for 1–18</li></ul></div>
+<div class="tile"><h4>BVA</h4><ul><li>2-value: 0,1,18,19</li><li>3-value: −1,0,1,2,17,18,19,20</li><li>Suite 0,1,18,19: 100% / 50%</li></ul></div>
+<div class="tile"><h4>Decision table</h4><ul><li>Login: E,E,E,H</li><li>4 rules · R1,R2 = 50%</li></ul></div>
+<div class="tile"><h4>State</h4><ul><li>3 states · 3 valid · 9 pairs</li><li>Submit,Confirm: 100% / 66.7% / 22.2%</li><li>+Reset: 100% / 100% / 33.3%</li></ul></div>
+<div class="tile"><h4>White-box</h4><ul><li>6/6 and 4/6 lines</li><li>Branch ⇒ statement</li></ul></div>
+<div class="tile"><h4>Experience</h4><ul><li>Error guessing, fault attacks</li><li>No universal %</li></ul></div>
+</div><h4 style="color:var(--accent)">Last-minute checklist</h4><div id="ckList"></div></section>
+</main>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var root=document.documentElement;
+
+/* ---------- theme ---------- */
+function eff(){var a=root.getAttribute('data-theme');if(a)return a;return (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}
+function themeLabel(){$('#themeBtn').textContent=eff()==='dark'?'Light':'Dark'}
+try{var st=localStorage.getItem('qc-theme');if(st)root.setAttribute('data-theme',st)}catch(e){}
+themeLabel();
+$('#themeBtn').addEventListener('click',function(){var n=eff()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('qc-theme',n)}catch(e){}themeLabel()});
+
+/* ---------- tabs ---------- */
+var TABS=['explain','summary','memory','mcq','written','revision'];
+function show(name){
+  if(TABS.indexOf(name)<0)name='explain';
+  TABS.forEach(function(t){var p=$('#p-'+t),b=$('#t-'+t);p.hidden=(t!==name);b.setAttribute('aria-selected',t===name?'true':'false');b.tabIndex=t===name?0:-1});
+  window.scrollTo(0,0);expLabel();
+  try{localStorage.setItem('qc-tab',name)}catch(e){}
+}
+function current(){var h=(location.hash||'').replace('#','');if(TABS.indexOf(h)>=0)return h;var s=null;try{s=localStorage.getItem('qc-tab')}catch(e){}return TABS.indexOf(s)>=0?s:'explain'}
+$$('.tab').forEach(function(b){b.addEventListener('click',function(){var n=b.getAttribute('data-tab');if(location.hash==='#'+n)show(n);else location.hash=n})});
+window.addEventListener('hashchange',function(){show(current())});
+
+/* expand / collapse */
+function activePanel(){return $$('.panel').filter(function(p){return !p.hidden})[0]}
+function dets(){return $$('details',activePanel())}
+function expLabel(){var d=dets();var allOpen=d.length&&d.every(function(x){return x.open});$('#expandAll').textContent=allOpen?'Collapse all':'Expand all'}
+$('#expandAll').addEventListener('click',function(){var d=dets();var allOpen=d.every(function(x){return x.open});d.forEach(function(x){x.open=!allOpen});expLabel()});
+document.addEventListener('toggle',function(e){if(e.target.tagName==='DETAILS')expLabel()},true);
+
+
+function bvaRun(){var a=parseInt($('#bMin').value,10),b=parseInt($('#bMax').value,10),o=$('#bOut');if(isNaN(a)||isNaN(b)||a>b){o.textContent='Enter valid min ≤ max';return}
+var u=[a-1,a,b,b+1],t=[];u.forEach(function(x){[x-1,x,x+1].forEach(function(y){if(t.indexOf(y)<0)t.push(y)})});t.sort(function(x,y){return x-y});
+var ts=$('#bT').value.split(',').map(function(s){return parseInt(s,10)}).filter(function(x){return !isNaN(x)});
+var c2=u.filter(function(x){return ts.indexOf(x)>=0}).length,c3=t.filter(function(x){return ts.indexOf(x)>=0}).length;
+o.innerHTML='2-value: {'+u.join(', ')+'} → '+c2+'/'+u.length+' = '+(c2/u.length*100).toFixed(1)+'%<br>3-value: {'+t.join(', ')+'} → '+c3+'/'+t.length+' = '+(c3/t.length*100).toFixed(1)+'%'}
+['#bMin','#bMax','#bT'].forEach(function(s){$(s).addEventListener('input',bvaRun)});bvaRun();
+var MCQ=[
+{"l": "easy", "q": "Which is NOT a family of test techniques?", "c": "Regression-based", "w": ["Black-box", "White-box", "Experience-based"], "e": "العائلات التلاتة: black-box, white-box, experience-based."},
+{"l": "easy", "q": "Coverage is calculated as…", "c": "exercised items / identified items × 100%", "w": ["tests run / tests planned", "defects found / total defects", "statements / branches"], "e": "Slide 3."},
+{"l": "easy", "q": "In EP, how many values per partition are sufficient?", "c": "One", "w": ["Two", "Three", "All values"], "e": "One test per partition."},
+{"l": "easy", "q": "An invalid equivalence partition contains values that should be…", "c": "rejected", "w": ["accepted", "ignored", "doubled"], "e": "Slide 6."},
+{"l": "easy", "q": "BVA can be used only for…", "c": "ordered partitions", "w": ["unordered categories", "any partition", "strings only"], "e": "Slide 11."},
+{"l": "easy", "q": "Which technique fits history-dependent behavior?", "c": "State transitions", "w": ["EP", "Decision tables", "Statement testing"], "e": "Slide 36."},
+{"l": "medium", "q": "Accepted integers 1–18: which values cover all EP partitions?", "c": "0, 5, 22", "w": ["1, 18", "5, 9", "0, 1, 18, 19"], "e": "يحتاج value من below، valid، above."},
+{"l": "medium", "q": "Executed totals 5 and 9 give EP coverage of…", "c": "1/3 = 33.3%", "w": ["2/3", "100%", "66.7%"], "e": "الاتنين في P2."},
+{"l": "medium", "q": "2-value BVA set for 1–18 is…", "c": "{0, 1, 18, 19}", "w": ["{−1,0,1,2,17,18,19,20}", "{1, 18}", "{0, 19}"], "e": "4 items."},
+{"l": "medium", "q": "3-value BVA set has how many unique items for 1–18?", "c": "8", "w": ["4", "6", "12"], "e": "{−1,0,1,2,17,18,19,20}."},
+{"l": "medium", "q": "Suite 0,1,18,19 has 3-value coverage of…", "c": "50%", "w": ["100%", "25%", "75%"], "e": "4/8."},
+{"l": "medium", "q": "Which extra values complete 3-value coverage?", "c": "−1, 2, 17, 20", "w": ["−1, 20", "2, 17", "0, 19"], "e": "Slide 15."},
+{"l": "medium", "q": "A 2-Boolean-condition decision table has how many rules before merging?", "c": "4", "w": ["2", "3", "8"], "e": "2² = 4."},
+{"l": "medium", "q": "R1 and R2 executed in a full 4-rule table gives…", "c": "50%", "w": ["25%", "100%", "75%"], "e": "2/4."},
+{"l": "medium", "q": "In the Draft/Submitted/Confirmed model, how many state/event pairs exist?", "c": "9", "w": ["3", "6", "12"], "e": "3 states × 3 events."},
+{"l": "medium", "q": "How many of them are invalid?", "c": "6", "w": ["3", "9", "0"], "e": "9 − 3 valid."},
+{"l": "medium", "q": "Sequence Submit, Confirm gives valid-transition coverage of…", "c": "2/3 = 66.7%", "w": ["3/3", "1/3", "2/9"], "e": "Reset ما اتنفذش."},
+{"l": "medium", "q": "Sequence Submit, Confirm, Reset gives all-transitions coverage of…", "c": "3/9 = 33.3%", "w": ["100%", "3/3", "66.7%"], "e": "No invalid attempts."},
+{"l": "hard", "q": "base=17, extra=0 in the 6-line code gives statement coverage…", "c": "4/6 = 66.7%", "w": ["6/6", "3/6", "5/6"], "e": "Lines 1,2,4,6."},
+{"l": "hard", "q": "Minimum tests for statement coverage of the Disc/Order-qty code (Slide 29)?", "c": "1", "w": ["2", "3", "4"], "e": "Order-qty ≥ 100 يغطي كل شيء."},
+{"l": "hard", "q": "Which statement is true?", "c": "100% branch coverage implies 100% statement coverage", "w": ["100% statement implies 100% branch", "They are equivalent", "Path coverage equals branch coverage"], "e": "Branch subsumes statement."},
+{"l": "hard", "q": "Why can adding value 17 expose the bug \"total == 18\" (should be ≤ 18)?", "c": "17 should be accepted but the buggy code rejects it", "w": ["17 is outside the range", "17 is invalid input", "18 always fails"], "e": "Slide 14."},
+{"l": "tricky", "q": "Two tests both in the valid partition give EP coverage of…", "c": "one partition only", "w": ["two partitions", "100%", "50% always"], "e": "Repeated values don't increase partition coverage."},
+{"l": "tricky", "q": "Does 100% coverage of a model prove the software correct?", "c": "No", "w": ["Yes", "Only for BVA", "Only for branch"], "e": "Slide 3."},
+{"l": "tricky", "q": "Visiting all states means all transitions were exercised.", "c": "False", "w": ["True", "True for 0-switch only", "True if sequence is long"], "e": "Slide 24 first sequence."},
+{"l": "tricky", "q": "Error guessing has a universal coverage percentage.", "c": "False — only coverage of your own fault list", "w": ["True, 100%", "True, by branch", "True, by partition"], "e": "Slide 35 notes."},
+{"l": "tricky", "q": "In decision tables a dash usually means…", "c": "don't care", "w": ["infeasible", "action", "error"], "e": "Notes slide 18."}
+];
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function mk(){return MCQ.map(function(m,i){return {i:i,m:m,opts:shuf([m.c].concat(m.w)),chosen:null,exOpen:true,rev:false,still:false}})}
+var items=mk(),filter='all',revealAll=false;
+function byIndex(i){for(var k=0;k<items.length;k++)if(items[k].i===i)return items[k]}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function card(it){
+  var m=it.m,done=it.chosen!==null,known=done||it.rev||revealAll;
+  var d=document.createElement('div');d.className='q'+(done?' done':'')+(it.still?' still':'');d.dataset.i=it.i;
+  var h='<div class="qh"><span class="qn">Q'+(it.i+1)+'</span><span class="lv '+m.l+'">'+m.l+'</span>'+(m.x?'<span class="x">beyond slides</span>':'')+'</div><p class="qt" dir="auto">'+esc(m.q)+'</p>';
+  it.opts.forEach(function(o,k){
+    var cls='opt';if(known&&o===m.c)cls+=' ok';else if(done&&o===it.chosen)cls+=' no';
+    h+='<button type="button" class="'+cls+'" data-k="'+k+'"'+((done||it.rev)?' disabled':'')+'><span class="l">'+'ABCD'[k]+'</span><span dir="auto">'+esc(o)+'</span></button>';
+  });
+  var tone=done?(it.chosen===m.c?'key':'trap'):'ana',lab=done?(it.chosen===m.c?'Correct · صح':'Wrong · غلط'):'Answer';
+  h+='<div class="ex'+(known&&it.exOpen?' show':'')+'"><div class="box '+tone+'"><span class="lbl">'+lab+'</span><p>'+m.e+'</p></div></div><div class="ln">';
+  if(!known)h+='<button type="button" class="sm-btn" data-act="rev">Show answer</button>';
+  else h+='<button type="button" class="sm-btn" data-act="ex">'+(it.exOpen?'Hide':'Show')+' explanation</button>';
+  d.innerHTML=h+'</div>';return d;
+}
+function render(){
+  var list=$('#mList');list.innerHTML='';
+  items.filter(function(it){return filter==='all'||it.m.l===filter}).forEach(function(it){it.still=false;list.appendChild(card(it))});
+}
+function score(){
+  var a=items.filter(function(i){return i.chosen!==null}),ok=a.filter(function(i){return i.chosen===i.m.c});
+  $('#sAns').textContent='Answered '+a.length+' / '+MCQ.length;$('#sOk').textContent='Correct '+ok.length;
+  $('#sAcc').textContent='Accuracy '+(a.length?Math.round(ok.length/a.length*100)+'%':'–');
+  $('#sBar').style.width=(a.length/MCQ.length*100)+'%';
+  var dn=$('#mDone');
+  if(a.length===MCQ.length){var p=Math.round(ok.length/MCQ.length*100);dn.hidden=false;
+    $('#mDoneTxt').textContent='النتيجة '+ok.length+' / '+MCQ.length+' ('+p+'%). '+(p>=90?'ممتاز. ركّز بس على الأسئلة Tricky اللي غلطت فيها.':p>=70?'كويس. راجع الأسئلة الغلط من Memory ← Traps وجرّب تاني بعد يوم.':'محتاج مراجعة. ارجع للـ Explanation و Memory وبعدين جرّب Reset.')}
+  else dn.hidden=true;
+}
+$('#mList').addEventListener('click',function(e){
+  var c=e.target.closest('.q');if(!c)return;var it=byIndex(+c.dataset.i);if(!it)return;
+  var o=e.target.closest('.opt'),b=e.target.closest('[data-act]');
+  if(o&&it.chosen===null&&!it.rev){it.chosen=it.opts[+o.dataset.k];it.exOpen=true;it.still=true;c.replaceWith(card(it));score()}
+  else if(b){if(b.dataset.act==='rev'){it.rev=true;it.exOpen=true}else{it.exOpen=!it.exOpen}it.still=true;c.replaceWith(card(it))}
+});
+$$('.ctrls [data-lv]').forEach(function(b){b.addEventListener('click',function(){filter=b.dataset.lv;$$('.ctrls [data-lv]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});render()})});
+$('#mShuf').addEventListener('click',function(){items=shuf(items);items.forEach(function(it){if(it.chosen===null&&!it.rev)it.opts=shuf(it.opts)});render()});
+$('#mReveal').addEventListener('click',function(){revealAll=!revealAll;this.setAttribute('aria-pressed',revealAll?'true':'false');this.textContent=revealAll?'Hide all answers':'Show all answers';render()});
+$('#mReset').addEventListener('click',function(){items=mk();revealAll=false;var r=$('#mReveal');r.setAttribute('aria-pressed','false');r.textContent='Show all answers';score();render()});
+$('#sAns').textContent='Answered 0 / '+MCQ.length;
+render();score();
+
+/* flashcards */
+var FC=[["3 families", "Black-box (spec), White-box (structure), Experience-based"], ["Coverage formula", "exercised / identified × 100%"], ["EP in one line", "One test per partition; include invalid"], ["BVA 2-value for 1–18", "{0,1,18,19}"], ["BVA 3-value for 1–18", "{−1,0,1,2,17,18,19,20}"], ["BVA applies to…", "Ordered partitions only"], ["Decision table 2 conditions", "4 rules"], ["State model pairs", "9 = 3 valid + 6 invalid"], ["0-switch coverage", "Valid transitions coverage"], ["Statement coverage", "executed statements / total"], ["Branch vs statement", "Branch subsumes statement"], ["Path", "Sequence of branches"], ["Error guessing", "Based on tester knowledge; fault attacks use a fault list"], ["Choosing technique: history", "State transitions"]];
+var fi=0,hard={},onlyHard=false,fcOrder=FC.map(function(_,i){return i});
+function fcList(){return onlyHard?fcOrder.filter(function(i){return hard[i]}):fcOrder}
+function fcRender(){
+  var L=fcList();var el=$('#fc');el.classList.remove('flip');
+  if(!L.length){$('#fcQ').textContent='No Hard cards yet. Mark some as Hard first.';$('#fcA').textContent='';$('#fcCount').textContent='0 / 0';return}
+  if(fi>=L.length)fi=0;var k=L[fi];
+  $('#fcQ').textContent=FC[k][0];$('#fcA').textContent=FC[k][1];
+  $('#fcCount').textContent=(fi+1)+' / '+L.length+'  ·  Hard: '+Object.keys(hard).filter(function(x){return hard[x]}).length;
+  var hb=$('#fcHard');hb.setAttribute('aria-pressed',hard[k]?'true':'false');hb.textContent=hard[k]?'Marked Hard':'Mark Hard';
+}
+function flip(){$('#fc').classList.toggle('flip')}
+$('#fc').addEventListener('click',flip);
+$('#fc').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+$('#fcNext').addEventListener('click',function(){fi=(fi+1)%Math.max(1,fcList().length);fcRender()});
+$('#fcPrev').addEventListener('click',function(){var n=Math.max(1,fcList().length);fi=(fi-1+n)%n;fcRender()});
+$('#fcShuf').addEventListener('click',function(){fcOrder=shuf(fcOrder);fi=0;fcRender()});
+$('#fcHard').addEventListener('click',function(){var L=fcList();if(!L.length)return;var k=L[fi];hard[k]=!hard[k];fcRender();$('#fc').classList.remove('flip')});
+$('#fcFilter').addEventListener('click',function(){onlyHard=!onlyHard;this.setAttribute('aria-pressed',onlyHard?'true':'false');this.textContent=onlyHard?'Show all cards':'Show only Hard';fi=0;fcRender()});
+fcRender();
+
+/* checklist */
+var CK=["I can build EP partitions and calculate coverage", "I can list 2-value and 3-value BVA sets", "I can fill a decision table", "I can compute state coverage (3/3/9)", "I can count statement coverage in code", "I know branch subsumes statement"];
+var ckState={};try{ckState=JSON.parse(localStorage.getItem('qc-ck')||'{}')}catch(e){}
+var cl=$('#ckList');cl.innerHTML=CK.map(function(t,i){return '<label class="ck"><input type="checkbox" data-i="'+i+'"'+(ckState[i]?' checked':'')+'><span>'+t+'</span></label>'}).join('');
+cl.addEventListener('change',function(e){var i=e.target.dataset.i;ckState[i]=e.target.checked;try{localStorage.setItem('qc-ck',JSON.stringify(ckState))}catch(x){}});
+
+/* ---------- go ---------- */
+show(current());
+})();
+</script>
+</body></html>
