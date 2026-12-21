@@ -247,6 +247,7 @@ details.wq[open]>summary{border-bottom:1px solid var(--line)}
 <button class="tab" role="tab" data-tab="mcq" id="t-mcq">4 · MCQs</button>
 <button class="tab" role="tab" data-tab="written" id="t-written">5 · Written</button>
 <button class="tab" role="tab" data-tab="revision" id="t-revision">6 · Revision</button>
+<button class="tab" role="tab" data-tab="slides" id="t-slides">7 · Slides (EN)</button>
 </div></div></div>
 <main class="wrap">
 
@@ -399,6 +400,75 @@ details.wq[open]>summary{border-bottom:1px solid var(--line)}
 <div class="tile"><h4>Written</h4><ul><li>ابدأ بالـ definition ثم النقط بالترتيب.</li><li>اذكر مثال (if-statement criterion).</li></ul></div>
 </div>
 </section>
+<section class="panel" id="p-slides" hidden dir="ltr"><h2 class="ph">Original Slides (English)</h2><p class="lede" dir="rtl">نص كل الـ slides بالإنجليزي زي ما هو في الملف، سلايد بسلايد (الأرقام هي أرقام الـ slides).</p><details class="sec"><summary><span class="num">1</span><h3>Software Quality Assurance</h3></summary><div class="body"><div style="white-space:pre-wrap;direction:ltr;text-align:left;overflow-wrap:anywhere">Dr. Hanan Fahmy</div></div></details><details class="sec"><summary><span class="num">2</span><h3>Agenda</h3></summary><div class="body"><div style="white-space:pre-wrap;direction:ltr;text-align:left;overflow-wrap:anywhere">Meaning of Software Testing
+Role of Specifications
+ Levels of testing:
+Unit, 
+Integration, 
+System, 
+Acceptance</div></div></details><details class="sec"><summary><span class="num">3</span><h3>What is Testing?</h3></summary><div class="body"><div style="white-space:pre-wrap;direction:ltr;text-align:left;overflow-wrap:anywhere">Testing is the process of executing software in a controlled manner, to answer the question:
+  “does the software behave as specified?”
+Testing implies that we have a specification (or possibly the tests are it)
+Or Testing implies that we have some property we wish to test for independently of the specification.
+	E.g. “all paths in the code are reachable (no dead code)”
+Testing is often associated with the words validation and verification.</div></div></details><details class="sec"><summary><span class="num">4</span><h3>What is Testing?</h3></summary><div class="body"><div style="white-space:pre-wrap;direction:ltr;text-align:left;overflow-wrap:anywhere">Verification vs. Validation
+Verification
+Verification is the checking or testing of software (or anything else) for conformance and consistency with a given specification – answers the question: “Are we doing the job right?”
+Validation
+Validation is the process of checking that what has been specified is what the user actually wanted – answers the question:
+ “Are we doing the right job?”</div></div></details><details class="sec"><summary><span class="num">5</span><h3>What is Testing?</h3></summary><div class="body"><div style="white-space:pre-wrap;direction:ltr;text-align:left;overflow-wrap:anywhere">Verification vs. Validation
+Verification
+Testing is most useful in verification – checking software (or anything else) for conformance and consistency with a given specification,
+Testing is just one part of it analysis – inspection and measurement are also important.
+Validation
+Checking that what has been specified is what the user actually wanted usually involves meetings, reviews and discussions
+Testing is less useful in validation, although it can have a role.</div></div></details><details class="sec"><summary><span class="num">6</span><h3>What is Testing?</h3></summary><div class="body"><div style="white-space:pre-wrap;direction:ltr;text-align:left;overflow-wrap:anywhere">Testing vs. Debugging
+Debugging
+The process of analyzing and locating bugs when the software does not behave as expected.
+Testing
+The process of methodically searching for and exposing bugs (not just fixing those that happen to show up) –much more comprehensive.
+Note:
+Debugging is not Testing.
+Debugging therefore supports testing, but cannot replace it.
+No amount of testing is guaranteed to find all bugs.</div></div></details><details class="sec"><summary><span class="num">7</span><h3>Systematic Testing</h3></summary><div class="body"><div style="white-space:pre-wrap;direction:ltr;text-align:left;overflow-wrap:anywhere">Systematic testing is an explicit discipline or procedure (a system) for:
+choosing and creating test cases
+executing the tests and documenting the results
+evaluating the results, possibly automatically
+deciding when we are done (enough testing)
+Because in general it is impossible to ever test completely, systematic methods choose a particular point of view, and test only from that point of view (the test criterion)
+E.g. 
+Test only that every decision (if statement) can be executed either way.</div></div></details><details class="sec"><summary><span class="num">8</span><h3>The Role of Specification</h3></summary><div class="body"><div style="white-space:pre-wrap;direction:ltr;text-align:left;overflow-wrap:anywhere">The Need for Specification
+ Validation and verification activities, such as testing, cannot be meaningful unless we have a specification for the software.
+The software we are building could be a single module or class, or could be an entire system.
+Depending on the size of the project and the development methods, specifications can range from a single page to a complex hierarchy of interrelated documents.</div></div></details><details class="sec"><summary><span class="num">9</span><h3>The Role of Specification</h3></summary><div class="body"><div style="white-space:pre-wrap;direction:ltr;text-align:left;overflow-wrap:anywhere">Levels of Specifications
+
+There are usually at least three levels of software specification documents in large systems:
+Functional specifications (or requirements) 
+      give a precise description of the required behavior of the system – what the software should do, not how it should do it – may also describe constraints on how this can be achieved
+2. Design specifications
+    describe the architecture of the design to implement the functional specification – the components of the software and how they are to relate to one another.
+3. Detailed design specifications 
+   describe how each component of the architecture is to be implemented – down to the individual code units</div></div></details><details class="sec"><summary><span class="num">10</span><h3>The Role of Specification</h3></summary><div class="body"><div style="white-space:pre-wrap;direction:ltr;text-align:left;overflow-wrap:anywhere">Levels of Testing
+
+Given the hierarchy of specifications, it is usual to structure testing into three (or more) corresponding levels:
+3. Unit testing 
+	addresses the verification that individual components meet their detailed design specification
+2. Integration testing 
+	verifies that the groups of units corresponding to architectural elements of the design specification can be integrated to work as a whole.
+1. System testing 
+	verifies that the integrated total product has the functionality specified in the functional specification.
+	To these levels it is usual to add the additional test level:
+0. Acceptance testing, 
+	in which the actual customers validate that the software meets their real intentions as well as what has been functionally specified, and accept the result.</div></div></details><details class="sec"><summary><span class="num">11</span><h3>Using Tests</h3></summary><div class="body"><div style="white-space:pre-wrap;direction:ltr;text-align:left;overflow-wrap:anywhere">Evaluating Tests
+Within each level of testing, once the tests have been applied, test results are evaluated
+If a problem is encountered, then either:
+1. the tests are revised and applied again, if the tests are wrong, or
+	2. the software is fixed and the tests are applied again, if the software is wrong
+In either case, the tests are applied again, and so on, until no more problems are found.
+Only when no more problems are found does development proceed to the next level of testing.</div></div></details><details class="sec"><summary><span class="num">12</span><h3>Test Evolution</h3></summary><div class="body"><div style="white-space:pre-wrap;direction:ltr;text-align:left;overflow-wrap:anywhere">Tests Don’t Die!
+Tests must be repeated, modified and extended to insure that no existing functionality has been broken, and that any new functionality is implemented according to the revised specifications and design.
+Maintenance of the tests for a system is a major part of the effort to maintain and evolve a software system while retaining a high level of quality
+In order to make this continual testing practical, automation plays a large role in software testing methods.</div></div></details></section>
 </main>
 <script>
 (function(){
@@ -414,7 +484,7 @@ themeLabel();
 $('#themeBtn').addEventListener('click',function(){var n=eff()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('qa5-theme',n)}catch(e){}themeLabel()});
 
 /* ---------- tabs ---------- */
-var TABS=['explain','summary','memory','mcq','written','revision'];
+var TABS=['explain','summary','memory','mcq','written','revision','slides'];
 function show(name){
   if(TABS.indexOf(name)<0)name='explain';
   TABS.forEach(function(t){var p=$('#p-'+t),b=$('#t-'+t);p.hidden=(t!==name);b.setAttribute('aria-selected',t===name?'true':'false');b.tabIndex=t===name?0:-1});
