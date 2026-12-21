@@ -1,0 +1,514 @@
+<!doctype html><html lang="ar" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>QA Lec 5 – Software Testing Exam System</title>
+<meta name="claude:search" content="Exam preparation study site for Software Quality Assurance Lecture 5 (Dr. Hanan Fahmy): testing, verification vs validation, debugging, specifications and the four levels of testing. Arabic RTL explanations with English terms, MCQs, written questions and a revision sheet. Dark and light mode.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: sticky slim header + pill tabs; one reading column (max 940px); cards by role only (callouts, MCQ, tools). */
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --surface2:#eaeef2; --ink:#161b22; --muted:#56606d; --line:#d9dfe6;
+  --accent:#0a6c74; --accent-soft:#d6eef0; --accent-ink:#ffffff;
+  --hl:#ffe58a; --good:#13733a; --good-soft:#dcf2e3; --bad:#b3261e; --bad-soft:#fbe1df;
+  --warn:#8f5400; --warn-soft:#fcebc9; --info:#2748b5; --info-soft:#e1e8fb;
+  --shadow:0 1px 2px rgba(15,25,40,.06),0 8px 24px rgba(15,25,40,.05);
+  --f-body:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-head:'Space Grotesk','Cairo',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1117; --surface:#151b23; --surface2:#1e2630; --ink:#e6eaef; --muted:#9aa6b5; --line:#2a333f;
+    --accent:#4fd8e0; --accent-soft:#11373b; --accent-ink:#04282b;
+    --hl:#6b5a12; --good:#5fe08c; --good-soft:#12301f; --bad:#ff8f86; --bad-soft:#3b1815;
+    --warn:#f6bd55; --warn-soft:#3a2a0c; --info:#9bb6ff; --info-soft:#1a2644;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1117; --surface:#151b23; --surface2:#1e2630; --ink:#e6eaef; --muted:#9aa6b5; --line:#2a333f;
+  --accent:#4fd8e0; --accent-soft:#11373b; --accent-ink:#04282b;
+  --hl:#6b5a12; --good:#5fe08c; --good-soft:#12301f; --bad:#ff8f86; --bad-soft:#3b1815;
+  --warn:#f6bd55; --warn-soft:#3a2a0c; --info:#9bb6ff; --info-soft:#1a2644;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 var(--f-body);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+.wrap{max-width:940px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,.fc:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.brand h1{margin:0;font:700 1.15rem/1.2 var(--f-head);letter-spacing:-.01em}
+.brand p{margin:0;font-size:.78rem;color:var(--muted);line-height:1.3}
+.actions{display:flex;gap:8px;flex-shrink:0}
+.ibtn{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:6px 14px;font-size:.82rem;font-weight:600}
+.ibtn:hover{border-color:var(--accent)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-block:8px 10px;scrollbar-width:thin}
+.tab{flex:0 0 auto;border:1px solid transparent;background:transparent;border-radius:999px;padding:6px 16px;font-weight:600;font-size:.9rem;color:var(--muted);white-space:nowrap;transition:background .2s,color .2s}
+.tab:hover{color:var(--ink);background:var(--surface2)}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+
+main{padding-block:22px 80px}
+.panel{animation:rise .35s ease both}
+@keyframes rise{from{opacity:.001;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
+
+h2.ph{font:700 1.6rem/1.25 var(--f-head);letter-spacing:-.015em;margin:4px 0 6px;text-wrap:balance}
+p.lede{color:var(--muted);margin:0 0 22px;max-width:65ch}
+h3{font:700 1.15rem/1.35 var(--f-head);margin:0}
+h4{font:700 .95rem/1.4 var(--f-head);margin:18px 0 6px;color:var(--accent)}
+p{margin:.55em 0}
+ul,ol{margin:.5em 0;padding-inline-start:1.4em}
+li{margin:.25em 0}
+mark{background:var(--hl);color:inherit;padding:0 .25em;border-radius:4px}
+b,strong{font-weight:700}
+code,.mono{font-family:var(--f-mono);font-size:.88em;background:var(--surface2);padding:.1em .45em;border-radius:6px;direction:ltr;unicode-bidi:isolate}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.ltr{direction:ltr;text-align:left}
+.rtl{direction:rtl;text-align:right}
+
+/* collapsible sections */
+details.sec{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:0 0 14px;box-shadow:var(--shadow)}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;user-select:none}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary .num{flex:0 0 auto;min-width:2.1rem;height:2.1rem;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:700 .9rem var(--f-head)}
+details.sec>summary h3{flex:1;min-width:0;unicode-bidi:plaintext}
+details.sec>summary::after{content:"";flex:0 0 auto;width:9px;height:9px;border-inline-end:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);transition:transform .25s}
+details.sec[open]>summary::after{transform:rotate(-135deg)}
+details.sec[open]>summary{border-bottom:1px solid var(--line)}
+.body{padding:6px 18px 18px}
+.body>*:first-child{margin-top:12px}
+
+/* callouts */
+.box{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--surface2)}
+.box .lbl{display:block;font:700 .72rem/1.2 var(--f-head);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.box p:first-of-type{margin-top:0}.box p:last-child{margin-bottom:0}
+.def{background:var(--info-soft);border-color:transparent}.def .lbl{color:var(--info)}
+.def{direction:ltr;text-align:left;font-size:.98rem}
+.ana{background:var(--accent-soft);border-color:transparent}.ana .lbl{color:var(--accent)}
+.mem{background:var(--warn-soft);border-color:transparent}.mem .lbl{color:var(--warn)}
+.trap{background:var(--bad-soft);border-color:transparent}.trap .lbl{color:var(--bad)}
+.key{background:var(--good-soft);border-color:transparent}.key .lbl{color:var(--good)}
+.x{display:inline-block;font:700 .66rem/1 var(--f-head);letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--surface2);color:var(--muted);border:1px solid var(--line);vertical-align:middle;margin-inline:4px}
+
+/* tables */
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.93rem;line-height:1.55}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:start}
+th{background:var(--surface2);font:700 .8rem var(--f-head);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700}
+
+/* grids / chips */
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.tile h4{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.88rem;font-weight:600;direction:ltr}
+.chip.a{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;direction:ltr;margin:12px 0}
+.flow .chip{padding:6px 14px}
+.flow i{font-style:normal;color:var(--muted)}
+
+/* svg */
+.fig{margin:14px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px;overflow-x:auto;direction:ltr}
+.fig svg{display:block;width:100%;min-width:560px;height:auto}
+.fig figcaption{font-size:.82rem;color:var(--muted);text-align:center;margin-top:4px;unicode-bidi:plaintext}
+.sb{fill:var(--surface2);stroke:var(--accent);stroke-width:1.6}
+.sb2{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.6}
+.st{fill:var(--ink);font:700 14px var(--f-head)}
+.sm{fill:var(--muted);font:600 13px var(--f-body)}
+.sl{stroke:var(--ink);stroke-width:1.8;fill:none}
+.sd{stroke:var(--warn);stroke-width:1.8;stroke-dasharray:6 4;fill:none}
+.ah{fill:var(--ink)}.ah2{fill:var(--warn)}
+
+/* taxonomy */
+.tax{direction:ltr;text-align:center;margin:14px 0}
+.tax .root{display:inline-block;background:var(--ink);color:var(--bg);font:700 1rem var(--f-head);padding:8px 26px;border-radius:10px}
+.tax .cols{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:14px}
+.tax .col{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.tax .n1{display:block;font:700 1rem var(--f-head);color:var(--accent-ink);background:var(--accent);border-radius:8px;padding:6px;margin-bottom:10px}
+.tax .n1.as{background:var(--warn);color:var(--bg)}
+.tax .subs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tax .sub{background:var(--surface2);border-radius:10px;padding:8px;min-width:0}
+.tax .sub b{display:block;font:700 .85rem var(--f-head);margin-bottom:4px}
+.tax ul{list-style:none;margin:0;padding:0;text-align:left}
+.tax li{margin:2px 0;font-family:var(--f-mono);font-size:.85rem;padding:2px 8px;border-radius:6px;background:var(--surface)}
+.tax li.red{background:#d92d20;color:#fff;font-weight:700}
+.tax .rule{margin-top:10px;border:1px dashed var(--muted);border-radius:8px;padding:6px 8px;font-family:var(--f-mono);font-size:.82rem;text-align:left}
+@media (max-width:640px){.tax .cols,.tax .subs{grid-template-columns:1fr}}
+
+/* alphabet strip + tools */
+.strip{overflow-x:auto;direction:ltr;margin:10px 0}
+.strip .r{display:grid;grid-template-columns:repeat(26,minmax(24px,1fr));gap:2px;min-width:680px;margin-bottom:2px}
+.strip .c{font:700 .8rem var(--f-mono);text-align:center;padding:5px 0;border-radius:4px;background:var(--surface2)}
+.strip .r.p .c{background:var(--accent);color:var(--accent-ink)}
+.strip .c.on{outline:2px solid var(--warn);background:var(--hl);color:var(--ink)}
+.tool{background:var(--surface);border:1px solid var(--accent);border-radius:14px;padding:14px 16px;margin:16px 0;direction:ltr;text-align:left}
+.tool h4{margin-top:0}
+.tool label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin:10px 0 4px}
+.tool input[type=text],.tool textarea{width:100%;font:500 1rem var(--f-mono);padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.tool input[type=range]{width:100%;accent-color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:6px 0}
+.seg button{border:0;background:transparent;padding:6px 16px;font-weight:600;font-size:.88rem}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.out{font:700 1.15rem var(--f-mono);background:var(--accent-soft);color:var(--ink);padding:10px 14px;border-radius:10px;min-height:2.6rem;overflow-wrap:anywhere;margin-top:6px}
+.rails{overflow-x:auto;margin-top:10px}
+.rails .g{display:grid;gap:3px;min-width:max-content}
+.rails .c{width:26px;height:30px;display:grid;place-items:center;font:700 .88rem var(--f-mono);border-radius:6px}
+.rails .t{background:var(--accent);color:var(--accent-ink)}.rails .b{background:var(--warn);color:var(--bg)}.rails .e{background:transparent}
+
+/* mcq */
+.score{z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.score .row{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;font-weight:700;font-size:.92rem}
+.pbar{height:7px;background:var(--surface2);border-radius:99px;margin-top:8px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center;direction:ltr}
+.fb{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px;font-weight:600;font-size:.86rem}
+.fb[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;direction:ltr;text-align:left;animation:rise .3s ease both}
+.q.still{animation:none}
+.q .qh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.q .qn{font:700 .85rem var(--f-head);color:var(--muted)}
+.lv{font:700 .68rem/1 var(--f-head);text-transform:uppercase;letter-spacing:.07em;padding:4px 8px;border-radius:999px}
+.lv.easy{background:var(--good-soft);color:var(--good)}.lv.medium{background:var(--info-soft);color:var(--info)}
+.lv.hard{background:var(--warn-soft);color:var(--warn)}.lv.tricky{background:var(--bad-soft);color:var(--bad)}
+.q .qt{font-weight:600;margin:0 0 10px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 12px;margin:6px 0;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .l{flex:0 0 auto;font:700 .85rem var(--f-mono);color:var(--muted);padding-top:2px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--good);background:var(--good-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.q .ex{margin-top:10px;direction:rtl;text-align:right;display:none}
+.q.done .ex.show{display:block;animation:rise .25s ease both}
+.q .ln{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sm-btn{border:1px solid var(--line);background:var(--surface2);border-radius:8px;padding:3px 12px;font-size:.82rem;font-weight:600}
+
+@media (min-width:700px){.score{position:sticky;top:calc(env(safe-area-inset-top,0px) + 124px)}}
+@media (max-width:520px){.brand p{display:none}.brand h1{font-size:1rem}.ibtn{padding:5px 11px;font-size:.78rem}.bar{padding-block:8px}.tabs{padding-block:4px 8px}h2.ph{font-size:1.35rem}.body{padding-inline:14px}}
+
+/* RSA lab + S-Box */
+.lab{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin:6px 0 10px}
+.lab input[type=number]{width:100%;font:500 1rem var(--f-mono);padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.steps{margin:10px 0 0;padding:0;list-style:none;direction:ltr;text-align:left}
+.steps li{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--line);margin:0;font-size:.95rem}
+.steps li:last-child{border-bottom:0}
+.steps .k{flex:0 0 92px;font:700 .74rem var(--f-head);letter-spacing:.02em;text-transform:none;color:var(--muted)}
+.steps .v{font-family:var(--f-mono);font-size:.9rem;min-width:0;overflow-wrap:anywhere}
+.steps .v b{background:var(--hl);padding:0 .25em;border-radius:4px}
+.steps .bad{color:var(--bad);font-weight:700}
+.sbx{overflow-x:auto;direction:ltr;margin:10px 0}
+.sbx table{min-width:600px;font:600 .82rem var(--f-mono);text-align:center;border-collapse:separate;border-spacing:2px}
+.sbx th{padding:5px 0;background:var(--surface2);color:var(--muted);font:700 .78rem var(--f-mono);text-transform:none;letter-spacing:0;border-radius:4px;border:0}
+.sbx td{padding:5px 0;background:var(--surface2);border:0;border-radius:4px;font-weight:600;cursor:pointer}
+.sbx td:first-child{font-weight:600}
+.sbx td.rw{background:var(--accent-soft)}
+.sbx td.sel{background:var(--accent);color:var(--accent-ink);outline:2px solid var(--warn)}
+.sbx th.on{background:var(--accent);color:var(--accent-ink)}
+/* written + flashcards + misc */
+details.wq{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;direction:ltr;text-align:left}
+details.wq>summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:600;display:flex;gap:10px;align-items:flex-start}
+details.wq>summary::-webkit-details-marker{display:none}
+details.wq>summary .mk{flex:0 0 auto;font:700 .72rem var(--f-head);background:var(--accent-soft);color:var(--accent);padding:3px 9px;border-radius:999px;white-space:nowrap}
+details.wq>summary .t{flex:1;min-width:0}
+details.wq[open]>summary{border-bottom:1px solid var(--line)}
+.ans{padding:4px 16px 14px}
+.ans h5{font:700 .8rem var(--f-head);letter-spacing:.06em;text-transform:uppercase;color:var(--good);margin:14px 0 4px}
+.ans pre{white-space:pre;overflow-x:auto;background:var(--surface2);padding:10px 12px;border-radius:10px;font:500 .85rem/1.5 var(--f-mono);margin:8px 0}
+.fcw{perspective:1000px;margin:14px 0}
+.fc{position:relative;min-height:250px;cursor:pointer;transform-style:preserve-3d;transition:transform .5s;border-radius:16px}
+.fc.flip{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;overflow:auto;backface-visibility:hidden;border-radius:16px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;box-shadow:var(--shadow)}
+.fc .back{transform:rotateY(180deg);background:var(--accent-soft)}
+.fc .face small{position:absolute;top:10px;inset-inline-start:14px;font:700 .7rem var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fc .face div{font-weight:600;font-size:1.05rem;overflow-wrap:anywhere}
+.fcn{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;direction:ltr}
+.sheet{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));direction:ltr;text-align:left}
+.sheet .tile{box-shadow:var(--shadow)}
+.sheet .tile h4{margin:0 0 6px}
+.sheet ul{padding-inline-start:1.1em;margin:.3em 0}
+.sheet li{margin:.15em 0;font-size:.93rem;line-height:1.55}
+.ck{display:flex;gap:10px;align-items:flex-start;margin:6px 0;direction:ltr;text-align:left}
+.ck input{margin-top:6px;width:18px;height:18px;accent-color:var(--accent);flex:0 0 auto}
+.ck input:checked+span{color:var(--muted);text-decoration:line-through}
+.hide-x .x{display:none}
+</style></head><body>
+<div class="top"><div class="wrap">
+<div class="bar"><div class="brand"><h1>Software Testing</h1><p>Exam Preparation System &middot; QA Lecture 5 &middot; Dr. Hanan Fahmy &middot; all 12 slides</p></div>
+<div class="actions"><button class="ibtn" id="expandAll" type="button">Expand all</button><button class="ibtn" id="themeBtn" type="button" aria-label="Toggle dark or light mode">Dark</button></div></div>
+<div class="tabs" role="tablist" aria-label="Sections">
+<button class="tab" role="tab" data-tab="explain" id="t-explain">1 · Explanation</button>
+<button class="tab" role="tab" data-tab="summary" id="t-summary">2 · Summary</button>
+<button class="tab" role="tab" data-tab="memory" id="t-memory">3 · Memory</button>
+<button class="tab" role="tab" data-tab="mcq" id="t-mcq">4 · MCQs</button>
+<button class="tab" role="tab" data-tab="written" id="t-written">5 · Written</button>
+<button class="tab" role="tab" data-tab="revision" id="t-revision">6 · Revision</button>
+</div></div></div>
+<main class="wrap">
+
+<section class="panel" id="p-explain" hidden dir="rtl">
+<h2 class="ph">Phase 1 · الفهم العميق</h2>
+<p class="lede">كل الـ 12 slide متغطّيين. اضغط على أي عنوان عشان يفتح أو يقفل. الـ definitions بالإنجليزي زي ما هي في السلايدات عشان الامتحان.</p>
+
+<details class="sec" open><summary><span class="num">1</span><h3>What is Testing? <span class="x">(Slide 3)</span></h3></summary><div class="body">
+<div class="box def"><span class="lbl">Definition</span><p><b>Testing</b> is the process of executing software in a controlled manner, to answer the question: <mark>“does the software behave as specified?”</mark></p></div>
+<p>يعني بتشغّل البرنامج بطريقة متحكَّم فيها وتقارن اللي بيعمله باللي <b>المفروض</b> يعمله. السلايد بيقول إن الـ Testing ليه حالتين:</p>
+<ol><li>إننا عندنا <b>specification</b> (أو ممكن الـ tests نفسها هي الـ spec).</li>
+<li>أو إننا عايزين نختبر <b>property</b> معيّنة مستقلة عن الـ spec. المثال: <span class="en">“all paths in the code are reachable (no dead code)”</span>.</li></ol>
+<p>وكمان الـ Testing بيتربط دايمًا بكلمتين: <b>validation</b> و <b>verification</b>.</p>
+<div class="box ana"><span class="lbl">تشبيه</span><p>الـ spec زي الـ <span class="en">model answer</span> والـ testing زي المدرّس اللي بيصحّح ورقتك عليه. من غير model answer مفيش تصحيح له معنى.</p></div>
+</div></details>
+
+<details class="sec"><summary><span class="num">2</span><h3>Verification vs. Validation <span class="x">(Slides 4–5)</span></h3></summary><div class="body">
+<div class="box def"><span class="lbl">Verification</span><p>Checking or testing of software (or anything else) for <b>conformance and consistency with a given specification</b>. Answers: <mark>“Are we doing the job right?”</mark></p></div>
+<div class="box def"><span class="lbl">Validation</span><p>The process of checking that <b>what has been specified is what the user actually wanted</b>. Answers: <mark>“Are we doing the right job?”</mark></p></div>
+<div class="tw"><table><thead><tr><th></th><th>Verification</th><th>Validation</th></tr></thead><tbody>
+<tr><td><b>السؤال</b></td><td class="en">Are we doing the job right?</td><td class="en">Are we doing the right job?</td></tr>
+<tr><td><b>بيقارن بـ</b></td><td>الـ specification</td><td>اللي المستخدم عايزه فعلًا</td></tr>
+<tr><td><b>دور الـ Testing</b></td><td>مفيد جدًا (most useful)</td><td>أقل فايدة، لكن له دور</td></tr>
+<tr><td><b>الأدوات</b></td><td class="en">testing + analysis, inspection, measurement</td><td class="en">meetings, reviews, discussions</td></tr></tbody></table></div>
+<p>الـ Testing هو <b>جزء واحد بس</b> من الـ verification، فيه كمان analysis و inspection و measurement. أما الـ validation فغالبًا بتتعمل بالاجتماعات والمراجعات والنقاش مع العميل.</p>
+<div class="box ana"><span class="lbl">تشبيه</span><p>مطعم: الطبق اتعمل <b>بالظبط</b> حسب الوصفة = verification. الزبون أصلًا كان عايز الطبق ده؟ = validation. ممكن تنفّذ وصفة غلط بإتقان تام!</p></div>
+</div></details>
+
+<details class="sec"><summary><span class="num">3</span><h3>Testing vs. Debugging <span class="x">(Slide 6)</span></h3></summary><div class="body">
+<div class="tw"><table><thead><tr><th></th><th>Testing</th><th>Debugging</th></tr></thead><tbody>
+<tr><td><b>التعريف</b></td><td class="en">Methodically searching for and exposing bugs</td><td class="en">Analyzing and locating bugs when software doesn’t behave as expected</td></tr>
+<tr><td><b>النطاق</b></td><td>أشمل بكتير (not just those that happen to show up)</td><td>بيبدأ بعد ما بَغ يظهر</td></tr></tbody></table></div>
+<ul><li><b>Debugging is not Testing.</b></li><li>الـ Debugging <b>بيدعم</b> الـ testing لكن <b>مش بيحلّ محلّه</b>.</li><li><mark>No amount of testing is guaranteed to find all bugs.</mark></li></ul>
+<div class="box ana"><span class="lbl">تشبيه</span><p>Testing = فحص طبي شامل بيدوّر على أي مرض. Debugging = العلاج بعد ما تعرف إن في مرض وفين.</p></div>
+</div></details>
+
+<details class="sec"><summary><span class="num">4</span><h3>Systematic Testing <span class="x">(Slide 7)</span></h3></summary><div class="body">
+<div class="box def"><span class="lbl">Definition</span><p><b>Systematic testing</b> is an explicit discipline or procedure (a system) for four things:</p></div>
+<ol><li>choosing and creating <b>test cases</b></li><li>executing the tests and <b>documenting</b> the results</li><li><b>evaluating</b> the results, possibly automatically</li><li>deciding <b>when we are done</b> (enough testing)</li></ol>
+<p>ليه محتاجين “point of view”؟ لأن الاختبار الكامل <b>مستحيل</b> عمليًا، فالطرق المنظّمة بتختار زاوية واحدة وتختبر منها بس، وده اسمه <b>test criterion</b>.</p>
+<div class="box key"><span class="lbl">مثال من السلايد</span><p>Test only that every decision (<span class="en">if statement</span>) can be executed either way (true / false).</p></div>
+</div></details>
+
+<details class="sec"><summary><span class="num">5</span><h3>The Role of Specification <span class="x">(Slides 8–9)</span></h3></summary><div class="body">
+<p>الـ Validation والـ verification (ومنها الـ testing) <b>ملهمش معنى من غير specification</b>. الـ software ممكن يبقى module واحد أو class أو system كامل، والـ spec ممكن تبقى صفحة واحدة أو hierarchy معقّدة من documents مترابطة.</p>
+<h4>3 levels of specification (في المشاريع الكبيرة)</h4>
+<div class="tw"><table><thead><tr><th>Level</th><th>بيوصف إيه</th></tr></thead><tbody>
+<tr><td class="en"><b>1. Functional specs (requirements)</b></td><td>السلوك المطلوب بدقة: <b>what</b> يعمل مش <b>how</b>. ممكن يوصف constraints.</td></tr>
+<tr><td class="en"><b>2. Design specs</b></td><td>الـ architecture: مكوّنات البرنامج وعلاقتها ببعض.</td></tr>
+<tr><td class="en"><b>3. Detailed design specs</b></td><td>إزاي كل component هيتنفّذ، نزولًا لكل code unit.</td></tr></tbody></table></div>
+</div></details>
+
+<details class="sec"><summary><span class="num">6</span><h3>Levels of Testing <span class="x">(Slide 10)</span></h3></summary><div class="body">
+<p>كل مستوى من الـ spec ليه مستوى testing بيقابله:</p>
+<div class="tw"><table><thead><tr><th>Test level</th><th>بيتحقق من</th><th>مقابل أنهي spec</th></tr></thead><tbody>
+<tr><td class="en"><b>Unit</b> (3)</td><td>كل component لوحده يطابق الـ detailed design</td><td class="en">Detailed design</td></tr>
+<tr><td class="en"><b>Integration</b> (2)</td><td>مجموعات الـ units (architectural elements) تشتغل مع بعض كوحدة</td><td class="en">Design spec</td></tr>
+<tr><td class="en"><b>System</b> (1)</td><td>المنتج المتكامل كله فيه الـ functionality المطلوبة</td><td class="en">Functional spec</td></tr>
+<tr><td class="en"><b>Acceptance</b> (0)</td><td>العملاء الحقيقيين يتأكدوا إنه يحقق <b>نواياهم الحقيقية</b> + المواصفات ويقبلوه</td><td>احتياج العميل (validation)</td></tr></tbody></table></div>
+<div class="box trap"><span class="lbl">انتبه</span><p>الترقيم في السلايد (3 → 0) معكوس. Acceptance هو المستوى الإضافي رقم <b>0</b> ومعمول بواسطة <b>العملاء</b> نفسهم، مش الـ developers.</p></div>
+</div></details>
+
+<details class="sec"><summary><span class="num">7</span><h3>Using Tests: Evaluating Tests <span class="x">(Slide 11)</span></h3></summary><div class="body">
+<p>جوّه كل level بعد ما تطبّق الـ tests بتقيّم النتايج. لو ظهرت مشكلة، واحد من اتنين:</p>
+<ol><li>الـ <b>tests غلط</b> → عدّلها وطبّقها تاني.</li><li>الـ <b>software غلط</b> → صلّحه وطبّق الـ tests تاني.</li></ol>
+<p>وتكرر الدورة لحد ما <b>مفيش مشاكل تانية</b>. وبس ساعتها بتنتقل للـ level اللي بعده.</p>
+<div class="box mem"><span class="lbl">Rule</span><p>مفيش انتقال للـ level التالي إلا لما الحالي يخلص من المشاكل.</p></div>
+</div></details>
+
+<details class="sec"><summary><span class="num">8</span><h3>Test Evolution: Tests Don’t Die! <span class="x">(Slide 12)</span></h3></summary><div class="body">
+<p>الـ tests لازم <b>تتكرر وتتعدّل وتتوسّع</b> عشان نضمن إن (1) مفيش حاجة شغّالة اتكسرت، و(2) الـ functionality الجديدة متنفّذة حسب الـ spec والتصميم المعدّلين.</p>
+<ul><li>صيانة الـ tests جزء كبير من مجهود صيانة وتطوير أي نظام مع الحفاظ على جودة عالية.</li><li>عشان الاختبار المستمر ده يبقى عملي، <b>الـ automation</b> بتلعب دور كبير.</li></ul>
+<div class="box ana"><span class="lbl">تشبيه</span><p>الـ tests زي حزام الأمان بتاع المشروع: بتفضل معاه طول عمره، وبتتحدّث كل ما العربية (الـ software) تتغيّر.</p></div>
+</div></details>
+</section>
+
+<section class="panel" id="p-summary" hidden dir="rtl">
+<h2 class="ph">Phase 2 · Smart Summary</h2>
+<p class="lede">أهم المعلومات بس، بشكل هرمي.</p>
+<div class="grid">
+<div class="tile"><h4>Testing</h4><ul><li>تنفيذ البرنامج بطريقة <b>controlled</b></li><li>بيجاوب: <span class="en">does it behave as specified?</span></li><li>محتاج <b>spec</b> أو <b>property</b></li><li>مرتبط بـ <b>V&amp;V</b></li></ul></div>
+<div class="tile"><h4>V &amp; V</h4><ul><li><b>Verification</b> = job <mark>right</mark> (مقابل spec)</li><li><b>Validation</b> = <mark>right</mark> job (مقابل رغبة المستخدم)</li><li>Testing أنفع في verification</li></ul></div>
+<div class="tile"><h4>Testing vs Debugging</h4><ul><li>Testing = بحث منهجي عن bugs</li><li>Debugging = تحليل وتحديد bug ظهر</li><li>بيدعم ولا بيستبدل</li><li>مفيش testing بيلاقي <b>كل</b> الـ bugs</li></ul></div>
+<div class="tile"><h4>Systematic Testing</h4><ul><li>اختيار test cases</li><li>تنفيذ + توثيق</li><li>تقييم (ممكن automatic)</li><li>تحديد متى نقف</li><li>بنختار <b>test criterion</b></li></ul></div>
+<div class="tile"><h4>Specifications</h4><ul><li>Functional (what)</li><li>Design (architecture)</li><li>Detailed design (code units)</li></ul></div>
+<div class="tile"><h4>Test Levels</h4><ul><li><b>Unit</b> ← detailed design</li><li><b>Integration</b> ← design</li><li><b>System</b> ← functional</li><li><b>Acceptance</b> ← العميل</li></ul></div>
+<div class="tile"><h4>Evaluating</h4><ul><li>tests غلط → عدّلها</li><li>software غلط → صلّحه</li><li>كرّر لحد ما مفيش مشاكل</li></ul></div>
+<div class="tile"><h4>Test Evolution</h4><ul><li><b>Tests don’t die</b></li><li>تتكرر وتتعدّل وتتوسّع</li><li><b>Automation</b> ضرورية</li></ul></div>
+</div>
+</section>
+
+<section class="panel" id="p-memory" hidden dir="rtl">
+<h2 class="ph">Phase 3 · Memory</h2>
+<p class="lede">حيل حفظ، مقارنات، وفخاخ الامتحان.</p>
+<div class="box mem"><span class="lbl">Mnemonic: V-V</span><p><b>Ver</b>ification = <b>Ver</b>y much by the spec book → “job <b>right</b>”. <b>Val</b>idation = <b>Val</b>ue to the user → “<b>right</b> job”.</p></div>
+<div class="box mem"><span class="lbl">Mnemonic: ترتيب المستويات (من تحت لفوق)</span><p><b>U-I-S-A</b>: Unit → Integration → System → Acceptance. جملة: “<b>U</b>ncle <b>I</b>s <b>S</b>till <b>A</b>wake”. الـ spec بتنزل من فوق: Functional → Design → Detailed، والـ testing بيطلع عكسها.</p></div>
+<div class="box mem"><span class="lbl">Mnemonic: Systematic = 4 verbs</span><p><b>C-E-E-D</b>: <b>C</b>hoose, <b>E</b>xecute &amp; document, <b>E</b>valuate, <b>D</b>ecide when done.</p></div>
+<h4>جدول مقارنة: Testing vs Debugging vs Verification vs Validation</h4>
+<div class="tw"><table><thead><tr><th></th><th>Testing</th><th>Debugging</th><th>Verification</th><th>Validation</th></tr></thead><tbody>
+<tr><td><b>الهدف</b></td><td>كشف bugs</td><td>تحديد وإصلاح bug</td><td>مطابقة الـ spec</td><td>مطابقة رغبة العميل</td></tr>
+<tr><td><b>بيتعمل بـ</b></td><td>تشغيل البرنامج</td><td>تحليل الكود</td><td>testing + inspection + analysis</td><td>meetings + reviews</td></tr></tbody></table></div>
+<h4>Common mistakes &amp; traps</h4>
+<div class="box trap"><span class="lbl">Trap 1</span><p>تعكس تعريف verification و validation. الحل: verification مرتبطة بالـ <b>spec</b>.</p></div>
+<div class="box trap"><span class="lbl">Trap 2</span><p>تفتكر إن الـ testing ممكن يثبت إن مفيش bugs. الصح: <b>no amount of testing is guaranteed to find all bugs</b>.</p></div>
+<div class="box trap"><span class="lbl">Trap 3</span><p>تقول إن الـ debugging بديل للـ testing. الصح: بيدعمه بس.</p></div>
+<div class="box trap"><span class="lbl">Trap 4</span><p>تحط الـ Acceptance testing عند الـ developers. الصح: <b>العملاء الفعليين</b>.</p></div>
+<div class="box trap"><span class="lbl">Trap 5</span><p>تفتكر إن الـ functional spec بتقول إزاي. الصح: بتقول <b>what</b> مش <b>how</b>.</p></div>
+<h4>Spaced repetition</h4>
+<p>راجع الصفحة دي: <b>بعد ساعة</b> ← <b>بكرة</b> ← <b>بعد 3 أيام</b> ← <b>بعد أسبوع</b>. في كل مرة حاول تكتب الـ definitions من الذاكرة الأول.</p>
+</section>
+
+<section class="panel" id="p-mcq" hidden>
+<h2 class="ph">Phase 4 · MCQs <span class="x" style="font-size:.7rem">24 questions</span></h2>
+<p class="lede" dir="rtl">اضغط على اختيار عشان تشوف الإجابة والتفسير. الاختيارات بتتخلط كل مرة.</p>
+<div class="score" id="score"><div class="row"><span id="sAns">Answered 0 / 24</span><span id="sOk">Correct 0</span><span id="sAcc">Accuracy –</span></div><div class="pbar"><i id="sBar"></i></div></div>
+<div class="ctrls" role="group" aria-label="Filters">
+<button class="fb" data-lv="all" aria-pressed="true">All</button><button class="fb" data-lv="easy" aria-pressed="false">Easy</button><button class="fb" data-lv="medium" aria-pressed="false">Medium</button><button class="fb" data-lv="hard" aria-pressed="false">Hard</button><button class="fb" data-lv="tricky" aria-pressed="false">Tricky</button>
+<span style="flex:1"></span><button class="fb" id="mShuf" type="button">Shuffle</button><button class="fb" id="mReveal" type="button" aria-pressed="false">Show all answers</button><button class="fb" id="mReset" type="button">Reset</button></div>
+<div id="mList"></div>
+<div class="box key" id="mDone" hidden dir="rtl"><span class="lbl">Result</span><p id="mDoneTxt"></p></div>
+</section>
+
+<section class="panel" id="p-written" hidden>
+<h2 class="ph">Phase 4 · Written Questions</h2>
+<p class="lede" dir="rtl">اكتب إجابتك الأول على ورقة، وبعدين افتح الـ model answer وقارن.</p>
+<h3 style="margin:18px 0 10px">Short-answer questions</h3>
+<details class="wq"><summary><span class="mk">2 marks</span><span class="t">S1. What is software testing?</span></summary><div class="ans"><h5>Model answer</h5><p>Testing is the process of <b>executing software in a controlled manner</b> to answer the question <b>“does the software behave as specified?”</b>. It assumes a <b>specification</b> exists (or the tests are the spec), or a <b>property</b> to test independently of it, e.g. that all paths in the code are reachable.</p></div></details>
+<details class="wq"><summary><span class="mk">2 marks</span><span class="t">S2. Differentiate between verification and validation.</span></summary><div class="ans"><h5>Model answer</h5><p><b>Verification</b> checks conformance and consistency with a given specification: “Are we doing the job right?”. <b>Validation</b> checks that what was specified is what the user actually wanted: “Are we doing the right job?”. Testing is most useful in verification; validation mostly uses meetings, reviews and discussions.</p></div></details>
+<details class="wq"><summary><span class="mk">2 marks</span><span class="t">S3. What is the difference between testing and debugging?</span></summary><div class="ans"><h5>Model answer</h5><p><b>Testing</b> is the methodical search for and exposure of bugs, much more comprehensive. <b>Debugging</b> is analyzing and locating bugs when the software misbehaves. Debugging supports testing but cannot replace it, and no amount of testing is guaranteed to find all bugs.</p></div></details>
+<details class="wq"><summary><span class="mk">3 marks</span><span class="t">S4. What does systematic testing provide a discipline for?</span></summary><div class="ans"><h5>Model answer</h5><ol><li>Choosing and creating test cases.</li><li>Executing the tests and documenting results.</li><li>Evaluating results, possibly automatically.</li><li>Deciding when we are done.</li></ol><p>Since complete testing is impossible, it adopts a <b>test criterion</b>, e.g. every if-statement executes both ways.</p></div></details>
+<h3 style="margin:22px 0 10px">Long-form questions</h3>
+<details class="wq"><summary><span class="mk">6 marks</span><span class="t">L1. Explain the three levels of specification and the levels of testing that correspond to them.</span></summary><div class="ans"><h5>Model answer</h5><p>Large systems have at least three specification levels: <b>functional specifications</b> (what the system should do, not how, plus constraints), <b>design specifications</b> (architecture: components and their relations) and <b>detailed design specifications</b> (how each component is implemented, down to code units).</p><p>Testing mirrors this hierarchy: <b>unit testing</b> verifies each component against its detailed design; <b>integration testing</b> verifies that groups of units forming architectural elements work as a whole; <b>system testing</b> verifies that the integrated product has the functionality in the functional specification. <b>Acceptance testing</b> is added, where actual customers validate that the software meets their real intentions and accept it.</p></div></details>
+<details class="wq"><summary><span class="mk">5 marks</span><span class="t">L2. Describe how test results are evaluated within each testing level.</span></summary><div class="ans"><h5>Model answer</h5><p>After applying the tests at a level, results are evaluated. If a problem appears, either the <b>tests are wrong</b>, so they are revised and re-applied, or the <b>software is wrong</b>, so it is fixed and the tests are re-applied. This repeats until no more problems are found. Only then does development proceed to the next level of testing.</p></div></details>
+<details class="wq"><summary><span class="mk">5 marks</span><span class="t">L3. “Tests don’t die.” Explain.</span></summary><div class="ans"><h5>Model answer</h5><p>Tests must be <b>repeated, modified and extended</b> to ensure that no existing functionality has been broken and that new functionality follows the revised specifications and design. Maintaining tests is a major part of the effort of maintaining and evolving a system while keeping quality high. To make continual testing practical, <b>automation</b> plays a large role.</p></div></details>
+</section>
+
+<section class="panel" id="p-revision" hidden dir="rtl">
+<h2 class="ph">Phase 5 · Night-before Sheet</h2>
+<div class="sheet">
+<div class="tile"><h4>Definitions</h4><ul><li><b>Testing</b>: execute software in a controlled manner: does it behave as specified?</li><li><b>Verification</b>: job RIGHT (vs spec)</li><li><b>Validation</b>: RIGHT job (vs user need)</li><li><b>Debugging</b>: analyze and locate bugs</li></ul></div>
+<div class="tile"><h4>Systematic testing</h4><ul><li>Choose cases</li><li>Execute + document</li><li>Evaluate</li><li>Decide when done</li><li>Uses a <b>test criterion</b></li></ul></div>
+<div class="tile"><h4>Spec → Test</h4><ul><li>Detailed design → <b>Unit</b></li><li>Design → <b>Integration</b></li><li>Functional → <b>System</b></li><li>Customer intent → <b>Acceptance</b></li></ul></div>
+<div class="tile"><h4>Rules</h4><ul><li>No testing finds ALL bugs</li><li>Wrong test → fix test</li><li>Wrong software → fix software</li><li>Next level only when clean</li><li>Tests don’t die, automate</li></ul></div>
+</div>
+<h4 style="color:var(--accent)">Last-minute checklist (محفوظة على جهازك)</h4>
+<div id="ckList"></div>
+<h4 style="color:var(--accent)">Exam strategy</h4>
+<div class="grid">
+<div class="tile"><h4>MCQ</h4><ul><li>اقرا الكلمات المفتاحية: right job / job right.</li><li>انتبه لـ “all” و “replace”.</li></ul></div>
+<div class="tile"><h4>Written</h4><ul><li>ابدأ بالـ definition ثم النقط بالترتيب.</li><li>اذكر مثال (if-statement criterion).</li></ul></div>
+</div>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var root=document.documentElement;
+/* ---------- theme ---------- */
+function eff(){var a=root.getAttribute('data-theme');if(a)return a;return (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}
+function themeLabel(){$('#themeBtn').textContent=eff()==='dark'?'Light':'Dark'}
+try{var st=localStorage.getItem('qa5-theme');if(st)root.setAttribute('data-theme',st)}catch(e){}
+themeLabel();
+$('#themeBtn').addEventListener('click',function(){var n=eff()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('qa5-theme',n)}catch(e){}themeLabel()});
+
+/* ---------- tabs ---------- */
+var TABS=['explain','summary','memory','mcq','written','revision'];
+function show(name){
+  if(TABS.indexOf(name)<0)name='explain';
+  TABS.forEach(function(t){var p=$('#p-'+t),b=$('#t-'+t);p.hidden=(t!==name);b.setAttribute('aria-selected',t===name?'true':'false');b.tabIndex=t===name?0:-1});
+  window.scrollTo(0,0);expLabel();
+  try{localStorage.setItem('qa5-tab',name)}catch(e){}
+}
+function current(){var h=(location.hash||'').replace('#','');if(TABS.indexOf(h)>=0)return h;var s=null;try{s=localStorage.getItem('qa5-tab')}catch(e){}return TABS.indexOf(s)>=0?s:'explain'}
+$$('.tab').forEach(function(b){b.addEventListener('click',function(){var n=b.getAttribute('data-tab');if(location.hash==='#'+n)show(n);else location.hash=n})});
+window.addEventListener('hashchange',function(){show(current())});
+
+/* expand / collapse */
+function activePanel(){return $$('.panel').filter(function(p){return !p.hidden})[0]}
+function dets(){return $$('details',activePanel())}
+function expLabel(){var d=dets();var allOpen=d.length&&d.every(function(x){return x.open});$('#expandAll').textContent=allOpen?'Collapse all':'Expand all'}
+$('#expandAll').addEventListener('click',function(){var d=dets();var allOpen=d.every(function(x){return x.open});d.forEach(function(x){x.open=!allOpen});expLabel()});
+document.addEventListener('toggle',function(e){if(e.target.tagName==='DETAILS')expLabel()},true);
+
+var MCQ=[
+{l:'easy',q:'Testing is the process of executing software in a controlled manner to answer which question?',c:'Does the software behave as specified?',w:['Is the software profitable?','Who wrote the code?','Is the code short?'],e:'Testing compares actual behavior with the specification.'},
+{l:'easy',q:'Verification answers the question:',c:'Are we doing the job right?',w:['Are we doing the right job?','Is the user happy?','Is the code debugged?'],e:'Verification = conformance with the specification.'},
+{l:'easy',q:'Validation answers the question:',c:'Are we doing the right job?',w:['Are we doing the job right?','Does the code compile?','Is the design complete?'],e:'Validation checks that the specification is what the user wanted.'},
+{l:'easy',q:'Which activity locates bugs after the software misbehaves?',c:'Debugging',w:['Validation','Acceptance','Specification'],e:'Debugging analyzes and locates bugs.'},
+{l:'easy',q:'Which level tests individual components against the detailed design?',c:'Unit testing',w:['Integration testing','System testing','Acceptance testing'],e:'Unit testing = components vs detailed design specs.'},
+{l:'easy',q:'Who performs acceptance testing?',c:'The actual customers',w:['The compiler','The debuggers only','The designers'],e:'Customers validate that the software meets their real intentions.'},
+{l:'easy',q:'Functional specifications describe:',c:'What the software should do, not how',w:['How each unit is coded','The test cases','The team schedule'],e:'They give a precise description of required behavior.'},
+{l:'medium',q:'Testing is most useful in:',c:'Verification',w:['Validation','Requirements meetings','User reviews'],e:'Validation usually involves meetings, reviews and discussions.'},
+{l:'medium',q:'Which verifies that groups of units forming architectural elements work as a whole?',c:'Integration testing',w:['Unit testing','Acceptance testing','Debugging'],e:'Integration testing matches the design specification.'},
+{l:'medium',q:'System testing verifies the integrated product against the:',c:'Functional specification',w:['Detailed design specification','Source code comments','Customer mood'],e:'System testing = total product vs functional spec.'},
+{l:'medium',q:'A test criterion is:',c:'A chosen point of view from which to test',w:['A bug report','A type of specification','A debugging tool'],e:'Because complete testing is impossible, systematic methods test from one point of view.'},
+{l:'medium',q:'Which is NOT part of systematic testing?',c:'Rewriting the specification',w:['Choosing test cases','Documenting results','Deciding when testing is enough'],e:'The four activities: choose, execute and document, evaluate, decide when done.'},
+{l:'medium',q:'If a test result shows a problem and the tests are wrong, you should:',c:'Revise the tests and apply them again',w:['Ignore the problem','Skip to the next level','Delete the software'],e:'Tests wrong → revise tests; software wrong → fix software; repeat.'},
+{l:'medium',q:'When does development proceed to the next testing level?',c:'When no more problems are found',w:['After the first test passes','After the deadline','After debugging once'],e:'Only when no more problems are found at the current level.'},
+{l:'medium',q:'Which role does automation play in testing?',c:'Makes continual re-testing practical',w:['Replaces the specification','Removes the need for tests','Only helps debugging'],e:'Tests must be repeated, so automation matters a lot.'},
+{l:'hard',q:'Which statement about testing is true?',c:'No amount of testing is guaranteed to find all bugs',w:['Enough testing proves no bugs exist','Debugging can replace testing','Testing needs no specification at all'],e:'This is explicitly stated in the slides.'},
+{l:'hard',q:'Which is an example of a property tested independently of the specification?',c:'All paths in the code are reachable (no dead code)',w:['The user likes the color','The invoice total is 100','The login needs a password'],e:'This is the slide’s own example.'},
+{l:'hard',q:'Which pair is matched correctly?',c:'Design specification – integration testing',w:['Functional specification – unit testing','Detailed design – system testing','Requirements – debugging'],e:'Detailed→unit, design→integration, functional→system.'},
+{l:'hard',q:'Why do systematic methods choose a test criterion?',c:'Because complete testing is impossible in general',w:['Because tests are free','Because specs are optional','Because bugs never repeat'],e:'They test only from one particular point of view.'},
+{l:'hard',q:'Which techniques support verification besides testing?',c:'Analysis, inspection and measurement',w:['Only meetings','Only user surveys','Marketing reviews'],e:'Testing is just one part of verification.'},
+{l:'tricky',q:'A team perfectly follows a specification, but users wanted something else. Which was achieved?',c:'Verification succeeded, validation failed',w:['Both succeeded','Validation succeeded, verification failed','Both failed'],e:'Conformance to spec = verification; wrong spec = validation failure.'},
+{l:'tricky',q:'In the slides, acceptance testing is numbered:',c:'0 (an additional level)',w:['1','2','3'],e:'Numbering runs 3 (unit), 2 (integration), 1 (system), 0 (acceptance).'},
+{l:'tricky',q:'Which best describes the relation of debugging to testing?',c:'Debugging supports testing but cannot replace it',w:['Debugging is the same as testing','Debugging replaces testing','Testing supports debugging only'],e:'“Debugging is not Testing.”'},
+{l:'tricky',q:'Which statement about tests over a system’s lifetime is correct?',c:'Tests are repeated, modified and extended',w:['Tests are discarded after release','Tests are written once','Tests never need maintenance'],e:'“Tests don’t die!”'}
+];
+
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function mk(){return MCQ.map(function(m,i){return {i:i,m:m,opts:shuf([m.c].concat(m.w)),chosen:null,exOpen:true,rev:false,still:false}})}
+var items=mk(),filter='all',revealAll=false;
+function byIndex(i){for(var k=0;k<items.length;k++)if(items[k].i===i)return items[k]}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function card(it){
+  var m=it.m,done=it.chosen!==null,known=done||it.rev||revealAll;
+  var d=document.createElement('div');d.className='q'+(done?' done':'')+(it.still?' still':'');d.dataset.i=it.i;
+  var h='<div class="qh"><span class="qn">Q'+(it.i+1)+'</span><span class="lv '+m.l+'">'+m.l+'</span>'+(m.x?'<span class="x">beyond slides</span>':'')+'</div><p class="qt" dir="auto">'+esc(m.q)+'</p>';
+  it.opts.forEach(function(o,k){
+    var cls='opt';if(known&&o===m.c)cls+=' ok';else if(done&&o===it.chosen)cls+=' no';
+    h+='<button type="button" class="'+cls+'" data-k="'+k+'"'+((done||it.rev)?' disabled':'')+'><span class="l">'+'ABCD'[k]+'</span><span dir="auto">'+esc(o)+'</span></button>';
+  });
+  var tone=done?(it.chosen===m.c?'key':'trap'):'ana',lab=done?(it.chosen===m.c?'Correct · صح':'Wrong · غلط'):'Answer';
+  h+='<div class="ex'+(known&&it.exOpen?' show':'')+'"><div class="box '+tone+'"><span class="lbl">'+lab+'</span><p>'+m.e+'</p></div></div><div class="ln">';
+  if(!known)h+='<button type="button" class="sm-btn" data-act="rev">Show answer</button>';
+  else h+='<button type="button" class="sm-btn" data-act="ex">'+(it.exOpen?'Hide':'Show')+' explanation</button>';
+  d.innerHTML=h+'</div>';return d;
+}
+function render(){
+  var list=$('#mList');list.innerHTML='';
+  items.filter(function(it){return filter==='all'||it.m.l===filter}).forEach(function(it){it.still=false;list.appendChild(card(it))});
+}
+function score(){
+  var a=items.filter(function(i){return i.chosen!==null}),ok=a.filter(function(i){return i.chosen===i.m.c});
+  $('#sAns').textContent='Answered '+a.length+' / '+MCQ.length;$('#sOk').textContent='Correct '+ok.length;
+  $('#sAcc').textContent='Accuracy '+(a.length?Math.round(ok.length/a.length*100)+'%':'–');
+  $('#sBar').style.width=(a.length/MCQ.length*100)+'%';
+  var dn=$('#mDone');
+  if(a.length===MCQ.length){var p=Math.round(ok.length/MCQ.length*100);dn.hidden=false;
+    $('#mDoneTxt').textContent='النتيجة '+ok.length+' / '+MCQ.length+' ('+p+'%). '+(p>=90?'ممتاز. ركّز بس على الأسئلة Tricky اللي غلطت فيها.':p>=70?'كويس. راجع الأسئلة الغلط من Memory ← Traps وجرّب تاني بعد يوم.':'محتاج مراجعة. ارجع للـ Explanation و Memory وبعدين جرّب Reset.')}
+  else dn.hidden=true;
+}
+$('#mList').addEventListener('click',function(e){
+  var c=e.target.closest('.q');if(!c)return;var it=byIndex(+c.dataset.i);if(!it)return;
+  var o=e.target.closest('.opt'),b=e.target.closest('[data-act]');
+  if(o&&it.chosen===null&&!it.rev){it.chosen=it.opts[+o.dataset.k];it.exOpen=true;it.still=true;c.replaceWith(card(it));score()}
+  else if(b){if(b.dataset.act==='rev'){it.rev=true;it.exOpen=true}else{it.exOpen=!it.exOpen}it.still=true;c.replaceWith(card(it))}
+});
+$$('.ctrls [data-lv]').forEach(function(b){b.addEventListener('click',function(){filter=b.dataset.lv;$$('.ctrls [data-lv]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});render()})});
+$('#mShuf').addEventListener('click',function(){items=shuf(items);items.forEach(function(it){if(it.chosen===null&&!it.rev)it.opts=shuf(it.opts)});render()});
+$('#mReveal').addEventListener('click',function(){revealAll=!revealAll;this.setAttribute('aria-pressed',revealAll?'true':'false');this.textContent=revealAll?'Hide all answers':'Show all answers';render()});
+$('#mReset').addEventListener('click',function(){items=mk();revealAll=false;var r=$('#mReveal');r.setAttribute('aria-pressed','false');r.textContent='Show all answers';score();render()});
+$('#sAns').textContent='Answered 0 / '+MCQ.length;
+render();score();
+/* checklist */
+var CK=['Verification = Are we doing the job RIGHT? / Validation = Are we doing the RIGHT job?','Testing finds bugs, Debugging locates and fixes them','No amount of testing finds ALL bugs','Systematic testing = choose, execute and document, evaluate, decide when done','3 spec levels: Functional, Design, Detailed design','Levels: Unit, Integration, System, Acceptance','Acceptance = customers validate real intentions','Tests don\'t die: regression + automation'];
+var ck={};try{ck=JSON.parse(localStorage.getItem('qa5-ck')||'{}')}catch(e){}
+$('#ckList').innerHTML=CK.map(function(t,i){return '<label class="ck"><input type="checkbox" data-i="'+i+'"'+(ck[i]?' checked':'')+'><span>'+t+'</span></label>'}).join('');
+$('#ckList').addEventListener('change',function(e){ck[e.target.dataset.i]=e.target.checked;try{localStorage.setItem('qa5-ck',JSON.stringify(ck))}catch(x){}});
+show(current());
+})();
+</script></body></html>
