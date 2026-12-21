@@ -1,0 +1,557 @@
+<!doctype html><html lang="ar" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>QA Lec 4 – Process Evaluation and Standards Exam System</title>
+<meta name="claude:search" content="Exam preparation study site for Software Quality Assurance Lecture 4 (Dr. Hanan Fahmy): software process evaluation, Defect Prevention Process, CMMI capability and maturity levels, SPR, Baldrige and ISO 9000. Arabic RTL explanations with English terms, MCQs, written questions and a revision sheet. Dark and light mode.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: sticky slim header + pill tabs; one reading column (max 940px); cards by role only (callouts, MCQ, tools). */
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --surface2:#eaeef2; --ink:#161b22; --muted:#56606d; --line:#d9dfe6;
+  --accent:#0a6c74; --accent-soft:#d6eef0; --accent-ink:#ffffff;
+  --hl:#ffe58a; --good:#13733a; --good-soft:#dcf2e3; --bad:#b3261e; --bad-soft:#fbe1df;
+  --warn:#8f5400; --warn-soft:#fcebc9; --info:#2748b5; --info-soft:#e1e8fb;
+  --shadow:0 1px 2px rgba(15,25,40,.06),0 8px 24px rgba(15,25,40,.05);
+  --f-body:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-head:'Space Grotesk','Cairo',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1117; --surface:#151b23; --surface2:#1e2630; --ink:#e6eaef; --muted:#9aa6b5; --line:#2a333f;
+    --accent:#4fd8e0; --accent-soft:#11373b; --accent-ink:#04282b;
+    --hl:#6b5a12; --good:#5fe08c; --good-soft:#12301f; --bad:#ff8f86; --bad-soft:#3b1815;
+    --warn:#f6bd55; --warn-soft:#3a2a0c; --info:#9bb6ff; --info-soft:#1a2644;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1117; --surface:#151b23; --surface2:#1e2630; --ink:#e6eaef; --muted:#9aa6b5; --line:#2a333f;
+  --accent:#4fd8e0; --accent-soft:#11373b; --accent-ink:#04282b;
+  --hl:#6b5a12; --good:#5fe08c; --good-soft:#12301f; --bad:#ff8f86; --bad-soft:#3b1815;
+  --warn:#f6bd55; --warn-soft:#3a2a0c; --info:#9bb6ff; --info-soft:#1a2644;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 var(--f-body);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+.wrap{max-width:940px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,.fc:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.brand h1{margin:0;font:700 1.15rem/1.2 var(--f-head);letter-spacing:-.01em}
+.brand p{margin:0;font-size:.78rem;color:var(--muted);line-height:1.3}
+.actions{display:flex;gap:8px;flex-shrink:0}
+.ibtn{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:6px 14px;font-size:.82rem;font-weight:600}
+.ibtn:hover{border-color:var(--accent)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-block:8px 10px;scrollbar-width:thin}
+.tab{flex:0 0 auto;border:1px solid transparent;background:transparent;border-radius:999px;padding:6px 16px;font-weight:600;font-size:.9rem;color:var(--muted);white-space:nowrap;transition:background .2s,color .2s}
+.tab:hover{color:var(--ink);background:var(--surface2)}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+
+main{padding-block:22px 80px}
+.panel{animation:rise .35s ease both}
+@keyframes rise{from{opacity:.001;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
+
+h2.ph{font:700 1.6rem/1.25 var(--f-head);letter-spacing:-.015em;margin:4px 0 6px;text-wrap:balance}
+p.lede{color:var(--muted);margin:0 0 22px;max-width:65ch}
+h3{font:700 1.15rem/1.35 var(--f-head);margin:0}
+h4{font:700 .95rem/1.4 var(--f-head);margin:18px 0 6px;color:var(--accent)}
+p{margin:.55em 0}
+ul,ol{margin:.5em 0;padding-inline-start:1.4em}
+li{margin:.25em 0}
+mark{background:var(--hl);color:inherit;padding:0 .25em;border-radius:4px}
+b,strong{font-weight:700}
+code,.mono{font-family:var(--f-mono);font-size:.88em;background:var(--surface2);padding:.1em .45em;border-radius:6px;direction:ltr;unicode-bidi:isolate}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.ltr{direction:ltr;text-align:left}
+.rtl{direction:rtl;text-align:right}
+
+/* collapsible sections */
+details.sec{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:0 0 14px;box-shadow:var(--shadow)}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;user-select:none}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary .num{flex:0 0 auto;min-width:2.1rem;height:2.1rem;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:700 .9rem var(--f-head)}
+details.sec>summary h3{flex:1;min-width:0;unicode-bidi:plaintext}
+details.sec>summary::after{content:"";flex:0 0 auto;width:9px;height:9px;border-inline-end:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);transition:transform .25s}
+details.sec[open]>summary::after{transform:rotate(-135deg)}
+details.sec[open]>summary{border-bottom:1px solid var(--line)}
+.body{padding:6px 18px 18px}
+.body>*:first-child{margin-top:12px}
+
+/* callouts */
+.box{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--surface2)}
+.box .lbl{display:block;font:700 .72rem/1.2 var(--f-head);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.box p:first-of-type{margin-top:0}.box p:last-child{margin-bottom:0}
+.def{background:var(--info-soft);border-color:transparent}.def .lbl{color:var(--info)}
+.def{direction:ltr;text-align:left;font-size:.98rem}
+.ana{background:var(--accent-soft);border-color:transparent}.ana .lbl{color:var(--accent)}
+.mem{background:var(--warn-soft);border-color:transparent}.mem .lbl{color:var(--warn)}
+.trap{background:var(--bad-soft);border-color:transparent}.trap .lbl{color:var(--bad)}
+.key{background:var(--good-soft);border-color:transparent}.key .lbl{color:var(--good)}
+.x{display:inline-block;font:700 .66rem/1 var(--f-head);letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--surface2);color:var(--muted);border:1px solid var(--line);vertical-align:middle;margin-inline:4px}
+
+/* tables */
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.93rem;line-height:1.55}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:start}
+th{background:var(--surface2);font:700 .8rem var(--f-head);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700}
+
+/* grids / chips */
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.tile h4{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.88rem;font-weight:600;direction:ltr}
+.chip.a{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;direction:ltr;margin:12px 0}
+.flow .chip{padding:6px 14px}
+.flow i{font-style:normal;color:var(--muted)}
+
+/* svg */
+.fig{margin:14px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px;overflow-x:auto;direction:ltr}
+.fig svg{display:block;width:100%;min-width:560px;height:auto}
+.fig figcaption{font-size:.82rem;color:var(--muted);text-align:center;margin-top:4px;unicode-bidi:plaintext}
+.sb{fill:var(--surface2);stroke:var(--accent);stroke-width:1.6}
+.sb2{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.6}
+.st{fill:var(--ink);font:700 14px var(--f-head)}
+.sm{fill:var(--muted);font:600 13px var(--f-body)}
+.sl{stroke:var(--ink);stroke-width:1.8;fill:none}
+.sd{stroke:var(--warn);stroke-width:1.8;stroke-dasharray:6 4;fill:none}
+.ah{fill:var(--ink)}.ah2{fill:var(--warn)}
+
+/* taxonomy */
+.tax{direction:ltr;text-align:center;margin:14px 0}
+.tax .root{display:inline-block;background:var(--ink);color:var(--bg);font:700 1rem var(--f-head);padding:8px 26px;border-radius:10px}
+.tax .cols{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:14px}
+.tax .col{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.tax .n1{display:block;font:700 1rem var(--f-head);color:var(--accent-ink);background:var(--accent);border-radius:8px;padding:6px;margin-bottom:10px}
+.tax .n1.as{background:var(--warn);color:var(--bg)}
+.tax .subs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tax .sub{background:var(--surface2);border-radius:10px;padding:8px;min-width:0}
+.tax .sub b{display:block;font:700 .85rem var(--f-head);margin-bottom:4px}
+.tax ul{list-style:none;margin:0;padding:0;text-align:left}
+.tax li{margin:2px 0;font-family:var(--f-mono);font-size:.85rem;padding:2px 8px;border-radius:6px;background:var(--surface)}
+.tax li.red{background:#d92d20;color:#fff;font-weight:700}
+.tax .rule{margin-top:10px;border:1px dashed var(--muted);border-radius:8px;padding:6px 8px;font-family:var(--f-mono);font-size:.82rem;text-align:left}
+@media (max-width:640px){.tax .cols,.tax .subs{grid-template-columns:1fr}}
+
+/* alphabet strip + tools */
+.strip{overflow-x:auto;direction:ltr;margin:10px 0}
+.strip .r{display:grid;grid-template-columns:repeat(26,minmax(24px,1fr));gap:2px;min-width:680px;margin-bottom:2px}
+.strip .c{font:700 .8rem var(--f-mono);text-align:center;padding:5px 0;border-radius:4px;background:var(--surface2)}
+.strip .r.p .c{background:var(--accent);color:var(--accent-ink)}
+.strip .c.on{outline:2px solid var(--warn);background:var(--hl);color:var(--ink)}
+.tool{background:var(--surface);border:1px solid var(--accent);border-radius:14px;padding:14px 16px;margin:16px 0;direction:ltr;text-align:left}
+.tool h4{margin-top:0}
+.tool label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin:10px 0 4px}
+.tool input[type=text],.tool textarea{width:100%;font:500 1rem var(--f-mono);padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.tool input[type=range]{width:100%;accent-color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:6px 0}
+.seg button{border:0;background:transparent;padding:6px 16px;font-weight:600;font-size:.88rem}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.out{font:700 1.15rem var(--f-mono);background:var(--accent-soft);color:var(--ink);padding:10px 14px;border-radius:10px;min-height:2.6rem;overflow-wrap:anywhere;margin-top:6px}
+.rails{overflow-x:auto;margin-top:10px}
+.rails .g{display:grid;gap:3px;min-width:max-content}
+.rails .c{width:26px;height:30px;display:grid;place-items:center;font:700 .88rem var(--f-mono);border-radius:6px}
+.rails .t{background:var(--accent);color:var(--accent-ink)}.rails .b{background:var(--warn);color:var(--bg)}.rails .e{background:transparent}
+
+/* mcq */
+.score{z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.score .row{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;font-weight:700;font-size:.92rem}
+.pbar{height:7px;background:var(--surface2);border-radius:99px;margin-top:8px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center;direction:ltr}
+.fb{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px;font-weight:600;font-size:.86rem}
+.fb[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;direction:ltr;text-align:left;animation:rise .3s ease both}
+.q.still{animation:none}
+.q .qh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.q .qn{font:700 .85rem var(--f-head);color:var(--muted)}
+.lv{font:700 .68rem/1 var(--f-head);text-transform:uppercase;letter-spacing:.07em;padding:4px 8px;border-radius:999px}
+.lv.easy{background:var(--good-soft);color:var(--good)}.lv.medium{background:var(--info-soft);color:var(--info)}
+.lv.hard{background:var(--warn-soft);color:var(--warn)}.lv.tricky{background:var(--bad-soft);color:var(--bad)}
+.q .qt{font-weight:600;margin:0 0 10px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 12px;margin:6px 0;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .l{flex:0 0 auto;font:700 .85rem var(--f-mono);color:var(--muted);padding-top:2px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--good);background:var(--good-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.q .ex{margin-top:10px;direction:rtl;text-align:right;display:none}
+.q.done .ex.show{display:block;animation:rise .25s ease both}
+.q .ln{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sm-btn{border:1px solid var(--line);background:var(--surface2);border-radius:8px;padding:3px 12px;font-size:.82rem;font-weight:600}
+
+@media (min-width:700px){.score{position:sticky;top:calc(env(safe-area-inset-top,0px) + 124px)}}
+@media (max-width:520px){.brand p{display:none}.brand h1{font-size:1rem}.ibtn{padding:5px 11px;font-size:.78rem}.bar{padding-block:8px}.tabs{padding-block:4px 8px}h2.ph{font-size:1.35rem}.body{padding-inline:14px}}
+
+/* RSA lab + S-Box */
+.lab{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin:6px 0 10px}
+.lab input[type=number]{width:100%;font:500 1rem var(--f-mono);padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.steps{margin:10px 0 0;padding:0;list-style:none;direction:ltr;text-align:left}
+.steps li{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--line);margin:0;font-size:.95rem}
+.steps li:last-child{border-bottom:0}
+.steps .k{flex:0 0 92px;font:700 .74rem var(--f-head);letter-spacing:.02em;text-transform:none;color:var(--muted)}
+.steps .v{font-family:var(--f-mono);font-size:.9rem;min-width:0;overflow-wrap:anywhere}
+.steps .v b{background:var(--hl);padding:0 .25em;border-radius:4px}
+.steps .bad{color:var(--bad);font-weight:700}
+.sbx{overflow-x:auto;direction:ltr;margin:10px 0}
+.sbx table{min-width:600px;font:600 .82rem var(--f-mono);text-align:center;border-collapse:separate;border-spacing:2px}
+.sbx th{padding:5px 0;background:var(--surface2);color:var(--muted);font:700 .78rem var(--f-mono);text-transform:none;letter-spacing:0;border-radius:4px;border:0}
+.sbx td{padding:5px 0;background:var(--surface2);border:0;border-radius:4px;font-weight:600;cursor:pointer}
+.sbx td:first-child{font-weight:600}
+.sbx td.rw{background:var(--accent-soft)}
+.sbx td.sel{background:var(--accent);color:var(--accent-ink);outline:2px solid var(--warn)}
+.sbx th.on{background:var(--accent);color:var(--accent-ink)}
+/* written + flashcards + misc */
+details.wq{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;direction:ltr;text-align:left}
+details.wq>summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:600;display:flex;gap:10px;align-items:flex-start}
+details.wq>summary::-webkit-details-marker{display:none}
+details.wq>summary .mk{flex:0 0 auto;font:700 .72rem var(--f-head);background:var(--accent-soft);color:var(--accent);padding:3px 9px;border-radius:999px;white-space:nowrap}
+details.wq>summary .t{flex:1;min-width:0}
+details.wq[open]>summary{border-bottom:1px solid var(--line)}
+.ans{padding:4px 16px 14px}
+.ans h5{font:700 .8rem var(--f-head);letter-spacing:.06em;text-transform:uppercase;color:var(--good);margin:14px 0 4px}
+.ans pre{white-space:pre;overflow-x:auto;background:var(--surface2);padding:10px 12px;border-radius:10px;font:500 .85rem/1.5 var(--f-mono);margin:8px 0}
+.fcw{perspective:1000px;margin:14px 0}
+.fc{position:relative;min-height:250px;cursor:pointer;transform-style:preserve-3d;transition:transform .5s;border-radius:16px}
+.fc.flip{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;overflow:auto;backface-visibility:hidden;border-radius:16px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;box-shadow:var(--shadow)}
+.fc .back{transform:rotateY(180deg);background:var(--accent-soft)}
+.fc .face small{position:absolute;top:10px;inset-inline-start:14px;font:700 .7rem var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fc .face div{font-weight:600;font-size:1.05rem;overflow-wrap:anywhere}
+.fcn{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;direction:ltr}
+.sheet{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));direction:ltr;text-align:left}
+.sheet .tile{box-shadow:var(--shadow)}
+.sheet .tile h4{margin:0 0 6px}
+.sheet ul{padding-inline-start:1.1em;margin:.3em 0}
+.sheet li{margin:.15em 0;font-size:.93rem;line-height:1.55}
+.ck{display:flex;gap:10px;align-items:flex-start;margin:6px 0;direction:ltr;text-align:left}
+.ck input{margin-top:6px;width:18px;height:18px;accent-color:var(--accent);flex:0 0 auto}
+.ck input:checked+span{color:var(--muted);text-decoration:line-through}
+.hide-x .x{display:none}
+</style></head><body>
+<div class="top"><div class="wrap">
+<div class="bar"><div class="brand"><h1>Process Evaluation &amp; Standards</h1><p>Exam Preparation System &middot; QA Lecture 4 &middot; Dr. Hanan Fahmy &middot; all 18 slides</p></div>
+<div class="actions"><button class="ibtn" id="expandAll" type="button">Expand all</button><button class="ibtn" id="themeBtn" type="button" aria-label="Toggle dark or light mode">Dark</button></div></div>
+<div class="tabs" role="tablist" aria-label="Sections">
+<button class="tab" role="tab" data-tab="explain" id="t-explain">1 · Explanation</button>
+<button class="tab" role="tab" data-tab="summary" id="t-summary">2 · Summary</button>
+<button class="tab" role="tab" data-tab="memory" id="t-memory">3 · Memory</button>
+<button class="tab" role="tab" data-tab="mcq" id="t-mcq">4 · MCQs</button>
+<button class="tab" role="tab" data-tab="written" id="t-written">5 · Written</button>
+<button class="tab" role="tab" data-tab="revision" id="t-revision">6 · Revision</button>
+</div></div></div>
+<main class="wrap">
+
+<section class="panel" id="p-explain" hidden dir="rtl">
+<h2 class="ph">Phase 1 · الفهم العميق</h2>
+<p class="lede">كل الـ 18 slide متغطّيين، بما فيهم الرسمتين (slide 5 و 11). اضغط على أي عنوان عشان يفتح أو يقفل.</p>
+
+<details class="sec" open><summary><span class="num">1</span><h3>Software Process Evaluation <span class="x">(Slide 3)</span></h3></summary><div class="body">
+<p>المحاضرة دي عن طرق <b>تقييم وتحسين</b> الـ software processes، بغض النظر عن الـ process المستخدمة (Waterfall أو غيرها). فيه طرق ومعايير كتير للتقييم، ومعظمها هدفه <b>تحسين الـ processes الموجودة وهي بتتطبّق</b>، وده اسمه <b>maturing</b>.</p>
+<div class="box key"><span class="lbl">الفكرة</span><p>كل ما الشركة أو الفريق ياخد خبرة مع process، بيحسّنها باستمرار عشان تبقى أحسن في استخدامهم.</p></div>
+<div class="box ana"><span class="lbl">تشبيه</span><p>زي لاعب بيراجع كل ماتش ويحسّن أداءه في اللي بعده. الـ maturity = نضج الفريق في طريقة شغله.</p></div>
+</div></details>
+
+<details class="sec"><summary><span class="num">2</span><h3>The Defect Prevention Process (DPP) <span class="x">(Slides 4–6)</span></h3></summary><div class="body">
+<div class="box def"><span class="lbl">Definition</span><p><b>DPP</b> is <b>not</b> itself a software development process, but a process for <b>continually improving the development process</b>.</p></div>
+<ul><li>أول استخدام رسمي لـ Formal DPP Reviews كان في <b>IBM Communications Programming Lab (1985)</b>.</li><li>مبني على أساليب الـ quality assurance المستخدمة في <b>اليابان</b> لعقود.</li></ul>
+<h4>3 خطوات بسيطة</h4>
+<ol><li><b>Analyze</b> existing defects لتتبّع <b>root causes</b> في الـ process (يعني إزاي اتفوّتت).</li><li><b>Suggest</b> preventive actions لإزالة الـ root causes من الـ process.</li><li><b>Implement</b> الـ preventive actions لتحسين الـ process.</li></ol>
+<h4>الدورة (End-of-stage DPP Review)</h4>
+<div style="text-align:center;margin:10px 0"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wAARCAFcAjADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3GiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooqG6u7aziMt3cRQRjq8rhQPxNAE1FczP498NpK0Ntfm+mBx5VjE87f+OAio/+Er1C4GdO8KavMp4V5xHAPxDNn9KAOqorlvtvjS44i0XSbPP8dxfNJj8FQfzpTaeNp8CTVdFtV7mCykkYf99Pj9KAOoorl/7D8Tt9/wAYuP8ArnpkI/nmkHhbU3P+keMNaYdf3QhjOfrsNAHU0VzH/CI3H/Q2eI/+/wDD/wDG6P8AhEbj/obPEf8A3/h/+N0AdPRXLnwrqSEfZ/F+tKv/AE18mQ5+uwUf2H4nX7njGQ/9dNNhP8sUAdRRXLiz8awEiLV9Gul7GexdD/46+P0pPtnjW34l0fSLz/agvXiz+DKf50AdTRXLf8JTqNv/AMhHwnq0Sj7z2/lzgfgrZ/SnRePfDpcR3d5Jp8p/5Z38DwH/AMeAH60AdPRUFpeWt7F5tncw3EX9+GQOPzFT0AFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFc1rHieRdQbR/D1qNR1ZQDIC22G1B7yv2/3RyaAOgubmC0gee6mjhhQZaSRgqge5Ncw/jVb5zF4W0u71lwcGdB5Vsv1lbg/8BBpbTwal3Ol94ru21i8U5WJxttoT6JF0OPVsmupREjQJGoVVGAqjAFAHKjS/F2p86lrdvpcR/wCWGmQ73H/bST+i1PaeBdAhmFxd2h1G6HW41FzO5/764/IV0tFAEcEEVvEsVvEkUa8BI1CgfgKfS1U1a4e00q8uYseZDA8i5GRkKSP5UAWs0tcJ4I8a3WueGrt9Rjjg1m0tTOyAYWVCpZJFH909D7g1e0zxnaxeHNDutXkd9Q1G0SYW9rA0judoLEIoJAGaAOtorEg8V6NPDp00V2DFqMpht32nBkH8Df3W4PB9KxvEfj6z06CKTTg11/xMo7OZ1gd0X5hv2lRgsB0Hc+tAHaUVj+JdZbSPDN7rFvbtcNBbmVIiCCeOMjqPeuY0bUvFMzWF/b6tpOu2c8iC6trSMI1ujn7ytu529weaAO/orjtL8d2c+oeIY7/NraaVIAJpIXUFdq53Ej7244C9SPWtLSvF+kancy2sck1vPHD55ju4HhJj7uNwGQPWgDformLPx74fvLu3tobmUPdSCO1Z7d1W4OcZRiMMPf3FPk8caDHqDWbXT/LN5D3AhbyFk/umTG0Ht1oA6So5oYp42jnjSRGGCrqCD+BqQUUAc3d+BfDtxKZobAWNwek9g7W7j8UIqudC8Sab82i+IzdRjpbatEJBj08xcMPqc11lFAHJDxbe6VhfFWh3Nkne8s/9Jt/qSvzL+K10enalZapbLc6ddw3UDdJIXDD9Ks49a5rVPCSfaW1Dw7dHR9SPLvAgMVx7Sx9G+vUUAdNRXMaV4nmj1CPR/E1qun6lJxBIjE293/1zY9D/ALJ5+tdPQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAc34u1O8V7PQ9GcJqepFgs2Mi2hX78p9xkAe5Faeg6NZaFp6WWnx7UB3O7HLyuerse7H1rHssP8SNTM3+sj0yAQZ7IXcvj8QufoK6mgAooooAKKKKACqOuRvNouoRRIXke2kVVUZJJU4Aq6aoaXrWmau9wmmXsN01s+ybym3bG54P5GgDz648M6mngXRdT0u2kj17T9P8AJktmXDXETLh4mHr3HuKzG0TUNNPh3UbxNbt7dNDhs5W01MzW8qkkh1xnBz+Yr0afxl4at7l7afXLGOeNyjo8wBVgcEGtuKRJolkidXjcAqynIYeoNAHlKaDfXPhaTRbfSr9JdZ1Bpjc3/wAzWsYIJmcjASQ44Xrk1NcW2pWvgyw059GufO0LV7dpPs0JIuYUfcZk/vZHJ9816nRQBk69Lqcnh6abQ4EN+Y1eKC6XAboShHYkZH1rza9s7TVry0fwv4T1PRvEC3MbSXRt/IihXPz7yDtYEZ4A5r113VEZ3ICqMknsKjs7qC9tYrq0mSaCVQ0ciHIYHuDQB5nq41qzvPGENjpFzNLdXVvcxSm1EqGILGrFAeGkGCQPbPas2TStR1rV3libXJLebR7u3/tDVoxEqyMBgAADYvHUgZ59K9kqO4hiuYJILiNZIZUKOjDIZSMEGgDyy+1Se6XwTp0+h3tlJbajBHJNPGAgZY2GI2B+YHrkcYArFTw/fwaTc+HbqDxLNeNO6rbQkCznVpM+ZvxhRzk55zXpukeCdF0m+hu7eO5kktwRbLcXLyrbgjBCKxwOOK6OgBkEflQRxkk7FC5Y5JwO571JRTXdI0Z5GVUUEszHAAHc0AOopqOsiK8bBkYAqynII9RTqACiiigChrekWWt6dJYajCJIX5HZkYdGU9mHY1keE9QvIrq78PazKZr+wCvHcEYN1bt92T/eBBVvce9dNXLarhfiHoJj4d7K6WTHdAYyM/jQB1NFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAHL+LrS7tLqz8SaVC091YBkubdPvXFs2C6j/aBAYfQjvW7pWpWerWEN9p86zW0y5R1/kfQj0q3XKaj4dvdNv5dW8IyxwTytuutPmJFvdH14+4/+0OvcUAdXRXOaR4wsbu5XT9Sjl0nVe9neYUv/uN91x9DXR0AFc/441ufQPDs17Zoj3LOkMPmfdV3YKCfYZzXQVQ1vSbTXNLn07UIy9vMMMFOCD1BB7EHmgDj9Rl1/RdUstKu9ba9i1e3njEzWyK9vKke7coAwVPoelWvhDbSQeBtPeSfzRKpZV8tV8sZPGR15ycn1q9pvg6K2vxf6hquoapcxRPDbvdup8hGGDgAD5iOCxrW8P6RBoOj22l2jyPDbrtVpSCx5J5wAO9AHH/DzTrG+j8Si9sra4/4nl0P30Svxu9xXNWviK58PafcaJpMsyW76/c2ttPFAZ2ggVVdhGncgkgdhk+ldmPh/HFdXktn4i12ziu7h7iWC3uEVNznLY+TP61euPBOktotnplmZ7IWUvnW1xbyfvY5OcvuOck5Oc9c0AchD4q8RDT9YNs95cLpoivIri7sfJeWLd+9iYcDIXkEdau+IPHN5A+sajpLJLp2nWUKoNoYSXMxBXJHOFUjIHc11WieGYdNN5LdXt3qV3eIEnnumBJUAgKFAAA5P51X0zwPo2neGbrw8iSzWN0ztKZXy5Le4A6YAH0FAHI6Z4k1c6jFZSz6nqNreW0y3DXemfZxbuELBlPdT0welL4QvdUv9N8M+HtMvv7PjTRUvbi5WNXkYFtioobgcgknFdTp3gxLe6S4v9Z1PUmgieK2W5lXEKsu0ngDc2OMnNMfwLaR2emR6bqF9Y3em2/2aG8iZS7Rf3XBGGHfoMGgDmpvE3iRp7XREvoI76PWjp096IARLH5e8Pt6BsH6ZFHiHxJ4i8OJremDUEu7m2itrmzupIVDbJJNhVwOCcg8+lXNf8DtGdAtdKa+fGqNdXt+JR54Yqf3pb1zgdMe1a58A2M9hew6hf313dXzxtcXsjL5jCMgqo4wFGOmKAMsr4pHis+Hm8SgpPYfbTcizTfGQ+0og6bSSDzk4FYo8d6tcadoNpLcTxXFylxJd3dlZedIVikKDanIG7GSccfjXpR0a3PiFNcLy/aVszaBMjZsLhs4xnOR61iHwHYx6fYQWN/fWl1YPK1veROvmL5jFnU8YZST0x2FAHKjxb4lk0qK2tpZEujrMFnDe3ll5RnikVj8yHowIwceg9aPFNxrcFj4p8P3+rm8ji0lb2O5MCK+CWVoyBxg7evUV2EHgmxSGAT3t9cXEeoR6g9zLIC8sqDAB4wFwcYAFWdT8K2Gp32oXd085a/sBYyorAKIwzNkcZ3Zb6e1AE/hOKaHw1piXFw1w/2aM72UKcFQQMD0HFa9UND006TpdvYG7nuxAu1ZZ8byOwOABwOKv0AFFFYOu+KbPSrhbGCKbUNUkGY7G0G5/qx6IOerYoA1NSv7XS7Ga9v50gtoV3PI54Arn/CkF1qWo3XifUYXga6jENjbyDDQ2wOQWHZnPzEdhgUyy8PX+sXsWp+L3jcwsHtdLhbMFuezOf8Alo/ueB2FdZigBaKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACkrivib4zv/BmnQ3dnpAvI5W2Gd5dqRN2BA5OfwrzzwB4v8UeO/HNpDfXxisLcG4lt7ZfLQhegOOT8xHUnpQB7Zquk6frNo1rqlnDdQH+CVc4PqO4PuK54eGdX0gZ8M67IsI+7Y6kDPEB6K/31H4nHpXXUUAcn/wAJRq+m/L4h8N3aIvW600/aYvqVGHUfhWnpfinQtW+Wx1O3eTvEzbJF+qNhh+IrZrM1Xw/o+r/8hPTLS6P96WIE/n1oA0gcjIpa5X/hBrCA50rUdX0z2tb1iv8A3y+4fpQNH8WWgzZ+KIboL0jv9PU5HuyFTQB1VFct9p8b2x/eadot8PWC5khP5Mrfzpf+Eg8Qw8XXhG5Y+treRSD9StAHUUVy/wDwl1zGf9J8La7F7rCkn/oLGj/hN7Mff0rXV+umS/0FAHUUVzH/AAnGmj71jrSn0Olz/wBFpP8AhOdNP3bHWmPoNLn/APiaAOoorl/+E3sz93StdY+g0yX+oo/4S6eT/j18L67KPVoFj4/4EwoA6iiuX/4SHxBNxa+ELtT63V3FGP0LUn2rxtc8RaZotkP7093JN+iqP50AdTSZrljpPi67BN34mtrQHgx2Gnjj6NIzH9KP+EGsrg51bVNZ1L/Zub1lX/vlNooA1NU8TaHpI/4mGq2kLdkMoLH6KOTWSfGFzqAK+G/D+oX+elxcL9lg+u5+T+C1r6Z4b0TSudO0qzt2/vJENx/HrWrQByX9ieJdY/5DmtrY2562mkKVJHoZm+b8gK29D0HTNBgaHSrRIA5zI/V5D6sx5Y/WtKigBKWvPPjRcazpWgW+uaDfT2stlOBMIz8rxvx8w6HDBevqa5b4e/FvxDrWr2uj3ekw38spwZoD5TKo6sw+7gD0xQB7ZRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABWZr+vaZ4esHvdXu47eFc7dx+ZzjO1R3PtTPE3iHTvDOky6lqkwSJOFUfekbsqjua8T0bStZ+L/ic6vrHmW+g277VQE42j/lmnqT/E3/ANagB/2fxB8ZPEMc8sc1h4at3OxiPlwDzjs0h/Ifz9M8CfD6x8GajqlzZTPLHd7FhEg+aJByVJ78/wAq6yxs7ewtIrSyhSC3hUJHGgwFAqegAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAM7xFpUeuaHfaXMQEuoWj3EZ2kjg/gcGvG/Efwl1Hw3Y2Gr+D7q5n1SzAM6p992/vRj9NvcV7rRQBwXw5+I1n4nt1sdTaOz1yM+XJbOdvmkdSgP0OR1Fd7XlvxU+G7asx8Q+GgYNZhPmOkZ2+fjuD2cevem/Dv4rWl/p8tn4rnSy1KxjJkll+UTKvU47P6jv29KAPVKKpaLqlrrWl22p2Dl7a5TfGSMHHuKu0AFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFZXibX7Dw1pE2qanIUgiGAFGWdj0UD1NatU9W0yy1jT5rDUrdLi1mXa8bjr/AIH3oA8K0nTNa+MXiM6pq5e10G2YqiKeMf3E9WPdq940+xttNsobKwhSC2hUJHGgwFFGnWFrpllDZWECQW0KhY40GABVmgAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAK+efjF4R8Q3niW61a18PAWRGPNsz5hkx/G4HIP4du/WvoakoA8p/Z81d5/D15otwGWfT5tyo4wQj89/cGvV6gW0t0uWuUgiWdl2tKEAYj0J71PQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFJUdxcQ20ZkuJUiQdWdgBQBLRWFP4ns14tY5ro+qLtX8ziqE3iDUpeIYra3X1bMjf0H860VKb6EOpFHWU1nVBl2Cj1JxXEy3d/N/rtQuD7RkRj/wAdAqsbeJjmQGQ+sjFv51osO+rJdVHazapp8BxNe26fWQVVbxHpQOFuC/8A1zidv5CuXSONPuRov+6oFP3VSw66sn2rOgbxNZD7kV2/0gI/nimf8JPB2sb0/gg/m1YWaM1XsIi9pI2z4nHbTrjH++n+NH/CTj/oHXH/AH2n+NYmaM0exgHtJG3/AMJOP+gdcf8Afaf407/hJ4e9heD8Iz/7NWFmjNHsIB7SRvr4nsz96C8T6w5/kTUo8SaWT807p/vwuv8AMVzeaM0vYRD2rOsi1rTJiBHf25J7eYBVuOWOT/VyI/8AusDXDMFf76q31GajNtBnIiVT6r8v8ql4fsyva+R6BS1wkUtzBj7PfXUeOg8zcPybIq5Drmqw43Pb3I/20KH8xx+lQ6ElsNVUdfRXPQeKI+BeWc0PqyfvF/Tn9K17LUbO+BNpcxy46qp5H1HUVm4SjujRST2LVFFFSMKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKQ0ALRVK91SyseLq5RG7JnLH8BzWVN4oByLOylk9GlIjX+p/SqjCUtkS5JbnRUlchNrWqzdJoLcekUe4/m3+FU5Xnmz9ovLqXPYykD8hgVqqEupDqo7iSeKL/WSon+8wFU5Nb0uM4e/twfQOCa44W0GcmJSfVhn+dSqFT7qhfoMVaw67k+18jpT4k0z+GaV/9yB2/kKibxPaZ+W3vG+kWP5kVgbqM0/YRF7WRunxPFj5bC8Ppnyx/wCzU3/hJx/0Drj/AL7T/GsTNGafsIB7SRt/8JOP+gdcf99p/jQPE4zzp1zj2ZP8axM0Zo9jAPaSN7/hJ4P4rG9H/AUP8mp6eJrE/fju0+sDH+Wa57NGaXsIh7WR0q+I9KY4N1s/66Rsv8xVmHVdPmOIr23c+0grkd1MeON/vxo31UGk8Ou4/as7xXVxlGDD2OadXnwt4lOY1MZ9UYr/ACqzFd38BzBqE4x/DKfMH68/rUvDvoylVXU7iiuVh8RahH/r7e3nHrGxjP5HI/Wr9v4msHIW5Etq3/TVfl/MZFZulNdClOLNuio4Zo54xJDIkiHoyMCD+IqSsywooooAKhu7qCzgae5lWONerMafLIsUbSOcKoyT6VwF9qEmq3P2mYnylP7iM9FHr9TWlOm5sic+VGre+I7q5JXT1+zw/wDPWRcu30Xt+NZLIryebO7zS/8APSVtx/D0/Cmb6zte1b+ydP8AtCxCWR5EijQttBdjgZPYe9dihGC0OdycmbG73o3e9c7balq9veww6xZQCGYNi4tXZljIGfnyOB70uleJ9P1Cxubxp4YYoJWRi0g4GcBj9ccU1JCszod1G6s211awvIZJrW8hlji/1jK4wn19KbZ6zpt84SzvoJnOcKjgnj2p6C1NTd70bvesu31nTrm6Nrb31vJcDOY1cE8dfrTNT1N7K702FYw4vLgwsSfujaWyPyoutwszX3e9G73rBttakv8AUZYtOiSSytwwmunbCs/91PXHc9Kki1q3i0y3u9TubWDze6yhkJ/2T3ouh2Ztbvejd71htraNqun2tt5c0F5FJIJlfONuOn51afVrBLVrp7yAW6ttMpcbd3pnuaLoLM0t3vRu9653WvE1pY6I+o2k9vcZYJEPMwrMTjH4dT9Kp6N4ludS1k2Al01lhjDSvDKzGQkE/u/YcZzSclewcrtc67d70bq5jVvEjab4jsNNaBTb3KgyTFsFCSVHHpnH507xB4jbStT02yhgWVruULIS2PLUkDP5n9KOZBZnS7qN3vWXcazp1tdLaz30Ec7EARs4B56fSlvtWsNPKi+vIYC3KiRgCaegtTT3e9G73rCvfENnaarp9i8sZN4GO/zBhQBlfruPAp1vrlsljHPqV1aQM5fG2YFSFbHB79s+9F0OzNvd71HJHHIwZl+cfddThl+hHIqimq2D2JvkvITaDrNvG0fjRZ6pY32fsV3DOQNxEbAkDOP509BG7Z61qFkQGf7ZCP4JThwPZu/4102mapa6lGWt3IdfvxMMMn1H9a4ffSCSSKZLi2cx3Ef3XH8j6g1jOgpao0jVa3PR6KoaNqC6lYR3AG1jw6/3WHUVfrjas7M6VqFFFFIAooooAKKKKACiiigAooooAKKKKACiiigAooqlq9+um2Etyw3FRhU/vMeg/OhK7sDdg1PU7XTYg9y/zN9yNRlnPsK88+IXiPVv+EY1C5s5308xoCghb5/vAZLf4VZaWSaZ7i5fzLh/vN6ew9BWT4tsrjVPDl7ZWYVp5kAQM2BwwPX8K7I0FGN3uc7qtszdSsr3w7YSavZardXHkASTW9ztZZU/i5xkHHetW68RhLl7ex0+4vZIollmETKojDDIGWIy2OcCsu/i17W7Q6bdWFvYWsuBPMLkSsUB5CgAcnGKqaj4eaPWLq6j0qPUYLkIVBuPLaFlG3B9VOBT1Xwi0e5PqmtS6pquixae14thcxvM0lvIsbPjHXJyAvOR/OtFPFsDbLg2VwumvL5S3pK7Sc4B253Bc8ZxVKx0K4t7jR90cCR29tPHP5Jwqs/90Hk1k23haeKGLT20i1dkcA37zkq0YPXy853Y7Ue+mHunT3XidYproW+n3V1b2bbLm4i24Q9wATlsd8UzRtZvL3xHqlrJbyLaQrEYiSmEypOTg5O7qPTHOKpRwa1pT6hbaZbRTJdzvPDdNKAIS3Xcp64PT1q3p1rf2niO/uJo0kt7uKHM4cAh0XBG33JqlzXVxaDtVurrUNfj0S0untIlt/tFzNFjzCM4VVJ6epNS2lte6PczSSahLd6WIWdhcHfNG4/ukDkEdqr6tZ30Orw6xpMcc0whME9vI+3zEzkEHsQagZfEeoG5nZk0wC2aO3txJvJkP8bEcDHaizv5ivoXrbxIXu7KC80y6s0vsi3klKnccZAKg5XI9af/AMJLa/2CNY8qXyTJ5ezjdnfs/nXN2OhXv9oaTdHTBbtaThriWW782ST5SCRntn+dEula2NDbQo7KExpceYLozgB08zfgLjOef0pJzHaJ0E3idVurmO30+5uILWQRzzRFflPGcJncwGR0FS6hr8ltPcRWumXV2tsgeaRCqKuRnA3EbjjnArnta0a/ur65eDTohdSNm31G3uPJMY/6aD+Ij9aXUdH1O51C6F3ajUUlRVtpnuikcPy4O5O/PPTmi8x2ia9lq5v/ABLaG2mc2M+lGdYyMfN5gGSPXHFP8WXV4y2el6VOYL29kIEq9Y0UZZv5D8aoeHdHvbC706W5RFW30s20mHB+fzM8eox3p91oA1fXrm81ZG+zxRLFaLHMynHVmO0jqeKdpOIrq5YtvE8cPhWLVr2ORpI2WG4jQfMJdwQ8fXmrFr4kV7qa2vrC5spY4DcKsmG8yMdSNpPPtXP3Hhq7tkv7HTEDafPNBcRCSbJR1cFxzycgZzWrren6jc6w15p8iRMLCWGOUtysjEEcf1pe+Hulm18Sl7yygvNMurNL4kW8kpU7jjIBAOVJHrVfwprUk1lYQXpllnuftDCdsY+SQjB/DH5VjWOhXv8AaGlXJ0wW7Wk4a4llu/Nkk+UgkZ7Z/nS3tre6Z4Ts7JGjj1Jrto4wHzxKzAkf8BYH2xSvLdjtHZG4viuKc26WNjPcTXHmNEm5U3Ro23fljjk9B1ofXIZbrS5pDeWqzJMzQOgA+Qc7x14wcYqjrOjHyLC3h0qG/sraHyxGJPKlRhjDK3pjqPxqKx0XVo30p55FdrYXGfNk8zyg4wiknl8d6b5he6auj+IDc3NtJaWN7ZR3YLQXUbqVfHPzqpOMj+8K7Sx8SzQEJqcYkj/57xDkf7y/1FeYaVot/DqtnPFYJphifN28FzmK4GOix9snn2rs99Cp8695A5cr0PQoJoriJZYJFeNhlWU5BFSVwWk6k2lXasD/AKJK2JY+yk/xD0967xSCARXLUpuDsbwmpIz9eV30u4ROrIR+leeQS5iXsQMEehHavUZYxJGyN0Irz/xBok9ncPcWq5VuWXsf/r1dCoouzJqwcloUvMrJ8S3Cpp37+xF7atIq3Ee0sVTuwA64qdbgElTlWHVW4Ip3m+9dzXMtDkTs9TmNNls4tYsU8MXd3LC8h+1wOXaJIsdfmHynOMVUjvEt9O8jy4llj1WQySzxMy2wJYqxUdc9B25rshIB0AH0oMuevOetR7LzL9ocRIJ76XXPJke88yG2dmSDyxMquS4Udxjir99eWmp69ajRlKzHT7mNZPKKclRtXJA5H6V0N9El7aSW0rOqOAN0bbWXHQg1UstO8i7F3c3lxeXCoY42mI+RT1wABycdan2T2H7RbnNaaPNh0izF9K09vMh+yR2YWSBh94s3Ydcnvmui8XW/2+fRrdmkVHvCHaM4IXY2ee2en41q+YMk8ZPejzapUrKwnU1uYuns2gXcmjMGOn3Cu9jJjPlnGWjJ/UVlaHLHp76Pe6mClqLF4o5HUlY5N5Jz6EjH5V1/m0GQEYOCD60eyD2hx1/anVbuyi0dJNNilS62MFPzg45/2Q38qtrewbtDuri1+z2diZIbiIIStvNgAEj064PvXTeb70GXPWj2XUPaHH6kVu7fXbyxjY2M8tt5ZCECR1cb2A/Ln2rodKAXxRrrBNoIt8HGP4DnFXxLjpxR5tNUrO4nO6sYXiCzbUdemhXIY6Uxjb0cShl/UCsqWWbU1stYuIXWSbUreJFYHKonX823Guy82jzfek6V2NVLHEXAaD+2bS+vmhkuLiRvs/2QSNOrH5drd+MD2xU8om0/WJ3vdQazWW0hSKWe2Eu9QuGXPY5zkd812Hmcg8ZHQ+lBkB64Pfml7HzH7U5XTwmnyeGHn84QqbhVaaPBXcBtBAzj2FM0GBZLrw8J4dwjF62GXgHfwa63zaPN96apCdQ5OeIxXd7KYGayt9ZSaeNUyNvlj5tvcAnNaOjXlpd+ML+4sUwj2Me59hUSHeeRkc9hn2rR1G3F9CqGaaF0cPHJC2GVh+h+hqLTrFbKaa4kuJbm6mAV5pSM7R0AA4ApKm1LyDnTRueZSeaByTxVJp1QZY4q5pum3OqTKpQpDnkHq319quc4wV2KMXJ6HVeBt5spXIwskhdfp/kV1FVNNs0s7ZY1GMCrdeZJ8zudqVlYKKKKQwooooAKKKKACiiigAooooAKKKKACiiigArnPGwc6WrKCVjkV2x6DrXR1XvbZbq3aJxkEU4vldxNXVjzYS5GQaXzKdq2lXOlzNsQvBngDqv09qz1nDDKnP8ASvThOM1dHFKLi9S95nvR5lUvNo82rsRcu+ZR5lUvNo82iwXLvmUeZ71S82jzaLBck1DUYNOspbu6YrDEMsQMn8qRNTtn04agJf8ARTF5u/8A2cZzWJ4ukz4eux/u/wDoQrHjcrC/hvPW7GB/07n94f6ispTcZWNIxujs9M1O31Syju7NmaGTO0lcHg46Va8yvMtMuro2GkafBHNJC6zSvHDL5bSEPwN3oOuBVmbUNUgtGsSZQHvViUfaFaVEKklC/Y5GATzzUqrpqhuGuh6BcXUdtBJPO4SKNSzsewHU1HHqEMtyIELljCJgdh2lScDn19q4S8+1iy1e1mSeC1+xGVIZLrzHVx6HOdp9D6VJe3M9nBcQ29xOqJoyyJmQnDF+uT3p+08g5PM7/fR5lcUfO0u+0ySG6uZnuopfPWWUsHYR7gQO3PpVUmVNG0zUxqN19qubiEy5mO19zDK7egA9qfP5C5fM7/zKPMqkZaPNrWxncueZUckcMk0c0kSNJFny3K5K564Paq/m0ebRYLl3zKPMql5tHm0WC5d8yjzKpebTTP8ANsQF3P8ACtJ2WrGrvYtXDlo/LXlpCFUepNemadu+xxbuu2uL8N6FLPOt1djp0HYV3aKEUKOgrz69RTeh10oOK1HUyWJJUKyKCDT6KxNTl9X8KwXWWiAB7Vyl74fvrQnZl1HZh/WvU6Y8aOMMoNXGpKGzJlCMtzxqUTwnEsLr7gZFRicHuK9budGtLgHdGAaxrzwfbTZKgfiK6I4p9UYyw66M8986jzq6i68EuuTFkfQ1mT+FL2PO0t+K5rZYmmzJ0JoyvOo86p5dC1CPPyg/nVV9Ovl6wn8DWirU31IdOa6D/Oo86oDbXY6wPTDHcjrDJ+VUpx7k8suxa86jzqp4n/55Sf8AfNJ++/55Sf8AfJp3j3FaXYu+dR51U9s3/PKT/vk0ojuD0hk/Kjmj3C0uxb86jzqri2uz0gf8qlSwvm6Qn8TUupBdSuSb6D/Oo86pI9F1CT+ACrsHhi+kxnI+i1Dr011KVKo+hnedQZwOpro7bwXM+PMLn6nFbFn4LgjwXVc/Ss5YqK2RosPLqzhkeSTiON3+g4rQtNIv7ogBNgPoMmvQ7XQLODHyZNaUcEcQwiAfhWEsTN7aGsaEVuchpPhBUYSXGS3qeTXWWlnDaoFiQCpxS1g227s2SS0QUUUUgCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAgubWK5QrKoIrk9a8IrI3m2uVb1WuzopptO6E0nueSXek39qSGTeB+BrPeR4ziRGQ/wC0K9mlt4pRh0B/Csy68P2c4PyAE10RxMlvqYyoRe2h5WJweh/Wjzq7q88FQPkxqPw4rHufBc6Z8suPoc1ssVDqjJ4eXRnO+dR51aE3hi/jzjJ+q1Tk0bUE/wCWYNaqvTfUh0qi6Fa6WG7gaC4QPE2Nyk9e9N8i2+2C88pftIj8sSZ52+lPewvV6wn8DUZt7sdYH/KnzU31RPLNdCB9M097SO1+zgRRMWj2sQUJ6kHORTl0+wWyazFshgc7mUkks3qT1z704pcDrDJ/3zSYm/55Sf8AfJp+55BeY2306xt4pokgBE67ZTIxYuPQk84pE0zT1iMQtwUaLyTl2OUznHX1p374/wDLKT/vk0uJ/wDnlJ/3zRaHkF5kskULvBIUHmW+fJbJ+TIwf0rn10aaW4h860s4jHOsr3ETt8+Dn5U6LnvW6IrhukL/AJU8Wt43SB6mSpvdji6i6E/nUedTU06+bpCfxNWY9D1CT+ED8zQ61NdQVOb6EHnUedWpB4VvZCNxb8FxWpaeCXYjzcn/AHjUPE01sWqE3uct549amiS5mOIoXPueBXf2fhC2hxuA/AVsW2kWlvjbGCaxlin0RrHDrqzz6x8OXt2R5uVX0UY/Wuu0jwvb2gDOoJ+ldCqKgwqgCnVzyqSnuzaMIx2QyONY1CoAAKfRRUFBRRRQAUUUUAFFFFABSFVPUClooAia3hbrGv5VC+nWr9Yl/KrdFAGe2jWbf8sh+VRNoNkf+WYrVooAwL/SdLsbOe8utscEEbSSMeygZNZvhMaP4p0K31axQrHLkNGxy0bA4IP+e4rnfj1qmoxeHU0rTrS5eO4zLeTxxMUjiXsWHAyevsPeuW/Z81TUbXULjT3tbl9LvMlJ1jYxxzKO7YwMj+QoA9kHh2y/uCnjQLIf8sxWqKKAM5dFsl/5ZD8qmXTbVekS/lVuigCFbWBeka/lUgRR0UD8KdRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQA0xoeqg/hUbWsDfejX8qmooAptpto3WJfyqJtFsm/wCWQ/KtGigDJOgWR/5Zimnw7ZH+AVsUUAY3/COWX9yuJ8C69Y+K9c1XTBpf2b7Bn955m7fhtvTHFen14h8DP+R58Vf8C/8ARpoA9aXQbIf8sx+VSro9mv8AyyH5VoUUAVV0+1XpEv5VKtvCv3Y1/KpaKAGhVHRQKdRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQBzvxEUt4E18L1NhL/6Ca5P9nv8A5ESX/r/k/wDQUrr/AB//AMiRrv8A14y/+gmuQ/Z6/wCRDl/6/wCT/wBBSgD06iiigAooooAKKKKACiiigAooooAKKKKAGyNsjd8Z2gnFeS2PxT8UanG82l+Cp7u3WRo/NhZmXIPIyB1r1i5/495f9w/yrwf4daN45v8AQppvDOv2ljY/bJR5MqktvyMn7p9u9AHrfg3W9U1rTZrnXNHk0iZJdixS5BZcD5uQK3vMTeE3rvPO3PNeS/EqDXdM+EskWv6il3qIvELTwEqCpbgdBXMeONBHh/wn4e8U2l/fHWpniaW4knLbspuwB2Axj6UAfQTyJGu52VR6scVyVl4zkuviLfeFPsarHawCUXG/lsqpxj/gVcN4ggPjX4vp4e1ee4TS7S18wQRSFA7bQ2fzPX0FVvCNivhz4wa7bW0k94lpYM0Qkfe7AIrBM9yPu/hQB7jTPNj8zy967/7uefyryW/+LGqzaTqJh8Lahp8sdq7pczg7UboCcqPWueg8FwT/AA0bxm+rah/bZia6+0efwCG+76/r1oA9S+IvjJfBmjxXa2v2q5uJhDDDu2jOCck+nH61p+E7/VtS0hbnXdNTTrpnIEKTCQFMDDZHrzx7V4V47Z9e8D+FvEeoSTm/uH+yykv8jhS3zgep9a9Ev/EDfDiy0/RdL0DVNXtzCZvPVmcqWYkqSFPrQB6PJIkYzI6oPVjiqurapa6RpVzqd45FtbxmR2QbjgenrXh/jVdZ1fXLPXdY8PahqOi3FmrR6dBO8b2577goznPtg5FFg2i6p8MPEllZX2rF7Mi5+x3rAG3I4ABHVfXPoOBQB7P4X12HxHoVrq9vG0UVyGZUcgsAGI5x9K00mjkJEciMR12sDXh+iadpWj/BxdQutav9O/tXaszQ/vGYqzgJGvGMgc89jWJbRDQvGXhS40XTdY0qC6uEjd7+bm7BZQx2A8cH9RQB9FvIiY3uq54GTjNODAkgEEjqK8UttOT4gfFXXrPX7i6+yaWpW1t4pSgXDBc8fn+IrF0TUr/wyfiC9nfz3M1kohhuJH3kfvNm70zg9aAPoMSoXKB1LjqueRT6+aLSwvf7C0/VvD+meJT4iMiytfk7oZ+TkDnJH4c4Oa+jtNmmuNPtprmJoppIlaSNuqsRyPzoAs0UUUAFFFFABRRVHW9Ut9F0m61O83+RbRmR9gycewoAvUVytl46sJ7i2iurDU7Bbp1jgmu7YpG7N0G7kDPbNdTnnGeaAFopM1T0zU7TVIppbKTzEhmeBztI+dThh+dAF2iuZvvGun2t1cww2moXiWbbbqe0tjJHAe4J7kdwM4rfs7uC9tIbu1lWS3nQPHIvRlIyCKAJ68Q+Bv8AyPPir/gX/o017dWZpfh/R9Iup7rTNOtrW4uP9bJEmC/OefxoA1KKTPajPvQAtFJRnPIoAWikzVDTtXttRvNQtbff5lhMIZty4G4qG49eDQBoUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAU1XVvusD9DVTWyRo1+QcEW0mCP8AdNeReGdLkutE0GXQdC1a01U/Z5JNUkl2wsvBdj853KRnjHegD2qivPo/F/iCS2kuhbaaY59TfTLGP5w3mCQqHkOcbdqk4HOcdKk/4S/WX1EeHhb2Ca4LswtMQ5t/L8vzA4XO7OCBtz170Ad7RXAax4w1rSpbLTLuCxh1GbzXkuEilnhEaEAEInzZJI4J4qrcePdY/s+xuDYx6fG7SpcXl1aTPCHRgBhRhlVgc7j06c0Adx4j01tY0HUNNSURNd27wiQjIXcMZxWN8N/Ccvg3w++lzXaXTNcNN5iIUGCFGMEn0rE1bxxq1otnKqabb2stokwupVllt55DnciypwgGOrZ6+xrc8eatdWfgue80+QRyzCJBPG24RLIwBcH2B4P40AdQGBJAIJHX2pQQRkHNckPCOjaNc6fe2V5Lp88U6h5XuCftecjY+44YnP19K5zwdrmtaZo+hG5Wzl029v5LRV+fz1JkfDFiduMjpjp3oA9Qorzu38c6g2u2VvI+mT291ffZXhtUlZoM7sEzfcY8DIAo0/xprn2bS9V1G305dMvrx7Xy4Vk85MFwHyTg/c6Y79aAPRKK4G08V6+8Gi6pPbaaNK1a4CLGm/zoUKsy5OcMSFPQDFVNF+IOpaheWUn2BZbS9lKJbw2swlhU52M0h+RgeM4xjPXigD0miuF8I+L9S1bWVsdTFjbytG7PZGOSG4gIxgfPxIOvK49eld1QAUUUUAFFFFADZF3xshONwIrzC2+EU1mjx2HjPWrWFnL+VA2xcnqcA16jXNeJfHPh/wAMXsdnrN40E8kYlVRGzZUkjPA9QaAMSb4atd+F7vQtQ8SalercXCTC4uDvaPb/AAjJ6GtDxT4CtvEfhnT9DlvpoI7IoVlRAS21dvINWtA8e+GPEF0LTTNVie4P3YnBRm+metN8Q/EDw34c1E6fq98YbkIHKCJm4PTkCgCj4u+HsOvapa6xYanc6Vqtugj+0wdXUevvyfzpvhb4c23hzxJJriapeXdxLCY5ftGCXY43OW65JHStTw7458OeJLo2ukalHLchS3lMpViB1wD1rPvfin4Qsbye0udSZZoHMci+S5wwOD2oA62/s7fULKezvIxJbzxmORD/ABKRgivM/wDhTiCM6enibVF0NpPMOn7uM5zjPT9K7vw74m0fxLbyT6LfR3KxkCQLkMhPTIPNL4k8SaX4Ys47vWbgwQSP5asELZbGe30oAxfFPw/0/X9F0zSYZ3sLXTpA8SxIGyAMY5/nXXxrsjVAc7QBmuKg+LHguaVYxq4Qk43PE6gfjiu0hljniSWF1eN1DK6nIYHoQaAOK8SfD7+0dfbXtF1q80fUZE2TPBysg46j8B+VGi/DbTtP0jWLS5vLm9utXQrd3kpG859B9Tmu4ooA8yt/hHEfDVxoV/r17cweaktpkYFqy7vujOOdxyKkX4VyTXumahqXifUby+0+VHieVQVCqQQoXt05Ndh4h8T6T4bNoNXuTD9rkMcOELbm49OnUVsUAeF/EB9FtviFczX51zQLgxjOoWJ3LdLgdAACOODyelWfg/4dttTl8VO1ncf2BffuIDc5DyLknr6gYOfU17RNDFONs0SSL6OoP86eoVVCqAFAwABwBQB5jB8IgqwWF14l1OfRIJfNjsCcAH0z+J7d69NjRY0VEGFUAAegFOooAKKKKACiiigArmfiYrN4C1tUUsxtWwAMk9K6asbWvE2kaJOkGoXJWd0MgijjaR9g/iIUHA46mgDir/Tr7T5/Dd5rmo3mpaEJIi8TRootZsDy3YKuWTPHPTistTAYomj83/hOP7Ww+S/mlfOPXt5Xl/hj3r1qxvLbULSK7sp0nt5V3JIhyGFTbV3b9o3YxnHOKAPILMW7RWWwTnxudTAugd3mFfMPmbu3leXnHbpiuq+F8Fra22tW8EIhuI9TmEqbSpC7js69sZxXa7V3Fto3YxnHOKWgDzrwzr2neEtNvdF12SSLUIbqdxG0LMbtXYsrJgHduB/A9axvFdzFqF1FBfaTb6dMulq8UF6zuFLFsJBGmAZBwCe3HpXrpRWILKCV6EjpUBubVr77J5kZu0j83y/4ghON30zxQB5b4e1tNNVJ9ZuJUN94dt0gZ1YmWRN4KjHVuR71j6gsS6XpU97LG88eiwBbLUVkQucHm3kQ5EmeCMZyB2r3EqCQWUEg5BI6VUkv7IapHpskim8aIzpGRztBwWz9TQB4/wCIxPcanqUmrTx2lwYIDp6XcUslyimNf9SVIBcPnPfI54qbUP8ARPETXVw63+prc2+bWdJILwNhBmAgkNH1ODx1zXq2q6vpulz2Ueo3EcUl3N5VuHH3nPp6f/Xq/tUsGKjcBgHHIoA4/wCJtzFFpdjBcQK8M94qu88rR28eASPOK8lfboTiuD0e0F7LDpjktYHxEuEt0kjjMZtyTtBOQhI9efxr1/UNV060FxHdzxhoLc3EseNxEY/ix6VcjdZY1kQ5VgGB9jQB5Le2sdhc3dhLHLF4Yt9dQXUKltiRGBSM/wDTPzDk9uldD8MEslvPEx0oMLA6gv2c/Ngr5a/dz29Pau7IBBBGQeoNA4oAWiiigAooooAKKKKACiiigAooooAKKKKAIrqBLm2lt5M7JUKNg4OCMGoNI06DSNLtNOtC/kWsSxR7zk7VGBk1cooAwX8JaY+jy6WfO8mS6a6VxJiSOUuX3K3Ygniqv/CEactoqR3F4l8twbkaj5oNwZSMEliMEY424xjtXUVgeKten0RIDBbWziXdumvLtbeKPA6FiCST2AHY0AVz4J09IIDa3V7b30LvINQjlHnOz/f3EjDA8cYxwMUh8E2cUUAsNQ1KzniV0a4iny8wdtzb9wIJz3xx2rLsPH15qzafBpOipPdXkU7kPd7Y4zE+0/NtOVPY47jirNp43udTTT4NI0gTahcxSyzQy3IRIFjcxt8+05ywIHHPtQBPL4D037PHbWV3f2Vv9nFtNFBN8s8Yzw24Hnk8jB5Nb0ulWM2knSprdHsTCITC3QoBjFYHw61Ge58Hre6nLIZBNOZGlbcVAkbgn2HH4Vz3gjxTLc+Jw93qcU9vrqSy21sJgxtTGx2rjOV3R4P1BoA6fT/Bdpa3dvPc6hqWoJaMHtYLy48xIWAwGAxyQCcE5xViLwnpsWn6dYqZ/J0+6+1Q5fkvljzxyMsa5i/8UarqreHru0sDbaVd6tGsNwt188yYcYdMcBsZ6noM1rL4yW7sLDy7Jxc3huEnhE2GtvJDeYc47EADgfeBoAktPAmn2rWarfai1vY3IuLO2aYeXAwJOAMcjk9c8GrsXhPTYtP06xUz+Tp9z9qgy/O/LHnjkZY8Vg6J4r1C6060g0LSHv3gsIbi4NzegPhwdqg7fnfCnk4HSo9U+J1vY3l1GLSERWW0XK3F4sU+4gFljjwdxUH1GTwKAKeleD9UOsaV9otJLS0066acg3/nQYww2wx4yoJbPzdBwK6a18Eadbzxf6TeyWUDs8Fg82YImbOcDGccnAJwO1dFbzR3MEc8Lbo5EDo3qCMipaAOc0nwhaabf212b2/u/saNHZx3MoZbdWGCBwCeOOSeK6OiigAooooAKKKKACvHvHtvBd/G/wALwXUMc0L2wDxyKGVhmXqDwa9hry/4heGfFF3490rxH4as7W4+w2wUC4mCrv3PwRkHGGFAGP8AHHQtN0Kx0jXNGtLexvYb1UzbRiPcMFgcDjgr+tZHjbVLCx+LlhqOtWbXlp9giaWBYRLuJQ/wng8mujufCHjbxtqtgfGxsLPS7OXzfItSGLnjjqeuMZJ45rWvfCWrSfF2y8QwwRjSobcRs/mAEEIwxt69xQBxOmeT4s+KGjaj4U8PS6XY2TBrmUQiJWAJOSBwCRx71maBr2haF408USeINIfUlkuHEKLapNtYOf73T619HV518OvCer6F4t8SajqUEaW1/IWgZZQxYbyeQOnBoA5/4PWU95441vxDZaVLpeizxFIYGXapYspwB7YJ44G7FaH7RP8AyKNl/wBfq/8AoLV6tXBfGHwzqninw/a2ejQpLPHdCRleQJ8uCOp+tAHm3ifxLpWu6e3h3TfAYsNXutiwO8Mcbg5HI+UHnBH411Ot69qvgDwt4Z8L29xapq9ygSS7uGzHbLkZJz2G7GfRTXSfE7wQfFmhxNZbY9YssPayk4z6oT2z2PYiub8SeDPFHiHQ9B1G7tbU+IdJJSWCZ1eO7TIIJPTnHIPqfagCTwp411ePxaPDGq61p2ri8gZrTUbPbhJNpO1gOOx4+lO8O/EXULfw14nPiNozq+iyMoAQIHz8qcf7w/I1d8E6B4gbxINV1bRdH0exijIjtbeBGkZ8Ebg+Mr19fasr4gfDLUtc8aJe6VtTTL/yv7R/eBSCrcnb34AP1zQBl+IPE2vp4U8Jahq62Nxd6jdu/wC/s0fZHlduARwcc5HqK2PFHjnVr7xpdeHtF1nTtDtrBf317fFf3j8fKN3uccehNavxU8Ialr8Xh6HQraJotPn3OrSBAifKBjPXpWT4n8Eaxp3jS78Q6HpNhrdtfr++tLzA8t+ORn3Gc+5FAFa1+IXiHUPA2uT209r/AGzoc6+bNCgeO4hyQWHb1OR2HvUfjD4rahZz+HZNIaLyJ7OO7v12B+GbBX/Z6N+Yrr/A/hfUoNA1KDxLBp8U2oBkMFnAiCOMg8MVHzHk+uK4nwx8J9Xg0nxHb6usJmntfs+nnzQ3RiwP+yMgfmaAOx0jxTqWt/FC90qxniOiafbBpSqgmR2Axhvqf/HTXf15/wDCDwff+FdJvX1pVGo3cwZ9sgfCKMKMj8a9AoAKKKKACiiigArgPED20XjG5l0/XV0PVhbRiX7dErQXcXJBXJB+U5BwR/Wu/qpqGl2GpKq6hZW90qHKiaIPt+maAPOvDmvldW0J52ttPsZRfxy/Z32WtzKrD94ueOeSPxqrpWrSaodKh1fWrm20qaS/cXSXZiMrpOQiGTOcBeQM8/hXp9zplhdW6W9zZW0sEZBSN4lKqR0wMcVl674b/tFbcWN2tiIS2Yvs0csT7iDkowxnIyD15PrQBwOhal/aElla6t4ivY9JIvHhvTdmFrh0mCoDJx0TkL75qrb6vq9/a6Daf2hLNaTJdyC4l1FrU3DJMyqDKATwvOO/4V3DeCBDp9pa6fqksLQl2kaa3jnSZnbcXKMMBt3QjGOla2neGdMs9Dg0ea3S8toct/pKK+5iSxYjGMkknigDzWTUNWvLCwM2tJdGGCdjBBqUlq8irJgSLMVVZWUDBB4OM85p9zqMqahca1ptxePqEnhaO4t1nc73bcwJKDg4A3YAxnJ716ndaRpt5FFFd2FrNHCcxpJCrBPoCOKmNnamaOY20JljXajmMbkX0B7CgDx46vr2m2txJpuppP5mmNM4Govev1X9+oKYQgE8ZA9uK3/DsdhD8RrRdO1afUUbRmdmmujOVJcc5JJGeuK76z0uwsTKbKytoDMcyeVEq7z7461w3w58WWGva/q2nWfh61002G799CykyfPg8BBjOM9TQBQ8VW+o+Ktf1ddN04XsGn2/2K3mFysfk3JKyM4BByQQg/Aip7fXV8TXejpqmpXOmWL6dJJJ5NwbffdI+yRC4I+7gnGe+a9IigihDCGJIw7Fm2KBuY9Scd6rXGkabdQ+Rcafayxb/M2PCpXd/exjr70AeTXdxFFeanqFprF5NN/wjLSW91LK0bzEFxu28dAM9O2fer97qEktl4gv77X7yz1PTdosLZLgopXy1aM+X0k3sSDkH0r0+Sws5WVpbSByiGNS0Snap4Kjjp7VHNpenz3MNzNZW0lxD/qpWiUsn0OOKAPLr641OXSvE2uT6pqNve6ddxeRAlyyxRHZEWUp0IyzcGtS21G6i8bGabUJbuCS+FuEgu2BtyUGI3tyMFc5PmDnvXoTWlsySo1vCyyndIpQYc+p9egqM6bYm+W/+x2/2xV2ifyxvA9N3WgC3RRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAVzviPw02r6nYajb3i29zZq6L5kCzIVYjJCt0YY4NdFRQByvh3wZDod9b3a389w8Mdwn7xAC3myCQkkdwR+tQw+CDYizl0nVZbW9tvOT7QYVcSRyyFypU8cE8GuwooA5MeGINM8DXeiS6vJFbsshmvpAqlUZizk9hwSM0n9heHvEGm2cvh+4sk+xXMbw3lgEfDJjKkjrkHBHvV7x/8A8iRrv/XjL/6Ca5D9nr/kQ5f+v+T/ANBSgDdt/BEkEmnwLrM39l6deC6tbPyV+Ugt8pfqVG44/rVy38HWVvrmr6qk0m/UoinlkArCWADsvuxAJ+ldLRQBxkHgeawgii0jW57Qmzjs7pvJVjMiAgMP7rYJGaWbwOyTTrpmsXFpa3e03KFBJIWChSySHlWYAZPNdlRQA2NQiKi5woAGTk/nTqKKACiiigAooooAKKKKACiiigAoxRRQAUUUUAFFFFABRRRQAYooooAKMUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAV4h8DP8AkefFX/Av/Rpr2+vEPgZ/yPPir/gX/o00Ae30UUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQBgeP8A/kSNd/68Zf8A0E1yH7PX/Ihy/wDX/J/6ClJ8d4NZj8OLqOk39zFax5hvreNvleN+NxHseD7GuO/Z+i1q71Wby7+4i0WyzJJArYSSVhgA/gM/gKAPoCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKK5zXPF1rpGrLpZsNQvLowC4K2cHmbULFcnn1FAHR0VmaFrljrto9zYNJtjkMUscqFHjcdVZTyDWnmgAoopMigBaKjmkEUUkm1m2KWKqMk4GcAetMsrgXdpDcrHJGJUDhJV2suR0I7GgCeiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACvEPgb/wAjz4q/4F/6NNemfEC01W78LXn9g3k9pqEK+dC0LYL7eqH6jP44r53+GQ13UvGUVrpWo3Vq92+6+mibDGMHLE+/9TQB9V0UUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFJQSACSQAOpNAC0Vl3PiDTbdin2gSuP4IQXP6VnTeJpm4tdPI/2p5Av6DJq1Tk9kS5xR0lFcfLrGqzf8vMUI9IYh/Ns1Vke4mH7+9upB6GUgfkMVoqEupDqo7lpET77Kv1OKqS6tp0RxLfWyn3lFcWbaBjl4w5/2yW/nUipGn3ERfooFUsOurF7XyOpbxDpK9L2Nv9wFv5Cmf8JJpfaWY/S2kP8A7LXN596M1X1eIvas2dS1jSNRsLixuo7mSC4jaORTbtypGD2rH8DR6N4Q0CPS7Y3UrB2klm+zMDIxPX8sD8KTNGaPYRF7WR0P/CS6f/duv/Adv8Kf/wAJJpneWYfW2k/+Jrm80Zo9hEPas6ZfEWkn/l8Vf99WX+YqePWNMlOI7+1Y+0orks0jKr/fVW+ozS+rruP2rO4SeJ8bJEbPTDA1JXn32W3zkQoD6qMfyqRBJFzDc3MR/wBiZql4fsxqr5HeUtcXFqWqQ42X28ek0Yb9Rg/rVyLxJex/8fFlFKO7QybT+Tf41DoTRSqROoorGg8S6fIQs7SWzHtMhA/PpWrFNHMgeGRJEPRkYEGs3FrctNPYkopKWkMKKKKACiiigArgdXsNRvvie403U5NNZdEQtMkCy7h5zfL83HvXfUUAeVeLtCk0UaZHPfJPZ3d5NPqV3qCN5UkxQCPzAmMLgEAdMgZqjpemrql14fsb6VrzS3v7zy1RJY4jEI1wq7jkoGzgk/yr1PWtW07RrMXGrXCQW7yLEC4yGZuAKvDGBtxjtigDzS3tbyLxIPCipO2n2V22qh8k7ocZSLJPP70nj0UVz+iXUT+ItBvrUQQ3E1863MaSSSXQDK/E7thQc4AXHXGK9juL+1tp0gnnRJpEZ0jJ+ZlUZYge1LYXNve2kV5ZkNDcKJFcLjcCOCaAPIPDrRWuotHaul7LNaXfm3MZkiuo/kY/6VGSQTkAA5HPSrCR6la6fpdhZ/aNnifTraB5Bn/R5EUCRj6ZiJ/EV66EUMzBQGb7xA5P1p1AHieuwTRa1rCXV3bWl9DcImmhopnuViAXy/ICsARxz75zXtNvv8iPzTl9g3HGMnHPFOKqWVioLL0JHIp1ABRRRQAUUUUAFFFFABRUVxcQ20ZkuJUiQfxOwArJn8T2CEi3E1yw/wCeScfmcCmot7CbS3Nukrl5vEd/J/x72kEI9ZXLn8hgfrVOTUdTmz5l+6j0hRV/xP61oqE2Q6kTtaie4hjGXljXH95gK4aRWlOZp7iU/wC3Mx/rTBbW4OfIjJ9SoP8AOtFh+7J9r5HZPrWlxnD6hag+nmioT4j0kdLsN/uIzfyFcwoVPuKF+gxS7qf1ddxe1Z0h8R6ZjiSdvpbSc/8AjtM/4SXT/wC7df8AgO3+Fc9mjNP2ERe1kdD/AMJLp/8Aduv/AAHb/CuX8Kab4f8ADet6xqdqLnfqMu5R9lceSnUqOO7ZP5VPmjNHsIh7WR0n/CR6X3mlH1t5B/7LT18Q6S3/AC/RL/vkr/OuYzRu96Pq8R+1Z18WqafMcRXtu59pBVlZEf7jq30Oa4Ro4n+/GjfVQaYLaAHKxhD/ALBK/wAql4fzH7XyPQKK4WN7iEfuL26j9hKSPyNWotY1WE/8fMc4H8M0YH6rj+VS6Eug1VR2NFc5D4ndeLuwcf7UDhx+Rwa0bTXdNumCJcqkh/gl+Q/rWbhJbotSTNKikzS1BQUUUUAFNkkSKNnkYKijJZjgAUOwVSzHAA5NcLq2qPq85JJFkh/dx/38fxN6+wrSnTc3ZETnyo173xPvJTS4hIP+e8vCfgOp/QVwGu6hrWpeKV0v+1xHD9j+0EPECm7cRjbkD881vbq5fVNEj1Xxek19aNLZLYbQ+SAH3k4yD1wa6XSUVoYqbb1JLHxBJpNxqdprdxBNDYpFJ9qt4toAc4CsozzmtEeKtOaKJ0W7d5mZYoVt2MjgYywXrt5HNZ2vaJbweG7iz0awVWkkiYpEvL4dSST34BqTU/tGn+JI9WW0murVrQ27CBdzxENuBx6Hpx6U/eQvdZpHxJpn9mpfidmjeTylQITIZP7mzru9qavibTPsk9zJJLF5EgjkhkiZZQ56Ls6kntXMLp+oR3Sa61jJj+0XuTZDBkWNowmcdN3Gce9S65DqGuRJeR6dNBDbXMciIv7u5mTaQx68EZ4+lHNIdkdHF4k054LqWV5bc2gDTR3ETI6A9DtPJz2xSJ4m01rW5uJHmh+zFRLHNCyyAt93C9TntiuWi0x7gahcx6Xf3MbWwhVdQuCJJvmBIUdsY4PrSw2uoTWOoRPZXt5ppEXlQXrBJ8hvm2sOeB0z3pc0g5YnYabrNtqM00EazxTwgF4biIxuAehwe1U7rV5rfxSlk7qLMWD3D/LzlT1z9KzPCy30eoTkG/OmeSAn9oAeYJM9FPUrj1p+q2d1N4la5jgdof7Llh3jpvJOF+tV7zjcVkmW4/GmjSCNg9yI5R+6kNu+2U/3VOOW9hU3/CVaUtjJdyyTRJHMIJElhZXRz0BXrWNBp92un+E4/szhrSVWnGP9X8hyT+NZ+uw3NrJf3DWruJdZtZIV4HmgAdPx4pOUkrjtE6xPE2nNFdySGeA2kfmyxzwsjhP7wB6io08V6Y9qLhTclXkEUSeQ2+ZiM/IvUjHesDWYL3XTqV5Bp9xCi6ZJaxRzKA8zswPA9Bj9a0tUhuba80XUorWS4js4nimhiGXUMoG4DvjH60XkKyNKHxJpssav5rxk3AtmSSMq0ch6BgemfXpU93rdhZz3ENzOEa2hE0pIOFUnA59Se3WuaOmXGs/25dyW72gvY4ltklGHDRglXIHTnH5VVl0fU9S8N31zdwsmqXdxHO0JbDbIyAqZ7HAJ/GjmlYLI6i28SWFwZVP2iCSKEzmO4haNmj/vKD1H0qsnjLSH8sq11tlXdC5tnxMf7qcfMfYVzsenS3c8s8Fnqx8q0mQPfzc72XGxV7/XpWnHY3SxeE1+zuPsZ/fjH+q/dEc/jxQnJjtFGvH4m0x9PlvTJLGkUvkvHJEwkEnZdnXJ9KF8Tad9lu7iUzwfY1DTxTQskiqeh2nkj3FctqujX88t/cJBcEJqyXKpE+15Y/LCkofUdqhudKnvLHV5bSy1NjJZiGJr2XMkh3glQvoMdaXNILROtt/FGnXMjxRC53+U0sYe3Yeeo6lMj5vwpvhHVH1TS01CMS2dyWYMYlaNTycYzwwx9ear6jazya7oksMLGGCO4WRgOEygC5o8GLPbaHHZ3VtLBLbuysJBgNlicr6jmqV27MTslodtZ+I7u2IW+jFzF3kiGHH1XofwrpLK9t76ATWsqyIfTqD6EdjXBbveiC4ns7gXNk22UfeX+GQeh/x7VE6CesRxqtbnotFVNMvo9Rs47mHIVxyD1U9wfxq3XHax0hRSEhQSSABySaSKRJY1kidXRhlWU5BHsaAHUUUUAec+NFuvEXicaTaaaNRtNOtWa5j+0LEBNMpVMk5yVXcce4qlYazdalZ+HtH1a9uNPEU01lqckUxiYzxKNiGQdNwO7jGa9PjghjkkkjijR5SDIyqAXI4GT3qvcaXp91FNFc2NtLHOd0qvEpEh9TxyaAPMibQ+KdHnttavL1I7a/SG5mnILMhGEB/jA6Z/ix3pui376ra417xDe6etto1tPatHdGHzSyEvKT/GQwxg5+nNeo/2dY7IE+x2+y3/ANSvlLiP/d44/Co7nR9MulgW5060lW3x5IeFSI8f3eOKAPL7O51fXLPV77UtU1K1uLPRra5jht7hoVWUo7Fio9dqnHSmavrOokDVJtVnljhsLWaSGzvvs8tsWQMWERGyYMTnv6V62baBmlYwREzKFkJQfOPQ+oqvPo+mXEsEtxp1pJJbjELPCpMY9BxxQBagkEsMcgDAOoYBhgjI71JRRQAUUUUAFFFVtRvI7Czlups7I1zgdSewFCVwFvLy3sYDNdSrHGO57n0A7muavvEN3dHbYg2sX991Bkb6Dov41kXFzNfXH2q8O6T+BP4Yh6D/AB70m6uynQS1kc8qrew4xq8nmTM00v8AflYs369PwqTdUG73pd3vW9jK5Nuo3VDu96N3vRYLk26jdUO/3rH0TxFbaxcXcMMbobduC3/LVMkbh7ZBFJ2WgG9uo3VWM8YkEbSIHPRSwyfwrObXIma9jtIZLiWzkSN0Ugbi2ORk9BmhtIeptbqN1VnuIoyqySohboGYDP0oeeOPPmSImOTuYCmIs7qN1V/MBXcvzDGRg9a56XxLfxXsVm2gXHnTBmjXz0+YL1PX3FJtLcaTZ1O6jdVG2vPMiiNwot53GTA7gsPy61LJcRRY82VEz03sBmmIs7qN1VnmjQZeRVAGfmIHFILiIsqiVNzjKjcMsPb1oAtbqN1Q7qN3vRYLk26kcJIMSKrD0YZqLd70m73osFyxaz3ViR9huniUf8s2+dD+B6fhityw8Txllj1OMW7HgTKcxk+5/h/H865vd70FgRg8g9jUSpRkVGo0eiqwZQVIIPQilriNC1V9MuEt5GLWUjbQCf8AVMemP9k+nau2ByMiuKcHB2Z0xkpK5n68XGl3Aj+8UIH5V59BKDBHjptAr064iE0TI3QivOdb0q4025eSJC0LHJUdj6itcPUUXZmdWLauiLzKPM96opcK4ypz/SnebXdY5blzzKPM96pebR5tOwXLvmUeZ71S82jzaLBcu+Z70eZ71S82jzaLBcu+ZWU3ijRUYq2pW4YHBG7vVnzaw9X8s69onyLjzJc8Dn5Kid0tBxs3qdHa3sF5As9tKssT/ddTwabdwQXixrcxhxHIsqDJGGU5B4riJ9a1Cee/a2e8i+zytHbxwW4aMlf7575P0xVq61a5uJolN3c27tbK5tbOHfIrn++SCAPQVHtEXyM7TzPejzK4Wy1bVNSGjw/bDAbhJvPkSNdx2HAIB4BqOS/1aLS768OqOzafdGFV8tcSqGAy/HXB7Y6U/aLsLk8zvvMo8yqXm0ebWtjO5d8z3o8yqXm0ebRYLl3zPejzPeqXm0ebRYdy75nvR5lUvNo82iwXLvmUeZ71SMwAyTgDualsra41OURQqwiP3n9R6D/GonJRV2OKcnZHYeBnZrOb+40rMv0rd1OW7gsJ5dPtVurpVJjhaQIHPpu7VFo9ithaJEoAwKv15snzSbO6KsrHy78RfGPjK/vJdP19Z9Lhz/x5RgohHuf4x75xXS+H/GHxLtNDsLfTPDRmsooEWCX7FI29AODkHnivbtZ0XTdctDa6tZQ3UJ/hkXOPcHqD9Km02xg0ywt7G0Upb28YjjUsSQoGByakZ43/AMJv8V/+hUP/AIASf40f8Jv8V/8AoVD/AOAEn+Ne20UAeJf8Jv8AFf8A6FQ/+AEn+NH/AAm/xX/6FQ/+AEn+Ne20UAeJf8Jv8V/+hUP/AIASf40f8Jv8V/8AoVD/AOAEn+Ne20UAeJf8Jv8AFf8A6FQ/+AEn+NH/AAm/xX/6FQ/+AEn+Ne20UAeJf8Jv8V/+hUP/AIASf40f8Jv8V/8AoVD/AOAEn+Ne20UAeJf8Jv8AFf8A6FQ/+AEn+NeoeCb/AFfUvDVrd+IbT7JqLl/Nh8sptw5C8HkZAB/Gt2igArnPG7MNLQjO1ZVZvoDXR1U1OzW9tHhcZBGMVUXZpiaurHnfme9HmVFqFncaXM0cis0IPyv1Kj3/AMariYEAggg+hr0oSU1dHDJOLsy75lHmVS82jzauxNy75lHmVS82jzaLBcreKNRey0aYwH/SZ8QQD1d+B+XJ/CudWPUtAvNJvLu3s4rS3UWUrwSsxKN0LZHZuc+5rqXMchUuisUO5SwztPqPQ0SmOZCkqK6HqrjIP4VnKnd3LU7Kxy9v/ZD2Woz62R/aK3j72U/v1Ib5AnfpjGKp6hHZwjxCI44o5/tdvtGAHCnaT+vX3rsHgtXuFuHt4WnXpIUBYfjSvFbPIZHt4WkYAFmQEkDpzU+yZXtEYBOlz3uvNr/kG4R8R+eeUi2jbsz059O9V9DtV1TVrD+2Y/tDppCtsmGcnzCAWHc49a6aeC1uJEkuLeGV0+6zoGI/OpMoJPMCLv27d2OcemfSn7IXtCj4Nby9IlhBOyG8njjBOdqhzgUuoP8A8Vdoxz/y73H8lq8jJGCI1VASSQoxknqaCyF1cqpdQQrEcjPXBquTSwubW5wcwkmg1WW8l02O6W5k3Sz7vtEZB+TZjnpjGOtaN9NDdX14LmKweWG3iSebUXPHy5zEnb8+tdLJb2ks63EltC8y9JGQFh+NLLBazTrPLbwvKn3ZGQFh+NZ+xZXtUcroNvBqlz4eTUFFwi6VIxSTkMRIAMjvj+lQJZ2sPh17uOJRcxaoEilz80aiXAUHsMdq7ONYYypjijQqCFKqBgE5IH40u2DYU8mPYW3bdoxnOc49afsQ9oaHmUeZVLzaPNraxncu+ZR5lUvNo82iwXLvmUeZ71T82mtcBcZJyegHU0tguWbmTMJUdWwFHqc8V6Xp7M1pGW64rhPD2kT310k9wpVFOVX09/rXoUaCNFUdAK4K81J2XQ66UHFajqgurWK5jKSqCDU9FYGpxmseEVdjLbfK3qvBrl7vS7+0JDJvA79DXrdQzW0MwxIgP4VpCrOGxEqcZbnjbSlDiRWQ/wC0MUecK9Pu/DlncA4UAn2rCvPBKNkxAD6cV0xxa+0jGWH7M43zqPOrZufCN3HnYX/nWdNoOoRH7oP1BFarEU31MnRqLoV/Oo86mSaffJ1hJ+hqBoblfvQP+VaKpB9SHCa6FrzqrzwxT3VtcuW8y3LFMHjkYOahJlHWN/8Avk0hkYdVI/Cq91k6oiudJgnmmdbi5gS4OZ4oZNqyHpz6fhSyaVAbjzree4tSyKkiwPtDqowM/T2p/nH3pPP96nkgPnkJZaXZ2TWzQeaPswcRgtnAc806TTbWSzu7VjJ5d1KZZMNzuJB446cCjzjQJGPQH8qfLEOaRoedR51UQZT0jf8A75NSLHcN92Fz+FHNFdQSk+ha86jzqiSyvX6QN+NWYtFv5MfIB+ZqXVprqUqc30I/Oo86tS38K3sv3i34Lite08E5wZcn/eOayliYLY0VCb3OTE4JwuSfQDNWre0vbkgRQlQe7f4V39n4VtYANwH0ArYt7C3gGI41/KsZYqT2RrHDpbnE6X4SllZZLolv97oPwrstP0yCyQCNRn1q6AB0pa55ScndmySSsgoooqRhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAVL7T4LxCsijPrXF6x4SkhYyWZ256gDg/hXf0hAPWqjJxd0JxTVmePXFrd2xIlhJx3X/Cq3njODwfQ8GvYbiwtrgESRj8qxr3wpaTg7VH0Irojimt0YSw6ex5x51HnV1V34JKkmHI/3TWRceFb2L7pYj3XNbrE03uZOhNGZ51HnVJLo2oRf8swfzFVns71OsDfhWiq031IdOa6EvnUedVRo7hfvQuP+A0wmQdY3H/ATVKUX1Jal2L3nUedWeZWHUEfhR51VoLU0POo86s7z6XzT70aBdmh51HnVQEjnorH6CnDzT0jf/vk0rruGvYu+dR51VVhuW6QP+VTpYXz9IT+JqXUgupShN9B/nUedU8OhX8h+6B9ATWla+EbqUjzC+PyrN4imupaozZjGcDrSpI0hxGjOf9kV2dl4JjXBlA/Hmt208PWdvjKgke1Yyxf8qNY4fuzz+z0i/u2AC+Wp9Bk11Wj+Eo4SJJ+W7k8muqit4ohhEA/Cpa551ZT3ZtGnGOxFBBHAgSNQAKloorMsKKKKACiiigAooooAQgHqBTGgib7yKfwqSigCo+nWr/eiX8qrvodk/wDyzArTooAxX8N2Tfw1C3ha0PaugooA5w+E7Ttim/8ACJWvtXS0U7sDnB4Ttaevha0HaugoouwMRPDdmv8ADU6aFZL/AMsxWpRSApJplonSIflVhbaFPuxqPwqWigBAqjoAKWiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKQqp6gGlooAha2hb70an8KgfS7R+sQ/KrtFAGU+g2Tf8ALMCoX8NWbfw1t0UAc83hW0Pamnwna+1dHRTuwOa/4RK19qcPCdoK6Oii7AwF8LWY7VMnhyyX+GtmikBmJolkn/LMVYTTrVOkQq3RQBGsES/dQD8KeAB0FLRQAUUUUAFFFFABRRRQB//Z" alt="DPP cycle: Defect Causal Analysis Meeting, Action Team, Process Improvement Team, Stage Kickoff Meeting, next stage" style="border-radius:12px;max-width:520px;width:100%;background:#fff"></div>
+<p>الرسمة بتبيّن الترتيب: <span class="en">Defect Causal Analysis Meeting</span> ← (root causes and suggested actions) ← <span class="en">Action Team</span> ← (pervasive actions) ← <span class="en">Process Improvement Team</span> ← (process changes and advice) ← <span class="en">Stage Kickoff Meeting</span> ← <span class="en">Next Stage of Development</span>.</p>
+<div class="tw"><table><thead><tr><th>العنصر</th><th>مين / إمتى</th><th>بيعمل إيه</th></tr></thead><tbody>
+<tr><td class="en"><b>(1) Defect Causal Analysis Meeting</b></td><td>في نهاية كل stage، اجتماع قصير</td><td>مراجعة وتحليل الـ defects اللي حصلت في الـ stage. الـ developers يتتبّعوا الـ root causes ويقترحوا إجراءات تمنع تكرارها.</td></tr>
+<tr><td class="en"><b>(2) Action Team</b></td><td>أعضاء من <b>across the organization</b></td><td>يقيّم الإجراءات المقترحة ويبدأ إجراءات على مستوى المنظمة، بما فيها إجراءات فريق التطوير.</td></tr>
+<tr><td class="en"><b>(3) Process Improvement Team</b></td><td>أعضاء من <b>فريق التطوير</b></td><td>ينفّذ تغييرات الـ process ويقدّم نصايح للـ stage الجاية.</td></tr>
+<tr><td class="en"><b>(4) Stage Kickoff Meeting</b></td><td>فرق التطوير</td><td>مراجعة تغييرات الـ process وإعادة التركيز على الجودة.</td></tr></tbody></table></div>
+</div></details>
+
+<details class="sec"><summary><span class="num">3</span><h3>Process Quality Standards <span class="x">(Slide 7)</span></h3></summary><div class="body">
+<p>فيه نوعين من معايير الجودة:</p>
+<div class="tw"><table><thead><tr><th></th><th>1. Maturity Models</th><th>2. Certification Standards</th></tr></thead><tbody>
+<tr><td><b>بيعمل إيه</b></td><td>بيقيس مدى نضج (mature) الـ software process في المنظمة، وبالتالي احتمال إنتاجها جودة عالية</td><td>بيقيس process المنظمة مقابل <b>standard محدد</b> ويمنحها <b>certificate</b> لو طابقته</td></tr>
+<tr><td><b>أمثلة</b></td><td>CMMI, SPR, CMM</td><td>Baldrige, ISO 9000</td></tr></tbody></table></div>
+</div></details>
+
+<details class="sec"><summary><span class="num">4</span><h3>Maturity Models: Capability vs Maturity Levels <span class="x">(Slide 8)</span></h3></summary><div class="body">
+<p>الـ maturity models تشمل: <b>CMMI</b> و <b>SPR</b> و <b>Capability Maturity Model (CMM)</b>.</p>
+<div class="box def"><span class="lbl">Capability Levels</span><p>Characterize the state of the organization’s processes <b>relative to an individual process area</b>.</p></div>
+<div class="box def"><span class="lbl">Maturity Levels</span><p>Characterize the <b>overall state</b> of the organization’s processes.</p></div>
+<p>الـ capability = مستوى <b>process area واحدة</b>. الـ maturity = صورة <b>المنظمة كلها</b>. والـ levels بتتقيّم بـ <b>SCAMPI</b> (<span class="en">Standard CMMI Appraisal Method for Process Improvement</span>).</p>
+</div></details>
+
+<details class="sec"><summary><span class="num">5</span><h3>CMMI: Capability Levels <span class="x">(Slide 9)</span></h3></summary><div class="body">
+<p>التقييم بيعمله فريق فيه <b>lead appraiser</b> مرخَّص من <b>CMMI Institute</b>، ومعاه assessment team عادةً من أعضاء المنظمة المقيَّمة + مقيّمين خارجيين.</p>
+<div class="tw"><table><thead><tr><th>Level</th><th>Name</th><th>المعنى</th></tr></thead><tbody>
+<tr><td>0</td><td class="en"><b>Incomplete</b></td><td>الـ process مش مستخدمة أو مكتملة جزئيًا بس</td></tr>
+<tr><td>1</td><td class="en"><b>Performed</b></td><td>أهداف الـ process اتحققت</td></tr>
+<tr><td>2</td><td class="en"><b>Managed</b></td><td>الـ process بتتراقب وتتقيّم (monitored and evaluated)</td></tr>
+<tr><td>3</td><td class="en"><b>Defined</b></td><td>الـ process managed ومصمّمة خصيصًا للمنظمة</td></tr></tbody></table></div>
+</div></details>
+
+<details class="sec"><summary><span class="num">6</span><h3>CMMI: Maturity Levels <span class="x">(Slides 10–11)</span></h3></summary><div class="body">
+<p>ممارسات CMMI متجمّعة في <b>22 process areas</b>، ومقسّمة لـ <b>5 maturity levels</b>.</p>
+<div class="tw"><table><thead><tr><th>Level</th><th>Name</th><th>المعنى</th></tr></thead><tbody>
+<tr><td>1</td><td class="en"><b>Initial</b></td><td>ad-hoc وفوضوية (chaotic). مفيش بيئة مستقرة. النجاح بيعتمد على <b>كفاءة وبطولات الأفراد</b> مش على processes مجرّبة.</td></tr>
+<tr><td>2</td><td class="en"><b>Managed</b></td><td>process مخططة، والمشاريع بتتقيّم مقابل وصف الـ process.</td></tr>
+<tr><td>3</td><td class="en"><b>Defined</b></td><td>مجموعة standard processes للمنظمة ومفهومة كويس.</td></tr>
+<tr><td>4</td><td class="en"><b>Quantitatively Managed</b></td><td>الجودة وأداء الـ process بيتقاسوا (measured) وبيحدّدوا أهدافهم.</td></tr>
+<tr><td>5</td><td class="en"><b>Optimizing</b></td><td>التقييم الكمّي يقود التحسين المستمر، بناءً على فهم كمّي لأهداف الشغل واحتياجات الأداء.</td></tr></tbody></table></div>
+<div class="box mem"><span class="lbl">Slide 11 (معلومة جانبية)</span><p>صورة إحصائيات CMMI: بتُستخدم في <b>94 دولة</b>، و<b>12 حكومة</b> بتستثمر فيها لدعم التنمية الاقتصادية، ومترجمة لـ <b>10 لغات</b> (منها العربي).</p></div>
+</div></details>
+
+<details class="sec"><summary><span class="num">7</span><h3>SPR Maturity Assessment <span class="x">(Slide 12)</span></h3></summary><div class="body">
+<p><b>SPR</b> = Software Productivity Research. شبه الـ CMM، لكن بتركّز بشكل أوسع على <b>corporate strategy والمسائل التكتيكية</b> بالإضافة لمسائل تنظيم الـ software والـ process اللي في CMM.</p>
+<div class="tw"><table><thead><tr><th></th><th>CMM</th><th>SPR</th></tr></thead><tbody>
+<tr><td><b>الأسئلة</b></td><td><b>85</b> سؤال</td><td><b>400</b> سؤال</td></tr>
+<tr><td><b>نوع الإجابة</b></td><td>yes / no</td><td>مقياس <b>خماسي</b> (five-point scale)</td></tr></tbody></table></div>
+<h4>مقاييس التقييم</h4>
+<ul><li>قياسات الـ quality والـ productivity.</li><li>خبرة المبرمجين في defect removal والـ testing، وأهداف جودة وموثوقية المشروع.</li><li>تاريخ إزالة الـ defects في كل phase (design, coding, testing, release).</li></ul>
+</div></details>
+
+<details class="sec"><summary><span class="num">8</span><h3>Baldrige (MBNQA) <span class="x">(Slides 13–15)</span></h3></summary><div class="body">
+<div class="box def"><span class="lbl">Definition</span><p>The <b>Malcolm Baldrige National Quality Award (MBNQA)</b>: the highest level of national recognition for performance excellence that a <b>U.S. organization</b> can receive.</p></div>
+<ul><li>أسّسه <b>Congress سنة 1987</b> لتكريم الشركات الأمريكية على إنجازاتها في الجودة والأداء، ولنشر الوعي بأهمية الجودة في اكتساب ميزة تنافسية.</li><li>Framework يقدر أي منظمة تستخدمه لتحسين أدائها.</li><li>بيشتغل كـ <b>“examination”</b> والشركات بتاخد <b>mark من 1,000</b>.</li><li><b>28 examination items</b> في <b>7 categories</b>.</li></ul>
+<h4>3 أبعاد تقييم لكل item</h4>
+<div class="tw"><table><thead><tr><th>Dimension</th><th>معناه</th></tr></thead><tbody>
+<tr><td class="en"><b>Approach</b></td><td>الطرق المستخدمة لتحقيق الـ item</td></tr>
+<tr><td class="en"><b>Deployment</b></td><td>مدى تطبيق الـ approach فعليًا</td></tr>
+<tr><td class="en"><b>Results</b></td><td>جودة النتيجة</td></tr></tbody></table></div>
+<h4>الـ 7 categories (حسب Slide 14)</h4>
+<p class="en">leadership, information and analysis, quality planning, human resources, quality assurance, quality results, customer satisfaction</p>
+<h4>الـ 7 categories (حسب Slide 15: Assessment criteria)</h4>
+<div class="tw"><table><thead><tr><th>Category</th><th>بتفحص إيه</th></tr></thead><tbody>
+<tr><td class="en"><b>Leadership</b></td><td>إزاي الإدارة العليا بتوجّه المنظمة، ومسؤوليتها تجاه المجتمع وممارسة المواطنة الصالحة</td></tr>
+<tr><td class="en"><b>Strategic planning</b></td><td>إزاي بتحدد الاتجاهات الاستراتيجية وخطط العمل الأساسية</td></tr>
+<tr><td class="en"><b>Customer focus</b></td><td>تحديد متطلبات وتوقعات العملاء والأسواق، وبناء العلاقات، واكتساب العملاء وإرضائهم والاحتفاظ بيهم</td></tr>
+<tr><td class="en"><b>Measurement, analysis, and knowledge management</b></td><td>إدارة واستخدام وتحليل وتحسين البيانات والمعلومات لدعم العمليات الأساسية ونظام إدارة الأداء</td></tr>
+<tr><td class="en"><b>Workforce focus</b></td><td>تمكين الموظفين من تطوير طاقتهم الكاملة وتوافقهم مع أهداف المنظمة</td></tr>
+<tr><td class="en"><b>Process management</b></td><td>تصميم وإدارة وتحسين عمليات الإنتاج/التسليم والدعم الأساسية</td></tr>
+<tr><td class="en"><b>Results</b></td><td>الأداء والتحسّن في: رضا العملاء، الأداء المالي والسوقي، الموارد البشرية، أداء الموردين والشركاء، الأداء التشغيلي، الـ governance والمسؤولية الاجتماعية، ومقارنة الأداء بالمنافسين</td></tr></tbody></table></div>
+</div></details>
+
+<details class="sec"><summary><span class="num">9</span><h3>ISO 9000 Family <span class="x">(Slides 16–18)</span></h3></summary><div class="body">
+<ul><li><b>ISO</b> = International Organization (for Standardization).</li><li>اتعمل أول مرة سنة <b>1987</b> وبيتراجع كل <b>~5–10 سنين</b>.</li><li>مجموعة standards وإرشادات لإدارة الـ quality assurance: <b>معقّدة ومفصّلة وصارمة</b>.</li><li>عملاء كتير (خصوصًا في أوروبا) بيطلبوا <b>ISO 9000 registration</b> من الموردين.</li><li>الشركة بتبقى “registered” بعد <b>formal audit</b>.</li><li>تاريخيًا <b>60–70%</b> من الشركات <b>بتفشل</b> في أول audit. شركات الـ software غالبًا ضعيفة في <b>corrective actions</b> و<b>document control</b>، وبعد التحسين بتتسجّل غالبًا في المحاولة التانية.</li></ul>
+<h4>ISO 9000 = documentation-based</h4>
+<p>كل جانب من كل خطوة في كل process لازم يتدعّم بـ <b>formal documents</b> بصيغة محددة بدقة تسجّل إزاي الـ processes اتطبّقت. الـ documentation standard بيحدد:</p>
+<ul><li>مالك الـ document يتكتب في <b>title page</b>.</li><li>توزيعه متحكَّم فيه (archived master copy، distribution record book…).</li><li>الـ <b>version level</b> واضح.</li><li>كل الصفحات <b>مرقّمة بالتتابع</b>.</li><li>إجمالي عدد الصفحات على الـ title page.</li><li>إجراء إتلاف الـ documents القديمة (obsolete) يكون موثّق.</li></ul>
+<h4>أفراد العيلة</h4>
+<div class="tw"><table><thead><tr><th>Standard</th><th>بيغطي</th></tr></thead><tbody>
+<tr><td class="en"><b>ISO 9000:2015</b></td><td>الأساسيات وقاموس المصطلحات لـ quality management systems</td></tr>
+<tr><td class="en"><b>ISO 9001:2015</b></td><td>متطلبات (<b>requirements</b>) الـ QMS</td></tr>
+<tr><td class="en"><b>ISO 9004:2009</b></td><td>تحسين <b>effectiveness و efficiency</b> للـ QMS</td></tr>
+<tr><td class="en"><b>ISO 9011:2011</b></td><td>إرشادات الـ <b>audit</b> للـ QMS</td></tr>
+<tr><td class="en"><b>ISO/IEC 9003:2014</b></td><td>تطبيق ISO 9001:2008 (requirements) على الـ <b>software</b></td></tr></tbody></table></div>
+</div></details>
+</section>
+
+<section class="panel" id="p-summary" hidden dir="rtl">
+<h2 class="ph">Phase 2 · Smart Summary</h2>
+<div class="grid">
+<div class="tile"><h4>Process Evaluation</h4><ul><li>تحسين الـ process وهي شغّالة = <b>maturing</b></li><li>خبرة ← تحسين مستمر</li></ul></div>
+<div class="tile"><h4>DPP</h4><ul><li>IBM <b>1985</b>، مستوحى من اليابان</li><li>مش development process</li><li><b>Analyze → Suggest → Implement</b></li><li>4 عناصر: Causal Meeting, Action Team, Improvement Team, Kickoff</li></ul></div>
+<div class="tile"><h4>نوعين Standards</h4><ul><li><b>Maturity Models</b>: CMMI, SPR, CMM</li><li><b>Certification</b>: Baldrige, ISO 9000</li></ul></div>
+<div class="tile"><h4>CMMI</h4><ul><li>Capability <b>0–3</b> (per process area)</li><li>Maturity <b>1–5</b> (overall)</li><li><b>22</b> process areas</li><li>تقييم بـ <b>SCAMPI</b>، lead appraiser</li></ul></div>
+<div class="tile"><h4>SPR</h4><ul><li><b>400</b> سؤال، 5-point scale</li><li>CMM: 85 سؤال yes/no</li><li>أوسع: corporate strategy</li></ul></div>
+<div class="tile"><h4>Baldrige</h4><ul><li>Congress <b>1987</b>، جائزة أمريكية</li><li>mark من <b>1,000</b></li><li><b>28</b> items في <b>7</b> categories</li><li>Approach / Deployment / Results</li></ul></div>
+<div class="tile"><h4>ISO 9000</h4><ul><li>1987، مراجعة كل 5–10 سنين</li><li><b>Documentation-based</b></li><li>60–70% يفشلوا أول مرة</li><li>9000, 9001, 9004, 9011, 9003</li></ul></div>
+</div>
+</section>
+
+<section class="panel" id="p-memory" hidden dir="rtl">
+<h2 class="ph">Phase 3 · Memory</h2>
+<div class="box mem"><span class="lbl">CMMI Maturity (1→5)</span><p><b>I-M-D-Q-O</b>: “<b>I M</b>ake <b>D</b>aily <b>Q</b>uality <b>O</b>utput”: Initial, Managed, Defined, Quantitatively managed, Optimizing.</p></div>
+<div class="box mem"><span class="lbl">CMMI Capability (0→3)</span><p><b>I-P-M-D</b>: Incomplete, Performed, Managed, Defined. لاحظ إن 4 levels بس وبتبدأ من 0.</p></div>
+<div class="box mem"><span class="lbl">DPP</span><p><b>A-S-I</b> (Analyze, Suggest, Implement). والعناصر الأربعة بالترتيب: <b>C-A-P-K</b> (Causal meeting, Action team, Process improvement team, Kickoff).</p></div>
+<div class="box mem"><span class="lbl">Baldrige dimensions</span><p><b>A-D-R</b>: Approach, Deployment, Results.</p></div>
+<h4>جدول مقارنة: Capability vs Maturity</h4>
+<div class="tw"><table><thead><tr><th></th><th>Capability Levels</th><th>Maturity Levels</th></tr></thead><tbody>
+<tr><td><b>النطاق</b></td><td>process area واحدة</td><td>المنظمة كلها</td></tr>
+<tr><td><b>العدد</b></td><td>4 (من 0 لـ 3)</td><td>5 (من 1 لـ 5)</td></tr>
+<tr><td><b>أعلى مستوى</b></td><td class="en">Defined</td><td class="en">Optimizing</td></tr></tbody></table></div>
+<h4>جدول مقارنة: Maturity Models vs Certification</h4>
+<div class="tw"><table><thead><tr><th></th><th>CMMI</th><th>SPR</th><th>Baldrige</th><th>ISO 9000</th></tr></thead><tbody>
+<tr><td><b>النوع</b></td><td>Maturity</td><td>Maturity</td><td>Certification</td><td>Certification</td></tr>
+<tr><td><b>النتيجة</b></td><td>level</td><td>score من questionnaire</td><td>mark /1000</td><td>registration بعد audit</td></tr></tbody></table></div>
+<h4>Traps</h4>
+<div class="box trap"><span class="lbl">Trap 1</span><p>الخلط بين capability (0–3) و maturity (1–5). والمستوى 0 موجود في capability بس.</p></div>
+<div class="box trap"><span class="lbl">Trap 2</span><p>الـ DPP <b>مش</b> development process، هو لتحسين الـ development process.</p></div>
+<div class="box trap"><span class="lbl">Trap 3</span><p>الـ action team فيها أعضاء <b>من المنظمة كلها</b>، والـ process improvement team أعضاؤها <b>من فريق التطوير</b>.</p></div>
+<div class="box trap"><span class="lbl">Trap 4</span><p>أرقام: CMM 85 سؤال yes/no، SPR 400 سؤال بـ 5 درجات. الأفضل تحفظهم كزوج.</p></div>
+<div class="box trap"><span class="lbl">Trap 5</span><p>ISO 9001 = <b>requirements</b>، ISO 9004 = <b>improving effectiveness</b>، ISO 9011 = <b>audit</b>، ISO 9003 = <b>software</b>، ISO 9000 = <b>fundamentals/vocabulary</b>.</p></div>
+<p><b>Spaced repetition:</b> بعد ساعة، بكرة، بعد 3 أيام، بعد أسبوع. اكتب جداول الـ levels من الذاكرة في كل مرة.</p>
+</section>
+
+<section class="panel" id="p-mcq" hidden>
+<h2 class="ph">Phase 4 · MCQs <span class="x" style="font-size:.7rem">31 questions</span></h2>
+<p class="lede" dir="rtl">اضغط على اختيار عشان تشوف الإجابة والتفسير. الاختيارات بتتخلط كل مرة.</p>
+<div class="score" id="score"><div class="row"><span id="sAns">Answered 0 / 31</span><span id="sOk">Correct 0</span><span id="sAcc">Accuracy –</span></div><div class="pbar"><i id="sBar"></i></div></div>
+<div class="ctrls" role="group" aria-label="Filters">
+<button class="fb" data-lv="all" aria-pressed="true">All</button><button class="fb" data-lv="easy" aria-pressed="false">Easy</button><button class="fb" data-lv="medium" aria-pressed="false">Medium</button><button class="fb" data-lv="hard" aria-pressed="false">Hard</button><button class="fb" data-lv="tricky" aria-pressed="false">Tricky</button>
+<span style="flex:1"></span><button class="fb" id="mShuf" type="button">Shuffle</button><button class="fb" id="mReveal" type="button" aria-pressed="false">Show all answers</button><button class="fb" id="mReset" type="button">Reset</button></div>
+<div id="mList"></div>
+<div class="box key" id="mDone" hidden dir="rtl"><span class="lbl">Result</span><p id="mDoneTxt"></p></div>
+</section>
+
+<section class="panel" id="p-written" hidden>
+<h2 class="ph">Phase 4 · Written Questions</h2>
+<p class="lede" dir="rtl">اكتب إجابتك الأول على ورقة، وبعدين افتح الـ model answer وقارن.</p>
+<h3 style="margin:18px 0 10px">Short-answer questions</h3>
+<details class="wq"><summary><span class="mk">2 marks</span><span class="t">S1. What is the Defect Prevention Process (DPP)?</span></summary><div class="ans"><h5>Model answer</h5><p>DPP is <b>not</b> a software development process but a process for <b>continually improving</b> the development process. It was first used at the <b>IBM Communications Programming Lab (1985)</b> and is modeled on Japanese quality assurance techniques. Its three steps are: <b>analyze</b> defects to trace root causes, <b>suggest</b> preventive actions, and <b>implement</b> them.</p></div></details>
+<details class="wq"><summary><span class="mk">2 marks</span><span class="t">S2. Name the two kinds of process quality standards and give examples.</span></summary><div class="ans"><h5>Model answer</h5><p><b>Maturity models</b> measure how mature an organization’s process is (CMMI, SPR, CMM). <b>Certification standards</b> measure the process against a defined standard and certify the organization if it meets it (Baldrige, ISO 9000).</p></div></details>
+<details class="wq"><summary><span class="mk">3 marks</span><span class="t">S3. Differentiate between capability levels and maturity levels in CMMI.</span></summary><div class="ans"><h5>Model answer</h5><p><b>Capability levels</b> characterize the state of processes relative to an <b>individual process area</b> (0 Incomplete, 1 Performed, 2 Managed, 3 Defined). <b>Maturity levels</b> characterize the <b>overall state</b> of the organization’s processes (1 Initial, 2 Managed, 3 Defined, 4 Quantitatively Managed, 5 Optimizing). Both are evaluated using SCAMPI.</p></div></details>
+<details class="wq"><summary><span class="mk">3 marks</span><span class="t">S4. Compare SPR assessment with CMM.</span></summary><div class="ans"><h5>Model answer</h5><p>SPR is much like CMM but focuses more broadly on <b>corporate strategy and tactical issues</b> as well as software organization and process. It uses a questionnaire of <b>400 questions</b> with a <b>five-point scale</b>, whereas CMM uses <b>85 yes/no questions</b>. SPR measures quality and productivity, programmers’ experience in defect removal and testing, and defect removal history per phase.</p></div></details>
+<details class="wq"><summary><span class="mk">3 marks</span><span class="t">S5. What are the three evaluation dimensions of each Baldrige item?</span></summary><div class="ans"><h5>Model answer</h5><p><b>Approach</b>: methods used to achieve the item. <b>Deployment</b>: how well the approach is actually applied. <b>Results</b>: quality of the outcome.</p></div></details>
+<h3 style="margin:22px 0 10px">Long-form questions</h3>
+<details class="wq"><summary><span class="mk">6 marks</span><span class="t">L1. Describe the four elements of the DPP end-of-stage review.</span></summary><div class="ans"><h5>Model answer</h5><ol><li><b>Defect Causal Analysis Meeting</b>: at the end of each stage a short meeting reviews and analyzes the defects of that stage; developers trace root causes and suggest preventive actions.</li><li><b>Action Team</b>: cross-organization members who evaluate the suggested actions and initiate actions across the organization, including development team actions.</li><li><b>Process Improvement Team</b>: members of the development team who implement process changes and advise the next stage.</li><li><b>Stage Kickoff Meeting</b>: development teams review the process changes and re-emphasize quality before the next stage.</li></ol></div></details>
+<details class="wq"><summary><span class="mk">6 marks</span><span class="t">L2. Explain the five CMMI maturity levels.</span></summary><div class="ans"><h5>Model answer</h5><p>CMMI practices are grouped into <b>22 process areas</b> broken into five levels:</p><ol><li><b>Initial</b>: ad-hoc and chaotic; no stable environment; success depends on the competence and heroics of people.</li><li><b>Managed</b>: planned process; projects evaluated against the process description.</li><li><b>Defined</b>: standard organizational processes that are well understood.</li><li><b>Quantitatively Managed</b>: quality and process performance are measured and set the objectives.</li><li><b>Optimizing</b>: quantitative assessment drives continual process improvement based on business objectives.</li></ol></div></details>
+<details class="wq"><summary><span class="mk">5 marks</span><span class="t">L3. Discuss the Malcolm Baldrige National Quality Award and its assessment criteria.</span></summary><div class="ans"><h5>Model answer</h5><p>MBNQA is the highest national recognition for performance excellence a U.S. organization can receive, established by Congress in <b>1987</b>. It is a framework and an “examination” where companies get a mark out of <b>1,000</b> over <b>28 items</b> in <b>seven categories</b>: leadership, strategic planning, customer focus, measurement/analysis/knowledge management, workforce focus, process management and results. Each item is judged on approach, deployment and results.</p></div></details>
+<details class="wq"><summary><span class="mk">5 marks</span><span class="t">L4. Explain ISO 9000 and why many companies fail the first audit.</span></summary><div class="ans"><h5>Model answer</h5><p>ISO 9000 is a family of complex, stringent standards for quality assurance management, created in <b>1987</b> and revised every 5–10 years. Companies become <b>registered</b> after a formal audit; many European customers require it. It is <b>documentation-based</b>: every aspect of every process step must be backed by formal documents in a defined format (owner on title page, controlled distribution, version level, numbered pages, page count, documented destruction of obsolete documents). Historically <b>60–70%</b> fail the first audit, mostly because software companies are deficient in <b>corrective actions</b> and <b>document control</b>; they usually pass on the second try.</p></div></details>
+</section>
+
+<section class="panel" id="p-revision" hidden dir="rtl">
+<h2 class="ph">Phase 5 · Night-before Sheet</h2>
+<div class="sheet">
+<div class="tile"><h4>DPP</h4><ul><li>IBM 1985، Japan-inspired</li><li>Analyze → Suggest → Implement</li><li>Causal Meeting → Action Team → Improvement Team → Kickoff</li></ul></div>
+<div class="tile"><h4>CMMI</h4><ul><li>Capability: 0 Incomplete, 1 Performed, 2 Managed, 3 Defined</li><li>Maturity: 1 Initial, 2 Managed, 3 Defined, 4 Quant. Managed, 5 Optimizing</li><li>22 process areas, SCAMPI</li></ul></div>
+<div class="tile"><h4>SPR vs CMM</h4><ul><li>SPR: 400 Qs, 5-point</li><li>CMM: 85 Qs, yes/no</li></ul></div>
+<div class="tile"><h4>Baldrige</h4><ul><li>1987, USA, /1000</li><li>28 items, 7 categories</li><li>Approach, Deployment, Results</li></ul></div>
+<div class="tile"><h4>ISO 9000</h4><ul><li>1987, revised 5–10 yrs</li><li>Documentation-based</li><li>60–70% fail first audit</li><li>9000 vocab, 9001 requirements, 9004 improve, 9011 audit, 9003 software</li></ul></div>
+</div>
+<h4 style="color:var(--accent)">Last-minute checklist (محفوظة على جهازك)</h4>
+<div id="ckList"></div>
+<h4 style="color:var(--accent)">Exam strategy</h4>
+<div class="grid">
+<div class="tile"><h4>MCQ</h4><ul><li>الأرقام (22, 28, 85, 400, 1000, 1987, 1985) بتيجي كتير.</li><li>فرّق capability عن maturity.</li></ul></div>
+<div class="tile"><h4>Written</h4><ul><li>اكتب الـ levels بالترتيب مع جملة لكل level.</li><li>اذكر الأمثلة (IBM, MBNQA, SCAMPI).</li></ul></div>
+</div>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var root=document.documentElement;
+/* ---------- theme ---------- */
+function eff(){var a=root.getAttribute('data-theme');if(a)return a;return (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}
+function themeLabel(){$('#themeBtn').textContent=eff()==='dark'?'Light':'Dark'}
+try{var st=localStorage.getItem('qa4-theme');if(st)root.setAttribute('data-theme',st)}catch(e){}
+themeLabel();
+$('#themeBtn').addEventListener('click',function(){var n=eff()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('qa4-theme',n)}catch(e){}themeLabel()});
+
+/* ---------- tabs ---------- */
+var TABS=['explain','summary','memory','mcq','written','revision'];
+function show(name){
+  if(TABS.indexOf(name)<0)name='explain';
+  TABS.forEach(function(t){var p=$('#p-'+t),b=$('#t-'+t);p.hidden=(t!==name);b.setAttribute('aria-selected',t===name?'true':'false');b.tabIndex=t===name?0:-1});
+  window.scrollTo(0,0);expLabel();
+  try{localStorage.setItem('qa4-tab',name)}catch(e){}
+}
+function current(){var h=(location.hash||'').replace('#','');if(TABS.indexOf(h)>=0)return h;var s=null;try{s=localStorage.getItem('qa4-tab')}catch(e){}return TABS.indexOf(s)>=0?s:'explain'}
+$$('.tab').forEach(function(b){b.addEventListener('click',function(){var n=b.getAttribute('data-tab');if(location.hash==='#'+n)show(n);else location.hash=n})});
+window.addEventListener('hashchange',function(){show(current())});
+
+/* expand / collapse */
+function activePanel(){return $$('.panel').filter(function(p){return !p.hidden})[0]}
+function dets(){return $$('details',activePanel())}
+function expLabel(){var d=dets();var allOpen=d.length&&d.every(function(x){return x.open});$('#expandAll').textContent=allOpen?'Collapse all':'Expand all'}
+$('#expandAll').addEventListener('click',function(){var d=dets();var allOpen=d.every(function(x){return x.open});d.forEach(function(x){x.open=!allOpen});expLabel()});
+document.addEventListener('toggle',function(e){if(e.target.tagName==='DETAILS')expLabel()},true);
+
+var MCQ=[
+{l:'easy',q:'Improving an existing process as it is applied is called:',c:'Maturing the process',w:['Certifying the process','Replacing the process','Documenting the process'],e:'Most evaluation methods aim at maturing existing processes.'},
+{l:'easy',q:'DPP stands for:',c:'Defect Prevention Process',w:['Defect Prediction Plan','Design Planning Process','Detailed Programming Phase'],e:'DPP = Defect Prevention Process.'},
+{l:'easy',q:'Where was formal DPP review first used (1985)?',c:'IBM Communications Programming Lab',w:['Microsoft Research','Toyota Labs','Bell Labs'],e:'Formal DPP reviews started at IBM in 1985.'},
+{l:'easy',q:'DPP is modeled on quality assurance techniques used in:',c:'Japan',w:['Germany','The USA','Egypt'],e:'Japanese QA techniques used for decades.'},
+{l:'easy',q:'Which is a maturity model?',c:'CMMI',w:['ISO 9000','Baldrige','ISO 9001'],e:'Maturity models: CMMI, SPR, CMM. ISO and Baldrige are certification standards.'},
+{l:'easy',q:'Which is a certification standard?',c:'ISO 9000',w:['CMMI','SPR','CMM'],e:'Certification standards: Baldrige and ISO 9000.'},
+{l:'easy',q:'CMMI practices are grouped into how many process areas?',c:'22',w:['5','28','85'],e:'22 process areas broken into five maturity levels.'},
+{l:'easy',q:'The Baldrige mark is out of:',c:'1,000',w:['100','500','2,000'],e:'Companies get a mark out of 1,000.'},
+{l:'medium',q:'The three steps of DPP are:',c:'Analyze, suggest, implement',w:['Plan, do, check','Design, code, test','Collect, store, delete'],e:'Analyze root causes, suggest preventive actions, implement them.'},
+{l:'medium',q:'Which DPP element has cross-organization members?',c:'Action Team',w:['Process Improvement Team','Stage Kickoff Meeting','Defect Causal Analysis Meeting'],e:'The action team has cross-organization members.'},
+{l:'medium',q:'Who implements process changes and advises the next stage in DPP?',c:'Process Improvement Team',w:['Action Team','External auditors','Customers'],e:'Members of the development team.'},
+{l:'medium',q:'The Stage Kickoff Meeting is held to:',c:'Review process changes and re-emphasize quality',w:['Analyze defect root causes','Award certification','Measure productivity'],e:'Development teams review changes before the next stage.'},
+{l:'medium',q:'CMMI capability level 1 is called:',c:'Performed',w:['Incomplete','Managed','Defined'],e:'0 Incomplete, 1 Performed, 2 Managed, 3 Defined.'},
+{l:'medium',q:'CMMI maturity level 4 is:',c:'Quantitatively Managed',w:['Optimizing','Defined','Initial'],e:'1 Initial, 2 Managed, 3 Defined, 4 Quantitatively Managed, 5 Optimizing.'},
+{l:'medium',q:'Maturity level 1 (Initial) success depends mainly on:',c:'Competence and heroics of people',w:['Proven processes','Quantitative control','Standard organizational processes'],e:'Ad-hoc and chaotic, no stable environment.'},
+{l:'medium',q:'CMMI levels are evaluated using:',c:'SCAMPI',w:['SPR','MBNQA','DPP'],e:'Standard CMMI Appraisal Method for Process Improvement.'},
+{l:'medium',q:'SPR uses a questionnaire with:',c:'400 questions on a five-point scale',w:['85 yes/no questions','28 items scored out of 1000','22 questions'],e:'CMM has 85 yes/no questions; SPR 400 with five-point scale.'},
+{l:'medium',q:'Baldrige has how many examination items?',c:'28 items in 7 categories',w:['22 items in 5 categories','85 items in 7 categories','7 items in 28 categories'],e:'28 examination items, seven categories.'},
+{l:'medium',q:'Which is NOT a Baldrige evaluation dimension?',c:'Certification',w:['Approach','Deployment','Results'],e:'Dimensions: Approach, Deployment, Results.'},
+{l:'medium',q:'The Baldrige award was established by Congress in:',c:'1987',w:['1985','1977','2015'],e:'1987, to recognize U.S. companies for quality.'},
+{l:'hard',q:'Capability levels characterize:',c:'The state of processes relative to an individual process area',w:['The overall state of the organization','Only certified processes','Financial performance'],e:'Maturity levels characterize the overall state.'},
+{l:'hard',q:'Which CMMI maturity level uses quantitative assessment to drive continual improvement?',c:'Level 5, Optimizing',w:['Level 4, Quantitatively Managed','Level 3, Defined','Level 2, Managed'],e:'Optimizing: quantitative assessment drives continual improvement. Level 4 measures performance.'},
+{l:'hard',q:'The CMMI lead appraiser is licensed by:',c:'The CMMI Institute',w:['ISO','Congress','IBM'],e:'A team with a lead appraiser licensed by the CMMI Institute.'},
+{l:'hard',q:'Which Baldrige category examines how data is managed, analyzed and used?',c:'Measurement, analysis, and knowledge management',w:['Leadership','Workforce focus','Strategic planning'],e:'It covers management and use of data and information.'},
+{l:'hard',q:'ISO 9000 standards are mainly:',c:'Documentation-based',w:['Code-metrics based','Customer-survey based','Testing-based'],e:'Every aspect of every process step needs formal documents.'},
+{l:'hard',q:'Historically, what share of companies fail the first ISO audit?',c:'60–70%',w:['10–20%','30–40%','90–100%'],e:'They are usually deficient in corrective actions and document control.'},
+{l:'hard',q:'ISO 9001:2015 defines:',c:'Requirements for quality management systems',w:['Audit guidelines','Fundamentals and vocabulary','Software application guidance'],e:'9000 vocabulary, 9001 requirements, 9004 improvement, 9011 audit, 9003 software.'},
+{l:'tricky',q:'Which standard sets audit guidelines for quality management systems?',c:'ISO 9011:2011',w:['ISO 9004:2009','ISO 9001:2015','ISO/IEC 9003:2014'],e:'ISO 9004 improves effectiveness and efficiency, not auditing.'},
+{l:'tricky',q:'How many capability levels does CMMI define in the slides?',c:'Four (0 to 3)',w:['Five (1 to 5)','Three (1 to 3)','Six (0 to 5)'],e:'Capability: 0–3; maturity: 1–5.'},
+{l:'tricky',q:'Which statement about DPP is correct?',c:'It is a process for improving the development process, not a development process itself',w:['It is a software development life cycle','It certifies organizations','It replaces testing'],e:'DPP continually improves the development process.'},
+{l:'tricky',q:'Which ISO document covers applying ISO 9001 to software?',c:'ISO/IEC 9003:2014',w:['ISO 9000:2015','ISO 9004:2009','ISO 9011:2011'],e:'ISO/IEC 9003 outlines application of ISO 9001:2008 to software.'}
+];
+
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function mk(){return MCQ.map(function(m,i){return {i:i,m:m,opts:shuf([m.c].concat(m.w)),chosen:null,exOpen:true,rev:false,still:false}})}
+var items=mk(),filter='all',revealAll=false;
+function byIndex(i){for(var k=0;k<items.length;k++)if(items[k].i===i)return items[k]}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function card(it){
+  var m=it.m,done=it.chosen!==null,known=done||it.rev||revealAll;
+  var d=document.createElement('div');d.className='q'+(done?' done':'')+(it.still?' still':'');d.dataset.i=it.i;
+  var h='<div class="qh"><span class="qn">Q'+(it.i+1)+'</span><span class="lv '+m.l+'">'+m.l+'</span>'+(m.x?'<span class="x">beyond slides</span>':'')+'</div><p class="qt" dir="auto">'+esc(m.q)+'</p>';
+  it.opts.forEach(function(o,k){
+    var cls='opt';if(known&&o===m.c)cls+=' ok';else if(done&&o===it.chosen)cls+=' no';
+    h+='<button type="button" class="'+cls+'" data-k="'+k+'"'+((done||it.rev)?' disabled':'')+'><span class="l">'+'ABCD'[k]+'</span><span dir="auto">'+esc(o)+'</span></button>';
+  });
+  var tone=done?(it.chosen===m.c?'key':'trap'):'ana',lab=done?(it.chosen===m.c?'Correct · صح':'Wrong · غلط'):'Answer';
+  h+='<div class="ex'+(known&&it.exOpen?' show':'')+'"><div class="box '+tone+'"><span class="lbl">'+lab+'</span><p>'+m.e+'</p></div></div><div class="ln">';
+  if(!known)h+='<button type="button" class="sm-btn" data-act="rev">Show answer</button>';
+  else h+='<button type="button" class="sm-btn" data-act="ex">'+(it.exOpen?'Hide':'Show')+' explanation</button>';
+  d.innerHTML=h+'</div>';return d;
+}
+function render(){
+  var list=$('#mList');list.innerHTML='';
+  items.filter(function(it){return filter==='all'||it.m.l===filter}).forEach(function(it){it.still=false;list.appendChild(card(it))});
+}
+function score(){
+  var a=items.filter(function(i){return i.chosen!==null}),ok=a.filter(function(i){return i.chosen===i.m.c});
+  $('#sAns').textContent='Answered '+a.length+' / '+MCQ.length;$('#sOk').textContent='Correct '+ok.length;
+  $('#sAcc').textContent='Accuracy '+(a.length?Math.round(ok.length/a.length*100)+'%':'–');
+  $('#sBar').style.width=(a.length/MCQ.length*100)+'%';
+  var dn=$('#mDone');
+  if(a.length===MCQ.length){var p=Math.round(ok.length/MCQ.length*100);dn.hidden=false;
+    $('#mDoneTxt').textContent='النتيجة '+ok.length+' / '+MCQ.length+' ('+p+'%). '+(p>=90?'ممتاز. ركّز بس على الأسئلة Tricky اللي غلطت فيها.':p>=70?'كويس. راجع الأسئلة الغلط من Memory ← Traps وجرّب تاني بعد يوم.':'محتاج مراجعة. ارجع للـ Explanation و Memory وبعدين جرّب Reset.')}
+  else dn.hidden=true;
+}
+$('#mList').addEventListener('click',function(e){
+  var c=e.target.closest('.q');if(!c)return;var it=byIndex(+c.dataset.i);if(!it)return;
+  var o=e.target.closest('.opt'),b=e.target.closest('[data-act]');
+  if(o&&it.chosen===null&&!it.rev){it.chosen=it.opts[+o.dataset.k];it.exOpen=true;it.still=true;c.replaceWith(card(it));score()}
+  else if(b){if(b.dataset.act==='rev'){it.rev=true;it.exOpen=true}else{it.exOpen=!it.exOpen}it.still=true;c.replaceWith(card(it))}
+});
+$$('.ctrls [data-lv]').forEach(function(b){b.addEventListener('click',function(){filter=b.dataset.lv;$$('.ctrls [data-lv]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});render()})});
+$('#mShuf').addEventListener('click',function(){items=shuf(items);items.forEach(function(it){if(it.chosen===null&&!it.rev)it.opts=shuf(it.opts)});render()});
+$('#mReveal').addEventListener('click',function(){revealAll=!revealAll;this.setAttribute('aria-pressed',revealAll?'true':'false');this.textContent=revealAll?'Hide all answers':'Show all answers';render()});
+$('#mReset').addEventListener('click',function(){items=mk();revealAll=false;var r=$('#mReveal');r.setAttribute('aria-pressed','false');r.textContent='Show all answers';score();render()});
+$('#sAns').textContent='Answered 0 / '+MCQ.length;
+render();score();
+/* checklist */
+var CK=['DPP = Analyze, Suggest, Implement (IBM 1985)','DPP elements: Causal Meeting, Action Team, Improvement Team, Kickoff','Maturity models: CMMI, SPR, CMM / Certification: Baldrige, ISO 9000','CMMI capability 0-3, maturity 1-5, 22 process areas, SCAMPI','SPR 400 Qs five-point vs CMM 85 yes/no','Baldrige: 1987, mark /1000, 28 items, 7 categories, Approach-Deployment-Results','ISO 9000: documentation-based, 60-70% fail first audit','ISO numbers: 9000 vocab, 9001 requirements, 9004 improve, 9011 audit, 9003 software'];
+var ck={};try{ck=JSON.parse(localStorage.getItem('qa4-ck')||'{}')}catch(e){}
+$('#ckList').innerHTML=CK.map(function(t,i){return '<label class="ck"><input type="checkbox" data-i="'+i+'"'+(ck[i]?' checked':'')+'><span>'+t+'</span></label>'}).join('');
+$('#ckList').addEventListener('change',function(e){ck[e.target.dataset.i]=e.target.checked;try{localStorage.setItem('qa4-ck',JSON.stringify(ck))}catch(x){}});
+show(current());
+})();
+</script></body></html>
